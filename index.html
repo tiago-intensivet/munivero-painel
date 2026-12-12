@@ -307,7 +307,7 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
 .kb-cat{background:var(--bg3);border:1px solid var(--border2);border-radius:7px;padding:5px 13px;font-size:12px;font-weight:600;color:var(--fg2);cursor:pointer;transition:all .15s;border:none}
 .kb-cat:hover{background:var(--bg4);color:var(--fg)}
 .kb-cat.active{background:#F0A500;color:#0B1F33}
-.kb-entry{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.kb-entry{scroll-margin-top:125px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
 .kb-entry:hover{border-color:var(--border2)}
 .kb-entry-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .kb-entry-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--fg);display:flex;align-items:center;gap:7px}
@@ -936,7 +936,7 @@ function abrirLei(id){
   if(voltarCidade)v.querySelector('span').textContent='Voltar para '+voltarCidade.n;
   const e=document.getElementById('kb-'+id);
   e.classList.add('open','alvo');
-  e.scrollIntoView({block:'center'});
+  e.scrollIntoView({block:'start'});
   setTimeout(()=>e.classList.remove('alvo'),2500);
 }
 
