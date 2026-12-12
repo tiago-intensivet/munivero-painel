@@ -1008,78 +1008,85 @@ function renderMainCharts(){
   grid.innerHTML=mkCol(municipios.slice(0,5),0)+mkCol(municipios.slice(5,10),5);
 }
 
-function makeHatch(ctx2d,color){
-  const sz=8,cv=document.createElement('canvas');
-  cv.width=sz;cv.height=sz;
-  const p=cv.getContext('2d');
-  p.strokeStyle=color;p.lineWidth=1.5;
-  p.beginPath();p.moveTo(0,sz);p.lineTo(sz,0);p.stroke();
-  return ctx2d.createPattern(cv,'repeat');
-}
-
+// Gráfico: 3 grupos por banco — COSIF (azul) | DES-IF (ouro) + GAP descolado (vermelho)
 function stackedCosifChart(canvasId,cosifVals,desifVals,labels){
   const c=document.getElementById(canvasId);
   if(!c)return;
+  const existing=Chart.getChart(c);
+  if(existing)existing.destroy();
   const ctx=c.getContext('2d');
-  const gapVals=cosifVals.map((v,i)=>v-desifVals[i]);
-  const hatch=makeHatch(ctx,'rgba(248,81,73,.85)');
+  const realGap=cosifVals.map((v,i)=>Math.max(0,Math.round(v-desifVals[i])));
+  const spacer=2; // espaço visual entre DES-IF e GAP
+  const vizGap=realGap.map(v=>Math.max(0,v-spacer));
+  const cardBg='#1c2128'; // fundo do card para criar separação visual
 
-  // Plugin: rótulos no topo (COSIF total) e no meio do GAP
-  const labels_plugin={
-    id:'stackLabels',
+  const labPlugin={
+    id:'cosifLabels',
     afterDraw(chart){
-      const ctx2=chart.ctx;
-      ctx2.save();
-      ctx2.textAlign='center';
-      // rótulo GAP dentro da barra vermelha
-      const gapMeta=chart.getDatasetMeta(1);
-      gapMeta.data.forEach((bar,i)=>{
-        const v=gapVals[i];
-        if(v<2)return;
-        const midY=(bar.y+bar.base)/2;
-        ctx2.font='bold 10px Inter,sans-serif';
-        ctx2.fillStyle='#fff';
-        ctx2.textBaseline='middle';
-        ctx2.fillText(`GAP R$${v}M`,bar.x,midY);
+      const c2=chart.ctx;
+      c2.save();c2.textAlign='center';
+      // Valor acima da barra COSIF
+      c2.fillStyle='rgba(100,170,255,.9)';c2.font='bold 10px Inter,sans-serif';c2.textBaseline='bottom';
+      chart.getDatasetMeta(0).data.forEach((bar,i)=>{c2.fillText(`R$${cosifVals[i]}M`,bar.x,bar.y-4);});
+      // Valor GAP acima da barrinha vermelha
+      c2.fillStyle='rgba(255,120,110,.9)';c2.font='bold 10px Inter,sans-serif';c2.textBaseline='bottom';
+      chart.getDatasetMeta(3).data.forEach((bar,i)=>{
+        if(realGap[i]>3)c2.fillText(`+R$${realGap[i]}M`,bar.x,bar.y-4);
       });
-      // rótulo COSIF total no topo
-      const desMeta=chart.getDatasetMeta(0);
-      ctx2.font='11px Inter,sans-serif';
-      ctx2.fillStyle='rgba(88,166,255,.9)';
-      ctx2.textBaseline='bottom';
-      desMeta.data.forEach((bar,i)=>{
-        const cosifTop=chart.getDatasetMeta(1).data[i].y;
-        ctx2.fillText(`R$${cosifVals[i]}M`,bar.x,cosifTop-4);
-      });
-      ctx2.restore();
+      c2.restore();
     }
   };
 
   new Chart(ctx,{
     type:'bar',
-    plugins:[labels_plugin],
+    plugins:[labPlugin],
     data:{
       labels,
       datasets:[
-        {label:'DES-IF — declarado ao município (R$M)',data:desifVals,backgroundColor:'rgba(210,153,34,.75)',borderColor:'rgba(210,153,34,1)',borderWidth:1.5,borderRadius:{topLeft:0,topRight:0,bottomLeft:4,bottomRight:4},stack:'s'},
-        {label:'GAP — ISS não tributado (R$M)',data:gapVals,backgroundColor:hatch,borderColor:'rgba(248,81,73,.9)',borderWidth:2,borderRadius:{topLeft:4,topRight:4,bottomLeft:0,bottomRight:0},stack:'s'}
+        // Coluna 1: COSIF sozinho
+        {label:'COSIF — declarado ao BACEN (R$M)',data:cosifVals,
+         backgroundColor:'rgba(64,150,255,.72)',borderColor:'rgba(100,185,255,1)',
+         borderWidth:1.5,borderRadius:5,borderSkipped:false,stack:'cosif'},
+        // Coluna 2: DES-IF (base)
+        {label:'DES-IF — declarado ao município (R$M)',data:desifVals,
+         backgroundColor:'rgba(210,153,34,.82)',borderColor:'rgba(240,180,60,1)',
+         borderWidth:1.5,borderRadius:5,borderSkipped:false,stack:'desif'},
+        // Spacer transparente (cria gap visual entre DES-IF e GAP)
+        {label:'',data:desifVals.map(()=>spacer),
+         backgroundColor:cardBg,borderColor:'transparent',borderWidth:0,
+         stack:'desif'},
+        // GAP (flutua acima do DES-IF)
+        {label:'GAP — ISS não tributado (R$M)',data:vizGap,
+         backgroundColor:'rgba(248,81,73,.78)',borderColor:'rgba(255,110,100,1)',
+         borderWidth:1.5,borderRadius:5,borderSkipped:false,stack:'desif'}
       ]
     },
     options:{
       responsive:true,
-      layout:{padding:{top:24}},
+      layout:{padding:{top:26}},
       plugins:{
-        legend:{labels:{color:'#8b949e',font:{size:11},padding:12}},
-        tooltip:{callbacks:{
-          label:v=>{
-            if(v.datasetIndex===0)return `DES-IF (declarado): R$${v.raw}M`;
-            return `GAP (não tributado): R$${v.raw}M · COSIF total: R$${cosifVals[v.dataIndex]}M`;
+        legend:{
+          labels:{
+            color:'#8b949e',font:{size:11},padding:14,
+            filter:item=>item.text!==''
           }
-        }}
+        },
+        tooltip:{
+          backgroundColor:'rgba(13,17,23,.95)',borderColor:'rgba(255,255,255,.12)',borderWidth:1,padding:10,
+          filter:item=>item.dataset.label!=='',
+          callbacks:{
+            label:v=>{
+              if(v.dataset.label.startsWith('COSIF'))return ` COSIF (BACEN): R$${v.raw}M`;
+              if(v.dataset.label.startsWith('DES-IF'))return ` DES-IF (município): R$${v.raw}M`;
+              if(v.dataset.label.startsWith('GAP'))return ` GAP (não tributado): R$${realGap[v.dataIndex]}M`;
+              return '';
+            }
+          }
+        }
       },
       scales:{
         x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#8b949e',font:{size:11}},stacked:true},
-        y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#8b949e',callback:v=>`R$${v}M`,font:{size:11}},beginAtZero:true,stacked:true}
+        y:{grid:{color:'rgba(255,255,255,.06)'},ticks:{color:'#8b949e',callback:v=>`R$${v}M`,font:{size:11}},beginAtZero:true,stacked:true}
       }
     }
   });
