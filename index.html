@@ -266,6 +266,22 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 @media(max-width:768px){#top-grid{grid-template-columns:minmax(0,1fr)!important}#top-grid>*{min-width:0;overflow-x:auto;border-right:none!important}.topbar-breadcrumb{min-width:0;overflow:hidden;white-space:nowrap}}
 @media(max-width:900px){.topbar-right .topbar-pill,.topbar-right .demo-badge{display:none}}
 
+/* BASE LEGAL: BOTOES */
+.legal-intro{font-size:13px;color:var(--fg2);margin-bottom:12px}
+.legal-btn{flex:1 1 280px;display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:11px 13px;cursor:pointer;font-family:'Inter',sans-serif;color:var(--fg2);transition:border-color .15s,background .15s}
+.legal-btn:hover,.legal-btn:focus-visible{border-color:var(--gold);background:var(--gold-bg);outline:none}
+.legal-ref{font-size:13px;color:var(--fg)}
+.legal-ref strong{color:var(--gold)}
+.legal-ref i{font-size:10px;margin-left:7px;color:var(--gold);transition:transform .15s}
+.legal-btn:hover .legal-ref i{transform:translateX(3px)}
+.legal-dica{font-size:12px;line-height:1.5}
+.legal-local{font-size:13px;color:var(--fg2);line-height:1.6;border-top:1px solid var(--border);padding-top:11px}
+.legal-local strong{color:var(--fg)}
+.kb-voltar{position:sticky;top:68px;z-index:5;background:var(--bg3);border:1px solid var(--border2);color:var(--fg);border-radius:8px;padding:8px 13px;margin-bottom:14px;font:600 13px 'Inter',sans-serif;cursor:pointer}
+.kb-voltar:hover{border-color:var(--gold)}
+.kb-entry.alvo{border-color:var(--gold);box-shadow:0 0 0 2px rgba(240,165,0,.25)}
+.kb-entry-body a,.fisco-msg.bot a{color:var(--gold)}
+
 /* LIGHT THEME */
 body.light{--bg:#F3F6F9;--bg2:#FFFFFF;--bg3:#EDF1F6;--bg4:#E2E9F0;--border:#CFD8E3;--border2:#B8C5D3;--fg:#0B1F33;--fg2:#40526A;--fg3:#5B6B80;--logo:#0B1F33;--gold:#8F5F00;--gold2:#754E00;--gold-bg:rgba(240,165,0,.16);--green:#1a7a2e;--green-bg:rgba(26,122,46,.10);--yellow:#8a6200;--yellow-bg:rgba(138,98,0,.10);--red:#c0392b;--red-bg:rgba(192,57,43,.10);--blue:#1F5C94;--blue-bg:rgba(31,92,148,.10);--purple:#4A627C;--purple-bg:rgba(74,98,124,.10)}
 body.light .sidebar{background:#ffffff;border-right:1px solid #CFD8E3}
@@ -599,6 +615,7 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
     <div class="section" id="sec-base">
       <div class="section-title">Base de Conhecimento</div>
       <div class="section-sub">Leis, metodologia, módulos, reforma tributária e glossário do projeto — extraído da nota técnica V6</div>
+      <button type="button" class="kb-voltar" id="kb-voltar" hidden onclick="voltarMunicipio()"><i class="fa fa-arrow-left"></i> <span>Voltar</span></button>
       <div class="kb-search-wrap">
         <i class="fa fa-search"></i>
         <input class="kb-search" id="kb-search-input" type="text" placeholder="Buscar: Súmula 424, decadência, como calcular gap, cartórios..." oninput="filterKB()">
@@ -834,6 +851,45 @@ function renderAnalise(m){
   }
 }
 
+// === BASE LEGAL (igual em todos os municípios: só norma federal e decisão de STF/STJ) ===
+const baseLegal=[
+  {kb:1,ref:'LC 116/2003',rot:'Item 15 · bancos',dica:'Lei nacional do ISS. Diz quais serviços bancários pagam o imposto, para qual município e os limites de 2% a 5%.'},
+  {kb:3,ref:'Tema 355/STJ',rot:'Local do ISS no leasing',dica:'O ISS do leasing é do município onde o banco tem unidade com poder de aprovar o financiamento.'},
+  {kb:2,ref:'Súmula 424/STJ',rot:'Incidência sobre bancos',dica:'O banco não escapa do ISS mudando o nome do serviço: vale também para os semelhantes aos da lista.'},
+  {kb:5,ref:'CTN art. 150 §4°',rot:'Decadência de 5 anos',dica:'O município tem 5 anos para cobrar. Passou disso, perde o direito.'},
+  {kb:6,ref:'Lei 14.133/21 art. 74 III c',rot:'Contratação sem licitação',dica:'Permite contratar direto consultoria ou auditoria tributária de notória especialização.'}
+];
+function legalCard(m){
+  return `<div class="card">
+      <div class="card-title"><i class="fa fa-gavel"></i> Base Legal</div>
+      <div class="legal-intro">Vale para todos os municípios do Brasil. Clique em um item para abrir a explicação.</div>
+      <div class="legal-row">
+        ${baseLegal.map(b=>`<button type="button" class="legal-btn" onclick="abrirLei(${b.kb})"><span class="legal-ref"><strong>${b.ref}</strong> ${b.rot}<i class="fa fa-arrow-right"></i></span><span class="legal-dica">${b.dica}</span></button>`).join('')}
+      </div>
+      <div class="legal-local"><strong>O que muda em ${m.n}:</strong> a alíquota (2% a 5%) e as regras do código tributário local. O painel usa 5% como estimativa; confirmar na lei municipal antes da proposta.</div>
+    </div>`;
+}
+let voltarCidade=null;
+function voltarMunicipio(){
+  viewCity(municipios.indexOf(voltarCidade));
+  setTimeout(()=>document.querySelector('#analise-content .legal-row').scrollIntoView({block:'center'}),150);
+}
+function abrirLei(id){
+  voltarCidade=selectedCity;
+  kbFilter={q:'',cat:''};
+  document.getElementById('kb-search-input').value='';
+  document.querySelectorAll('.kb-cat').forEach(el=>el.classList.remove('active'));
+  renderKB();
+  showSec('base');
+  const v=document.getElementById('kb-voltar');
+  v.hidden=!voltarCidade;
+  if(voltarCidade)v.querySelector('span').textContent='Voltar para '+voltarCidade.n;
+  const e=document.getElementById('kb-'+id);
+  e.classList.add('open','alvo');
+  e.scrollIntoView({block:'center'});
+  setTimeout(()=>e.classList.remove('alvo'),2500);
+}
+
 function pilotoAnalise(m){
   return `
     <div class="city-header">
@@ -879,19 +935,7 @@ function pilotoAnalise(m){
       <canvas id="chart-city2" height="140"></canvas>
     </div>
 
-    <div class="card">
-      <div class="card-title"><i class="fa fa-gavel"></i> Base Legal</div>
-      <div class="legal-row">
-        <div class="legal-badge"><strong>LC 116/2003</strong> Grupo 15</div>
-        <div class="legal-badge"><strong>Tema 355/STJ</strong> Localização ISS</div>
-        <div class="legal-badge"><strong>Súmula 424/STJ</strong> Incidência ISS Bancos</div>
-        <div class="legal-badge"><strong>CTN art. 150 §4°</strong> Decadência 5 anos</div>
-        <div class="legal-badge"><strong>Lei 14.133/21 art. 74 III c</strong> Inexigibilidade</div>
-      </div>
-      <div style="font-size:13px;color:var(--fg3);line-height:1.7">
-        O ISS sobre serviços bancários (LC 116/2003, Grupo 15) é devido ao município do estabelecimento prestador (Tema 355/STJ). A Súmula 424/STJ confirma a <em>incidência</em> do ISS sobre serviços bancários em geral. A decadência aplica-se pelo CTN art. 150 §4° (5 anos a partir do fato gerador), permitindo auditar competências 2020–2025 ainda em 2026.
-      </div>
-    </div>
+    ${legalCard(m)}
 
     ${module2Card(m)}`;
 }
@@ -951,19 +995,7 @@ function preAnalise(m){
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title"><i class="fa fa-gavel"></i> Base Legal</div>
-      <div class="legal-row">
-        <div class="legal-badge"><strong>LC 116/2003</strong> Grupo 15</div>
-        <div class="legal-badge"><strong>Tema 355/STJ</strong> Localização ISS</div>
-        <div class="legal-badge"><strong>Súmula 424/STJ</strong> Incidência ISS Bancos</div>
-        <div class="legal-badge"><strong>CTN art. 150 §4°</strong> Decadência 5 anos</div>
-        <div class="legal-badge"><strong>Lei 14.133/21 art. 74 III c</strong> Inexigibilidade</div>
-      </div>
-      <div style="font-size:13px;color:var(--fg3);line-height:1.7">
-        O ISS sobre serviços bancários é devido ao município do estabelecimento prestador (Tema 355/STJ). A Súmula 424/STJ confirma a incidência. CTN art. 150 §4° permite auditar competências 2021–2026 ainda em 2026–2027.
-      </div>
-    </div>
+    ${legalCard(m)}
 
     ${module2Card(m)}
 
@@ -1214,6 +1246,7 @@ function showSec(id,btn){
     id==='dashboard'?'Dashboard':id==='municipios'?'Municípios':id==='analise'?'Análise':id==='modulos'?'Módulos':id==='roadmap'?'Roadmap':id==='base'?'Base de Conhecimento':'Simulador DRE'
   );
   if(id!=='analise'){selectedCity=null;}
+  document.getElementById('kb-voltar').hidden=true;
   closeDrawer();
 }
 
@@ -1384,12 +1417,12 @@ function toggleTheme(){
 
 // === KNOWLEDGE BASE ===
 const kbData=[
-  {id:1,cat:'Base Legal',title:'LC 116/2003 — ISS Bancário (Grupo 15)',body:`A Lei Complementar 116/2003 lista os serviços sujeitos ao ISS. O <strong>Grupo 15</strong> cobre serviços financeiros e bancários: 15.01 (administração de fundos), 15.02 (abertura de contas), 15.03 (localização de crédito), 15.04 (cartão de crédito/débito), 15.06 (fornecimento de crédito), 15.07 (emissão de títulos), 15.09 (custódia de bens), 15.10 (intermediação), 15.14 (consultoria financeira) e outros. Alíquota ISS: 2% a 5% (definida pelo município). Esta é a âncora legal de toda a auditoria.`,tags:['LC 116','ISS','bancos','grupo 15','alíquota']},
-  {id:2,cat:'Base Legal',title:'Súmula 424/STJ — Incidência do ISS sobre serviços bancários',body:`A Súmula 424 do STJ confirma: <em>"É legítima a incidência do ISS sobre os serviços prestados por instituições financeiras."</em> Editada em 2009, é precedente vinculante consolidado. Importância para o projeto: elimina defesas preliminares dos bancos sobre a própria incidência do ISS. A discussão atual é apenas sobre QUANTO e ONDE é devido, não SE é.`,tags:['Súmula 424','STJ','incidência','bancos']},
-  {id:3,cat:'Base Legal',title:'Tema 355/STJ — Localização do ISS bancário',body:`O Tema 355 do STJ (REsp 1.060.210/SC, recurso repetitivo) definiu: o ISS é devido ao município do <strong>estabelecimento prestador</strong> do serviço bancário, não ao município do tomador. Para bancos com agências em múltiplas cidades, o ISS deve ser pago ao município onde está a agência que presta o serviço. Impacto: municípios com agências bancárias têm direito ao ISS gerado nessas agências, independentemente da sede do banco.`,tags:['Tema 355','STJ','localização','estabelecimento prestador','REsp 1060210']},
-  {id:4,cat:'Base Legal',title:'ADI 5835/STF — Cartão de crédito e fundos de investimento',body:`A ADI 5835 do STF definiu localização específica: o ISS sobre cartão de crédito/débito (item 15.04) e fundos de investimento (item 15.01) é devido ao município do <strong>domicílio do tomador do serviço</strong> (pessoa que usa o cartão ou investe). Diverge do Tema 355/STJ para esses itens específicos. Municípios com grande base de titulares de cartão e investidores têm potencial ISS adicional sobre esses itens.`,tags:['ADI 5835','STF','cartão de crédito','fundos','localização']},
-  {id:5,cat:'Base Legal',title:'CTN art. 150 §4° — Decadência de 5 anos',body:`O CTN, art. 150 §4°, estabelece que nos tributos com lançamento por homologação (como o ISS), a decadência ocorre em <strong>5 anos a partir do fato gerador</strong>. Para o projeto em 2026: podem ser auditadas competências de 2021 a 2026. A partir de 2027, o ano de 2021 começa a prescrever. <strong>Urgência:</strong> a janela operacional ótima é 2026–2027 para capturar o máximo de competências auditáveis.`,tags:['CTN','decadência','5 anos','prescrição','prazo','CTN 150']},
-  {id:6,cat:'Base Legal',title:'Lei 14.133/2021 art. 74 III "c" — Inexigibilidade de licitação',body:`A nova Lei de Licitações (14.133/2021), art. 74, III, "c", permite contratação direta por <strong>inexigibilidade</strong> para serviços de natureza singular quando houver notória especialização. A consultoria ISS bancário se enquadra: (1) metodologia COSIF × DES-IF proprietária; (2) exige notória especialização técnica e jurídica; (3) confiança pessoal do gestor no especialista. Viabiliza contratos com prefeituras sem licitação demorada.`,tags:['Lei 14133','licitação','inexigibilidade','contratação direta']},
+  {id:1,cat:'Base Legal',title:'LC 116/2003 — ISS bancário (item 15 da lista)',body:`<strong>O que é:</strong> a lei nacional do ISS. O imposto é de cada município, mas a lista de serviços, o local da cobrança e os limites de alíquota são os mesmos no país todo.<br><br><strong>Serviços bancários (item 15), por exemplo:</strong><br>• 15.01: administração de fundos, consórcio, cartão de crédito ou débito<br>• 15.02: abertura e manutenção de contas<br>• 15.08: contratos e análise de crédito, aval e fiança<br>• 15.09: leasing<br>• 15.10: cobranças, recebimentos e pagamentos<br>• 15.14: emissão e manutenção de cartões<br>• 15.16: ordens de pagamento e transferências<br>• 15.18: serviços de crédito imobiliário<br><br><strong>Para qual município:</strong> em regra, o do estabelecimento prestador (art. 3º), que é onde o banco de fato presta o serviço, qualquer que seja o nome da unidade (art. 4º).<br><strong>Alíquota:</strong> de 2% (art. 8º-A) a 5% (art. 8º), definida na lei de cada município.<br><strong>O que não entra:</strong> depósitos, principal e juros das operações de crédito (art. 2º, III).<br><br><strong>Vale para:</strong> todos os municípios do Brasil. A alíquota e as obrigações, como a DES-IF, mudam de um para outro.<br><br><strong>Fonte oficial:</strong> <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" target="_blank" rel="noopener" onclick="event.stopPropagation()">LC 116/2003, Planalto</a> (conferido em 12/12/2026)`,tags:['LC 116','ISS','bancos','grupo 15','alíquota']},
+  {id:2,cat:'Base Legal',title:'Súmula 424/STJ — Incidência do ISS sobre serviços bancários',body:`<strong>O que diz:</strong> <em>"É legítima a incidência de ISS sobre os serviços bancários congêneres da lista anexa ao DL n. 406/1968 e à LC n. 56/1987."</em> (STJ, 10/03/2010)<br><br><strong>Na prática:</strong> a lista de serviços é fechada, mas cada item alcança os serviços semelhantes. O banco não deixa de pagar só porque deu outro nome à tarifa.<br><br><strong>Atenção:</strong> a súmula cita as listas anteriores à LC 116/2003 e não torna tributável toda receita do banco. Cada conta precisa corresponder a um item da lista. É aqui que os bancos costumam discutir.<br><br><strong>Vale para:</strong> todos os municípios do Brasil.<br><br><strong>Fonte oficial:</strong> <a href="https://arquivocidadao.stj.jus.br/index.php/sumula-424?onlyDirect=1" target="_blank" rel="noopener" onclick="event.stopPropagation()">Súmula 424, STJ</a> (conferido em 12/12/2026)`,tags:['Súmula 424','STJ','incidência','bancos']},
+  {id:3,cat:'Base Legal',title:'Tema 355/STJ — Para qual município vai o ISS do leasing',body:`<strong>O que diz:</strong> no leasing, desde a LC 116/2003, o ISS é do município onde o banco tem unidade com <strong>poder de decisão para conceder e aprovar o financiamento</strong> (REsp 1.060.210/SC, recurso repetitivo).<br><br><strong>Atenção em cidade pequena:</strong> ter agência não basta para cobrar o ISS do leasing. Se a aprovação acontece em outra cidade, o imposto tende a ser de lá.<br><br><strong>Demais serviços da agência</strong> (contas, tarifas, cobranças): a regra vem dos arts. 3º e 4º da LC 116/2003, o município do estabelecimento prestador. O Tema 355 trata só do leasing.<br><br><strong>Vale para:</strong> todos os municípios do Brasil.<br><br><strong>Fonte oficial:</strong> <a href="https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=355&cod_tema_final=355" target="_blank" rel="noopener" onclick="event.stopPropagation()">Tema 355, STJ</a> · <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" target="_blank" rel="noopener" onclick="event.stopPropagation()">LC 116/2003</a> (conferido em 12/12/2026)`,tags:['Tema 355','STJ','localização','estabelecimento prestador','REsp 1060210']},
+  {id:4,cat:'Base Legal',title:'ADI 5835/STF — Cartão, fundos, consórcio e leasing',body:`<strong>O que decidiu:</strong> o STF derrubou, em junho de 2023, as regras das LC 157/2016 e 175/2020 que mandavam o ISS para o município do cliente (tomador).<br><br><strong>Na prática:</strong> o ISS de administração de cartão, fundos, consórcio e leasing continua no município do <strong>estabelecimento prestador</strong>. Cidade com muitos titulares de cartão <strong>não</strong> pode cobrar só por isso.<br><br><strong>Para a estimativa:</strong> não somar esses serviços ao potencial de um município sem antes confirmar que a unidade que presta o serviço fica nele.<br><br><strong>Vale para:</strong> todos os municípios do Brasil.<br><br><strong>Fonte oficial:</strong> <a href="https://legis.senado.leg.br/norma/37148620/publicacao/37467949" target="_blank" rel="noopener" onclick="event.stopPropagation()">ADI 5835, decisão publicada</a> (conferido em 12/12/2026)`,tags:['ADI 5835','STF','cartão de crédito','fundos','localização']},
+  {id:5,cat:'Base Legal',title:'CTN art. 150 §4° — Decadência de 5 anos',body:`<strong>O que diz:</strong> no ISS, o banco declara e paga, e o município tem <strong>5 anos, contados do fato gerador</strong>, para cobrar a diferença. Depois disso perde o direito (decadência, não prescrição).<br><br><strong>Quando o prazo conta diferente:</strong><br>• Pagamento parcial: 5 anos do fato gerador (art. 150, §6º, incluído pela LC 236/2026)<br>• Sem declaração e sem pagamento: 5 anos a partir de 1º de janeiro do ano seguinte (art. 173, I, e Tema 163/STJ)<br>• Dolo, fraude ou simulação: também a partir de 1º de janeiro do ano seguinte (art. 150, §5º)<br><br><strong>Para o projeto:</strong> quando houve pagamento, cada mês que passa derruba um mês de cobrança. Em dezembro de 2026, o que se alcança começa em dezembro de 2021. Sem declaração nem pagamento, o ano de 2021 inteiro caduca em 31/12/2026.<br><br><strong>Vale para:</strong> todos os municípios do Brasil.<br><br><strong>Fonte oficial:</strong> <a href="https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm" target="_blank" rel="noopener" onclick="event.stopPropagation()">CTN, Planalto</a> · <a href="https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=163&cod_tema_final=163" target="_blank" rel="noopener" onclick="event.stopPropagation()">Tema 163, STJ</a> (conferido em 12/12/2026)`,tags:['CTN','decadência','5 anos','LC 236','prazo','CTN 150']},
+  {id:6,cat:'Base Legal',title:'Lei 14.133/2021 art. 74 III "c" — Contratação sem licitação',body:`<strong>O que diz:</strong> a prefeitura pode contratar direto, por <strong>inexigibilidade</strong>, "assessorias ou consultorias técnicas e auditorias financeiras ou tributárias", quando a competição é inviável e a empresa tem <strong>notória especialização</strong>.<br><br><strong>O que a prefeitura precisa demonstrar:</strong><br>• Que a disputa é inviável<br>• A notória especialização: experiência anterior, estudos, publicações, equipe técnica (art. 74, §3º)<br>• Que o trabalho será feito por quem justificou a contratação: é proibido subcontratar (art. 74, §4º)<br><br><strong>Atenção:</strong> não é automático. Empresa nova precisa comprovar a especialização da equipe, e quem confirma o enquadramento é a Procuradoria do município.<br><br><strong>Vale para:</strong> todos os municípios do Brasil. Em Minas, somar as regras do TCE-MG para contrato de êxito (Consulta 873.919).<br><br><strong>Fonte oficial:</strong> <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm" target="_blank" rel="noopener" onclick="event.stopPropagation()">Lei 14.133/2021, Planalto</a> (conferido em 12/12/2026)`,tags:['Lei 14133','licitação','inexigibilidade','contratação direta']},
   {id:7,cat:'Base Legal',title:'ADI 3089/STF — ISS sobre cartórios é constitucional',body:`A ADI 3089 do STF decidiu: a incidência do ISS sobre serviços notariais e de registro (cartórios) é <strong>constitucional</strong>. Mesmo sendo serviços delegados pelo poder público, os cartorários exercem atividade econômica sujeita ao ISS. Base: LC 116/2003, item 21.01. Fundamento para o Módulo 2: elimina qualquer argumento de que cartórios não pagam ISS.`,tags:['ADI 3089','STF','cartórios','constitucionalidade']},
   {id:8,cat:'Base Legal',title:'REsp 1.187.464/RS — Base de cálculo ISS nos cartórios',body:`O STJ definiu: a base de cálculo do ISS nos cartórios é o <strong>total dos emolumentos brutos</strong>, não o valor líquido após deduzir repasses obrigatórios (FUNAJURIS, FUNEJ, etc.). Importância: impede que os cartórios argumentem base de cálculo reduzida. O ISS incide sobre o valor total cobrado pelo ato notarial.`,tags:['REsp 1187464','STJ','cartórios','base de cálculo','emolumentos brutos']},
   {id:9,cat:'Metodologia',title:'COSIF — O que é e como usar na auditoria',body:`O COSIF (Plano Contábil das Instituições do Sistema Financeiro Nacional) é o plano contábil padronizado pelo Banco Central. As contas COSIF 7xxx (receitas de prestação de serviços) representam a base sobre a qual o ISS deveria ter sido calculado. Cruzamento COSIF × DES-IF identifica o gap: receitas de serviços reconhecidas contabilmente mas não declaradas ao município. Fonte: portal dadosabertos.bcb.gov.br (público, atualizado trimestralmente).`,tags:['COSIF','metodologia','banco central','receitas','auditoria','dadosabertos']},
@@ -1469,6 +1502,7 @@ function fiscoSend(msg){
     msgs.scrollTop=msgs.scrollHeight;
   },700+Math.random()*400);
 }
+function leiTxt(id){const e=kbData.find(x=>x.id===id);return `<strong>${e.title}</strong><br><br>${e.body}`;}
 function fiscoResponder(q){
   const ql=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   // Busca município
@@ -1482,12 +1516,12 @@ function fiscoResponder(q){
     return `<strong>${munMatch.n}</strong><br><br>• <strong>Potencial ISS:</strong> R$${munMatch.mi}M–R$${munMatch.mx}M<br>• <strong>Score:</strong> ${munMatch.sc}/100 — ${stT}<br>• <strong>População:</strong> ${munMatch.p} mil hab.<br>• <strong>Honorários est.:</strong> ${hon((munMatch.mi+munMatch.mx)/2,1)} (${tx()})<br>• <strong>Semáforo:</strong> ${munMatch.s==='v'?'🟢 Verde (alta)':'🟡 Amarelo (média)'}<br><br>${munMatch.st==='pre'?'📋 Pré-análise — pendente de contrato com a prefeitura.':munMatch.st==='analise'?'📊 Alta prioridade para abordagem em 2027.':'🏆 Piloto ativo — análise COSIF × DES-IF em andamento.'}`;
   }
   // Base legal
-  if(/sumula|súmula|424|stj/.test(ql))return '<strong>Súmula 424/STJ:</strong> "É legítima a incidência do ISS sobre os serviços prestados por instituições financeiras." — Editada em 2009, elimina qualquer defesa dos bancos sobre a incidência do ISS. A discussão atual é apenas sobre QUANTO e ONDE é devido.';
-  if(/tema 355|355|localizac|localização|estabeleciment/.test(ql))return '<strong>Tema 355/STJ (REsp 1.060.210/SC):</strong> O ISS é devido ao município do <strong>estabelecimento prestador</strong> do serviço bancário. Para bancos com agências em múltiplas cidades, o ISS deve ser pago ao município onde está a agência que presta o serviço.';
-  if(/adi 5835|5835|cartao|cartão|fundo/.test(ql))return '<strong>ADI 5835/STF:</strong> Para cartão de crédito/débito (item 15.04) e fundos de investimento (item 15.01), o ISS é devido ao município do <strong>domicílio do tomador</strong> (quem usa o cartão ou investe). É exceção ao Tema 355/STJ.';
-  if(/decad|prazo|ctn 150|art.? ?150|5 anos|quantos anos/.test(ql))return '<strong>Decadência (CTN art. 150 §4°):</strong> 5 anos a partir do fato gerador. Em 2026, pode-se auditar competências de 2021 a 2026. A partir de 2027, o ano de 2021 começa a prescrever. <strong>Urgência: a janela ótima é 2026-2027.</strong>';
-  if(/lc ?116|116\/2003|grupo 15|lista/.test(ql))return '<strong>LC 116/2003 — Grupo 15:</strong> Lista os serviços bancários sujeitos ao ISS — de 15.01 (fundos) a 15.16 (securitização). Alíquota: 2% a 5%, definida pelo município. Esta lei é a âncora legal de toda a auditoria.';
-  if(/inexigibilidade|licitac|14\.133|contrat/.test(ql))return '<strong>Lei 14.133/2021 art. 74 III "c":</strong> Permite contratação direta por inexigibilidade para serviços de natureza singular com notória especialização. A consultoria ISS bancário se enquadra: metodologia proprietária + especialização técnica e jurídica do Dr. Carlos Carvalho. Viabiliza contratos sem processo licitatório.';
+  if(/tema 355|355|localizac|localização|estabeleciment/.test(ql))return leiTxt(3);
+  if(/adi 5835|5835|cartao|cartão|fundo/.test(ql))return leiTxt(4);
+  if(/sumula|súmula|424|stj/.test(ql))return leiTxt(2);
+  if(/decad|prazo|ctn 150|art.? ?150|5 anos|quantos anos/.test(ql))return leiTxt(5);
+  if(/lc ?116|116\/2003|grupo 15|lista/.test(ql))return leiTxt(1);
+  if(/inexigibilidade|licitac|14\.133|contrat/.test(ql))return leiTxt(6);
   // Metodologia
   if(/cosif|como calcul|gap|metodolog|passo/.test(ql))return `<strong>Metodologia COSIF × DES-IF:</strong><br><br>1. COSIF (público — dadosabertos.bcb.gov.br): receitas de serviços bancários<br>2. DES-IF (via Secretaria de Fazenda): ISS declarado pelo banco<br>3. Gap = COSIF – DES-IF<br>4. ISS recuperável = Gap × 5% (alíquota)<br>5. Honorários = ISS × ${tx()}<br><br>Exemplo Santa Luzia: R$340M – R$183M = Gap R$157M × 5% = <strong>R$7,85M ISS</strong>`;
   if(/honorar|15%|20%|25%|quanto cobr|remuner/.test(ql))return `<strong>Honorários de êxito — ${tx()} do ISS recuperado.</strong><br><br>Modelo de contingência: a Munivero não cobra adiantado. Só recebe quando o município recebe. Exemplo: município recupera R$7,85M → Munivero recebe ${hon(7.85)}. Base legal: Lei 14.133/2021, art. 144 (remuneração variável vinculada ao desempenho).`;
