@@ -338,12 +338,23 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
 .chip.gA{background:var(--gold-bg);color:var(--gold);border:1px solid rgba(240,165,0,.3)}
 .chip.gL{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(127,178,229,.3)}
 .chip.gN{background:var(--bg4);color:var(--fg3);border:1px solid var(--border2)}
-.av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .av-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;padding:11px 13px;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;color:var(--fg2);text-align:left}
 .av-btn:hover,.av-btn:focus-visible{border-color:var(--gold);outline:none}
 .av-btn strong{color:var(--fg)}
-.av-btn span{color:var(--gold);font-weight:600;white-space:nowrap}
+.av-val{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.av-val b{color:var(--gold);font-weight:700;white-space:nowrap}
+.av-val small,.kpi-sub{font-size:11px;color:var(--fg3);line-height:1.35}
+.nota-fonte a{color:var(--gold)}
 .row2>*{min-width:0}
+@media(max-width:600px){
+.section table{min-width:0!important;width:100%}
+.section table th,.section table td{padding:9px 5px!important;font-size:12px!important;white-space:normal!important;overflow-wrap:break-word}
+.section table .chip{white-space:nowrap;padding:3px 5px;font-size:10px}
+.section table th{font-size:10px!important;letter-spacing:0!important;overflow-wrap:normal}
+#sec-municipios th:nth-child(3),#sec-municipios td:nth-child(3):not([colspan]),#sec-municipios th:nth-child(4),#sec-municipios td:nth-child(4),#sec-municipios th:nth-child(7),#sec-municipios td:nth-child(7){display:none}
+#card-cart th:nth-child(2),#card-cart td:nth-child(2),#card-cart th:nth-child(5),#card-cart td:nth-child(5){display:none}
+}
 .demo-badge{background:var(--bg3)!important;color:var(--fg2)!important;border-color:var(--border2)!important}
 </style>
 </head>
@@ -406,31 +417,33 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
           <div class="kpi-delta" id="k-mun-d"></div>
         </div>
         <div class="kpi-card green">
-          <div class="kpi-label"><i class="fa fa-university"></i> Bancos · a recuperar</div>
+          <div class="kpi-label"><i class="fa fa-university"></i> ISS de bancos a recuperar</div>
           <div class="kpi-value" id="k-ban"></div>
           <div class="kpi-delta" id="k-ban-d"></div>
         </div>
         <div class="kpi-card blue">
           <div class="kpi-label"><i class="fa fa-handshake"></i> <span>Honorários Munivero (<span data-tx>20%</span>)</span></div>
           <div class="kpi-value" id="k-hon"></div>
-          <div class="kpi-delta">Sem Belo Horizonte, se todos contratarem</div>
+          <div class="kpi-delta">20% do ISS de bancos a recuperar, se todos contratarem, sem Belo Horizonte</div>
         </div>
         <div class="kpi-card purple">
-          <div class="kpi-label"><i class="fa fa-stamp"></i> Cartórios · ISS devido</div>
+          <div class="kpi-label"><i class="fa fa-stamp"></i> ISS devido pelos cartórios, por ano</div>
           <div class="kpi-value" id="k-car"></div>
           <div class="kpi-delta" id="k-car-d"></div>
         </div>
       </div>
-      <div class="nota-fonte" style="margin:-12px 2px 20px">Bancos: estimativa, cenário moderado da nota técnica sobre o ISS publicado no Tesouro. Belo Horizonte fica fora da soma porque sozinha daria mais <span id="k-bh"></span>. Cartórios: emolumentos oficiais do TJMG em 12 meses; é o que deveria ser pago, não o que falta.</div>
+      <div class="nota-fonte" style="margin:-12px 2px 20px"><strong>De onde saem:</strong> municípios e grupos, do TSE (eleição de 2024). ISS de bancos, estimativa no cenário moderado: ISS de 2021 a 2025 publicado no Tesouro × 20% que vem de bancos × 30% não declarado × 1,40 de juros e multa (premissas da nota técnica). Belo Horizonte fica fora da soma porque sozinha daria mais <span id="k-bh"></span>. Cartórios: emolumentos de nov/2025 a out/2026, do TJMG; é o que deveria ser pago por ano, não o que falta.</div>
 
 <div class="card">
         <div class="card-title"><i class="fa fa-trophy"></i> Top 10 por prioridade</div>
+        <div class="nota-fonte" style="margin:-6px 0 12px">Valor ao lado de cada cidade: <strong>ISS de bancos que a prefeitura pode recuperar em 5 anos</strong> (estimativa, cenário moderado). Fonte do cálculo: ISS arrecadado de 2021 a 2025, Tesouro Nacional.</div>
         <div id="top-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0"></div>
         <div class="nota-fonte">Prioridade = potencial dos bancos × peso do grupo (AVANTE 1,5 · Aliado 1,2 · Neutro 1,0). ⚠ = valor pode estar superestimado, por peso de outros setores.</div>
       </div>
 
       <div class="card">
-        <div class="card-title"><i class="fa fa-star"></i> Maiores cidades com prefeito do AVANTE</div>
+        <div class="card-title"><i class="fa fa-star"></i> Prefeitos do AVANTE: as 10 cidades com mais ISS de bancos a recuperar</div>
+        <div class="nota-fonte" style="margin:-6px 0 12px">Valor ao lado de cada cidade: <strong>ISS de bancos que a prefeitura pode recuperar em 5 anos</strong> (estimativa, cenário moderado). Conta: ISS arrecadado de 2021 a 2025 (Tesouro Nacional) × 20% que vem de bancos × 30% não declarado × 1,40 de juros e multa. Partido do prefeito: TSE, 2024.</div>
         <div id="top-avante" class="av-grid"></div>
       </div>
 
@@ -486,10 +499,10 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
               <tr>
                 <th>Município</th>
                 <th>Grupo</th>
-                <th>População</th>
+                <th>População (IBGE 2025)</th>
                 <th>Atendimento</th>
-                <th>Bancos, 5 anos</th>
-                <th>Cartórios, ISS</th>
+                <th>ISS de bancos a recuperar, 5 anos</th>
+                <th>ISS devido pelos cartórios</th>
                 <th>Prioridade</th>
               
 </tr>
@@ -503,7 +516,7 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
         </div>
       </div>
 
-      <div class="nota-fonte" style="margin-top:14px"><strong>Grupos (TSE, eleição de 2024):</strong> AVANTE = prefeito do partido. Aliado = AVANTE na coligação que venceu. Neutro = sem o AVANTE na chapa vencedora. Coligação mostra aliança local; não garante acesso ao prefeito.<br><strong>Prioridade:</strong> potencial × peso do grupo. Alta a partir de R$5M, média de R$1M a R$5M, baixa abaixo de R$1M. "A apurar": sem agência nem posto de banco, ou sem ISS publicado. A cidade continua elegível.</div>
+      <div class="nota-fonte" style="margin-top:14px"><strong>ISS de bancos a recuperar:</strong> estimativa em 5 anos, do cenário conservador ao agressivo, calculada sobre o ISS de 2021 a 2025 (Tesouro Nacional). ⚠ = pode estar superestimado, por peso de outros setores.<br><strong>ISS devido pelos cartórios:</strong> 5% dos emolumentos de nov/2025 a out/2026 (TJMG). É o total devido por ano, não o que falta.<br><strong>Atendimento:</strong> Banco Central, 10/12/2026.<br><strong>Grupos (TSE, eleição de 2024):</strong> AVANTE = prefeito do partido. Aliado = AVANTE na coligação que venceu. Neutro = sem o AVANTE na chapa vencedora. Coligação mostra aliança local; não garante acesso ao prefeito.<br><strong>Prioridade:</strong> ISS de bancos a recuperar (moderado) × peso do grupo (AVANTE 1,5 · Aliado 1,2 · Neutro 1,0). Alta a partir de R$5M, média de R$1M a R$5M, baixa abaixo de R$1M. "A apurar": sem agência nem posto de banco, ou sem ISS publicado. A cidade continua elegível.</div>
     </div>
 
     
@@ -542,7 +555,7 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
           <div class="phase-title">Expansão MG</div>
           <div class="phase-period">2027–2028</div>
           <ul class="phase-items">
-            <li>5–10 municípios</li>
+            <li>Meta: 5 a 10 municípios com contrato</li>
             <li>Módulos 3 a 5: cooperativas e saúde</li>
             <li>Plataforma operacional</li>
             <li>Equipe de análise</li>
@@ -576,7 +589,7 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
         <div class="card-title"><i class="fa fa-exchange-alt"></i> ISS → IBS: janela operacional 2026–2037</div>
         <div class="tbl-wrap">
           <table>
-            <thead><tr><th>Período</th><th>Vigência</th><th>ISS</th><th>IBS</th><th>Oportunidade</th></tr></thead>
+            <thead><tr><th>Período</th><th>Vigência</th><th>ISS: parte da alíquota atual</th><th>IBS: parte da alíquota cheia</th><th>Oportunidade</th></tr></thead>
             <tbody>
               <tr><td>2026–2028</td><td>Transição início</td><td>Alíquota plena</td><td>Fase de teste</td><td style="color:var(--green)">Auditoria ISS retroativa (5 anos)</td></tr>
               <tr><td>2029–2032</td><td>Coexistência</td><td>90% → 60%</td><td>10% → 40%</td><td style="color:var(--yellow)">ISS + início IBS</td></tr>
@@ -593,7 +606,7 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
     <!-- SIMULADOR DRE -->
     <div class="section" id="sec-simulador">
       <div class="section-title">Simulador DRE — Munivero</div>
-      <div class="section-sub">Projeção de receita e lucro por número de contratos ativos</div>
+      <div class="section-sub">Simulação, não previsão: quanto a Munivero receberia e lucraria em um ano</div>
 
       <div class="card">
         <div class="card-title"><i class="fa fa-sliders"></i> Parâmetros da simulação</div>
@@ -603,29 +616,27 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
           <span class="slider-val" id="sl-mun-val">3</span>
         </div>
         <div class="slider-row">
-          <span class="slider-label">ISS médio recuperado (R$ M):</span>
-          <input type="range" id="sl-iss" min="0.5" max="20" step="0.5" value="8" oninput="updateDRE()">
-          <span class="slider-val" id="sl-iss-val">R$8M</span>
+          <span class="slider-label">ISS recuperado por município:</span>
+          <input type="range" id="sl-iss" min="0.1" max="20" step="0.1" value="8" oninput="simOrigem='Valor escolhido por você no controle.';updateDRE()">
+          <span class="slider-val" id="sl-iss-val"></span>
         </div>
-        <canvas id="chart-dre" height="200"></canvas>
+        <div class="nota-fonte" style="margin:-6px 0 14px" id="sim-origem"></div>
+        <div class="slider-row">
+          <span class="slider-label">Custo mensal por município:</span>
+          <input type="range" id="sl-opex" min="0" max="50" step="1" value="10" oninput="updateDRE()">
+          <span class="slider-val" id="sl-opex-val"></span>
+        </div>
+        <div class="nota-fonte" style="margin:-6px 0 14px">Premissa para simular, ainda sem orçamento por trás. Mova o controle quando houver o custo real.</div>
+        <div class="graf"><canvas id="chart-dre"></canvas></div>
       </div>
 
       <div class="card">
-        <div class="card-title"><i class="fa fa-table"></i> DRE Demonstrativo</div>
-        <div class="tbl-wrap">
-          <table class="dre-table">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th>Honorário de 20%</th>
-              </tr>
-            </thead>
-            <tbody id="dre-body"></tbody>
-          </table>
-        </div>
-        <div style="margin-top:12px;font-size:12px;color:var(--fg3)">
-          * Honorários de êxito: 20% do ISS recuperado · OPEX: R$10k/mês · Tributação: Lucro Presumido (~18,33%)
-        </div>
+        <div class="card-title"><i class="fa fa-table"></i> Resultado simulado da Munivero em um ano</div>
+        <div class="tbl-wrap"><table class="dre-table">
+          <thead><tr><th>Item</th><th>Valor no ano</th></tr></thead>
+          <tbody id="dre-body"></tbody>
+        </table></div>
+        <div class="nota-fonte"><strong>Como a conta é feita:</strong> supõe que todo o ISS entra no caixa das prefeituras em um único ano. Impostos pelo Lucro Presumido: a base é 32% da receita, com acréscimo de 20% nesse percentual sobre o que passar de R$5M no ano. Fontes: <a href="https://www.planalto.gov.br/ccivil_03/leis/l9249.htm" target="_blank" rel="noopener">Lei 9.249/1995</a> e <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp224.htm" target="_blank" rel="noopener">LC 224/2025</a>. Em 2027 a CBS substitui o PIS e a Cofins, e esse item muda. Confirmar com o contador.</div>
       </div>
     </div><!-- /sec-simulador -->
 
@@ -795,7 +806,7 @@ function renderMunTable(){
       <td>${pop(m)}</td>
       <td>${ATEND[m.at]}</td>
       <td style="color:${m.banco?'var(--gold)':'var(--fg3)'};font-weight:600;white-space:nowrap">${faixa(m)}${m.alerta?AVISO:''}</td>
-      <td style="white-space:nowrap">${rs(m.issCart)}/ano</td>
+      <td style="white-space:nowrap">${rs(m.issCart)} por ano</td>
       <td style="white-space:nowrap">${prioChip(m)}</td>
     </tr>`).join('')||'<tr><td colspan="7" style="text-align:center;padding:26px;color:var(--fg3)">Nenhum município com esses filtros.</td></tr>';
   document.getElementById('pg-info').textContent=total?`${total} município${total!==1?'s':''} · mostrando ${start+1}–${Math.min(end,total)}`:'0 municípios';
@@ -885,8 +896,8 @@ function telaCidade(m){
       <div class="city-info">
         <div class="city-name">${m.n}${m.piloto?' — Piloto':''}</div>
         <div class="city-meta">
-          <span><i class="fa fa-users"></i> ${pop(m)} habitantes</span>
-          <span><i class="fa fa-landmark"></i> Prefeitura: ${m.pt}</span>
+          <span><i class="fa fa-users"></i> ${pop(m)} habitantes (IBGE 2025)</span>
+          <span><i class="fa fa-landmark"></i> Partido do prefeito: ${m.pt}</span>
           <span><i class="fa fa-university"></i> ${ATEND[m.at]}</span>
           <span><i class="fa fa-stamp"></i> ${cartAtivos(m).length} cartório${cartAtivos(m).length!==1?'s':''}</span>
         </div>
@@ -894,12 +905,14 @@ function telaCidade(m){
       </div>
       <div class="city-kpis">
         <div class="city-kpi">
-          <div class="city-kpi-label">Bancos · a recuperar</div>
+          <div class="city-kpi-label">ISS de bancos a recuperar</div>
           <div class="city-kpi-value">${m.banco?rs(m.mid):'A apurar'}</div>
+          <div class="kpi-sub">${m.banco?'Estimativa, 5 anos, cenário moderado':'Falta dado para estimar'}</div>
         </div>
         <div class="city-kpi" style="margin-left:20px">
-          <div class="city-kpi-label">Cartórios · ISS por ano</div>
+          <div class="city-kpi-label">ISS devido pelos cartórios</div>
           <div class="city-kpi-value">${rs(m.issCart)}</div>
+          <div class="kpi-sub">Por ano: 5% dos emolumentos (TJMG)</div>
         </div>
       </div>
     </div>
@@ -912,35 +925,35 @@ function telaCidade(m){
 
     <div class="row2">
       <div class="card">
-        <div class="card-title"><i class="fa fa-calculator"></i> Módulo 1 · Bancos: potencial em 5 anos</div>
+        <div class="card-title"><i class="fa fa-calculator"></i> Módulo 1 · ISS de bancos a recuperar em 5 anos</div>
         ${m.banco?`<div class="tbl-wrap"><table>
-          <thead><tr><th>Cenário</th><th>ISS de bancos</th><th>Não declarado</th><th>A recuperar*</th></tr></thead>
-          <tbody>${CEN.map((c,i)=>`<tr${i===1?' class="linha-med"':''}><td>${c.n}</td><td>${c.b*100}% do total</td><td>${c.g*100}%</td><td><strong style="color:var(--gold)">${rs(m.cen[i])}</strong></td></tr>`).join('')}</tbody>
+          <thead><tr><th>Cenário</th><th>A recuperar*</th><th>Vem de bancos</th><th>Não declarado</th></tr></thead>
+          <tbody>${CEN.map((c,i)=>`<tr${i===1?' class="linha-med"':''}><td>${c.n}</td><td><strong style="color:var(--gold)">${rs(m.cen[i])}</strong></td><td>${c.b*100}%</td><td>${c.g*100}%</td></tr>`).join('')}</tbody>
         </table></div>
-        <div class="gap-row" style="margin-top:10px"><div class="gap-label">ISS total arrecadado em 5 anos</div><div class="gap-val cosif">${rs(m.s5)}</div></div>
-        <div class="gap-row"><div class="gap-label">Honorários Munivero (${tx()} do moderado)</div><div class="gap-val green">${rs(m.mid*TAXA/100)}</div></div>
-        <div class="nota-fonte">* Método da nota técnica, com correção de 1,40. ${m.bh?'<strong style="color:var(--yellow)">Atenção: a capital concentra muitos outros serviços, e os percentuais foram pensados para cidades médias. O valor pode estar superestimado.</strong>':m.alerta?'<strong style="color:var(--yellow)">Atenção: o ISS desta cidade é alto para o tamanho dela, o que sugere peso de outro setor, como mineração ou indústria. A parte dos bancos pode estar superestimada.</strong>':''}</div>`
+        <div class="gap-row" style="margin-top:10px"><div class="gap-label">ISS total que a prefeitura arrecadou, 2021 a 2025 (Tesouro)${m.iss.some(v=>!v)?', com média no ano sem dado':''}</div><div class="gap-val cosif">${rs(m.s5)}</div></div>
+        <div class="gap-row"><div class="gap-label">Honorário da Munivero: ${tx()} do cenário moderado</div><div class="gap-val green">${rs(m.mid*TAXA/100)}</div></div>
+        <div class="nota-fonte">* Conta: ISS total × parte que vem de bancos × parte que os bancos não declararam × 1,40 (juros e multa). Os percentuais e o 1,40 são premissas da nota técnica do projeto, não dados medidos nesta cidade. ${m.bh?'<strong style="color:var(--yellow)">Atenção: a capital concentra muitos outros serviços, e os percentuais foram pensados para cidades médias. O valor pode estar superestimado.</strong>':m.alerta?'<strong style="color:var(--yellow)">Atenção: o ISS desta cidade é alto para o tamanho dela, o que sugere peso de outro setor, como mineração ou indústria. A parte dos bancos pode estar superestimada.</strong>':''}</div>`
         :`<div class="apurar"><strong>Potencial a apurar.</strong> ${m.at==='a'||m.at==='p'?'A cidade não tem o ISS publicado no Tesouro nos últimos 5 anos.':'Não ter agência não exclui a cidade. Falta verificar quem atende os moradores e para qual município o ISS está indo.'}</div>`}
       </div>
       <div class="card">
         <div class="card-title"><i class="fa fa-university"></i> Quem atende na cidade</div>
         <div class="atend">${atendTxt(m)}</div>
         ${m.b.length?`<div class="tbl-wrap" style="margin-top:12px"><table>
-          <thead><tr><th>Banco</th><th>Agências</th><th>Crédito</th><th>Depósitos</th></tr></thead>
+          <thead><tr><th>Banco</th><th>Agências</th><th>Saldo de crédito</th><th>Saldo de depósitos</th></tr></thead>
           <tbody>${m.b.map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td>${rs(b[2]*1e6)}</td><td>${rs(b[3]*1e6)}</td></tr>`).join('')}</tbody>
         </table></div>`:''}
-        <div class="nota-fonte">Banco Central: postos e agências em 10/12/2026; saldos (ESTBAN) em set/2026. Depósitos: poupança e a prazo.</div>
+        <div class="nota-fonte">Banco Central: postos e agências em 10/12/2026; saldos (ESTBAN) em set/2026. Crédito: operações das agências da cidade. Depósitos: poupança e a prazo. São o tamanho do banco na cidade, não valor a recuperar.</div>
       </div>
     </div>
 
     <div class="row2">
       ${m.banco?`<div class="card">
-        <div class="card-title"><i class="fa fa-chart-bar"></i> COSIF × DES-IF estimado${m.b.length?' por banco':''}</div>
+        <div class="card-title"><i class="fa fa-chart-bar"></i> ISS de bancos em 5 anos: COSIF × DES-IF (estimativa)</div>
         <div class="graf"><canvas id="chart-bancos"></canvas></div>
-        <div class="nota-fonte">ISS de bancos em 5 anos no cenário moderado, sem correção.${m.b.length?' Divisão entre os bancos pelo tamanho de cada um na cidade.':''} Bloco âmbar = GAP.</div>
+        <div class="nota-fonte">Simulação do cenário moderado, sem os juros e a multa. Não são declarações reais dos bancos.${m.b.length?' Divisão entre os bancos pelo tamanho de cada um na cidade.':''} Bloco âmbar = GAP, o ISS não declarado.</div>
       </div>`:''}
       <div class="card">
-        <div class="card-title"><i class="fa fa-chart-line"></i> ISS arrecadado pela prefeitura</div>
+        <div class="card-title"><i class="fa fa-chart-line"></i> ISS total arrecadado pela prefeitura, por ano</div>
         ${m.iss.some(v=>v)?`<div class="graf"><canvas id="chart-iss"></canvas></div>`:'<div class="apurar">Sem ISS publicado no Tesouro para esta cidade de 2021 a 2025.</div>'}
         <div class="nota-fonte">Tesouro Nacional (SICONFI), RREO Anexo 3: todos os setores, não só bancos.${m.iss.some(v=>v)&&m.iss.some(v=>!v)?' Ano sem barra: a prefeitura não publicou.':''}${m.anoBaixo?' <strong>Um dos anos está muito abaixo dos outros no Tesouro; conferir com a prefeitura.</strong>':''}</div>
       </div>
@@ -976,9 +989,10 @@ Fontes: Banco Central, Tesouro Nacional e TJMG. O valor real depende da DES-IF e
   navigator.clipboard?navigator.clipboard.writeText(t).then(ok,antigo):antigo();
 }
 function simularCidade(){
-  const m=selectedCity,s=document.getElementById('sl-iss');
+  const m=selectedCity,s=document.getElementById('sl-iss'),x=m.mid||m.issCart*5;
   document.getElementById('sl-mun').value=1;
-  s.value=Math.max(.5,Math.min(20,Math.round((m.mid||m.issCart*5)/5e5)/2));
+  s.max=Math.max(20,Math.ceil(x/1e6));s.value=Math.max(.1,x/1e6);
+  simOrigem=m.mid?`Valor de ${m.n}: ISS de bancos a recuperar em 5 anos, estimativa no cenário moderado.`:`Valor de ${m.n}: todo o ISS devido pelos cartórios em 5 anos. É o teto, porque supõe que nada foi pago.`;
   showSec('simulador',null);updateDRE();
 }
 
@@ -987,7 +1001,7 @@ function renderMainCharts(){
   const top=municipios.slice(0,10),mk=(sl,of)=>`
     <div style="border-right:${of===0?'1px solid var(--border)':'none'}">
       <table style="width:100%">
-        <thead><tr style="font-size:11px;color:var(--fg3)"><th style="padding:8px 12px">#</th><th>Município</th><th>Grupo</th><th style="padding:8px 12px">Bancos, moderado</th></tr></thead>
+        <thead><tr style="font-size:11px;color:var(--fg3)"><th style="padding:8px 12px">#</th><th>Município</th><th>Grupo</th><th style="padding:8px 12px">ISS a recuperar</th></tr></thead>
         <tbody>${sl.map((m,i)=>`<tr onclick="viewCity(${municipios.indexOf(m)})" style="cursor:pointer">
             <td style="padding:9px 12px;font-size:13px;color:var(--fg3);font-weight:600">${i+of+1}</td>
             <td style="padding:9px 6px;font-size:13px;color:var(--fg)">${m.n}${m.piloto?' <span class="chip piloto">Piloto</span>':''}</td>
@@ -999,14 +1013,14 @@ function renderMainCharts(){
     </div>`;
   document.getElementById('top-grid').innerHTML=mk(top.slice(0,5),0)+mk(top.slice(5),5);
   const av=municipios.filter(m=>m.g==='A').sort((a,b)=>b.pond-a.pond).slice(0,10);
-  document.getElementById('top-avante').innerHTML=av.map(m=>`<button type="button" class="av-btn" onclick="viewCity(${municipios.indexOf(m)})"><strong>${m.n}</strong><span>${rs(m.mid)}</span></button>`).join('');
+  document.getElementById('top-avante').innerHTML=av.map(m=>`<button type="button" class="av-btn" onclick="viewCity(${municipios.indexOf(m)})"><strong>${m.n}</strong><span class="av-val"><b>${rs(m.mid)}</b><small>ISS a recuperar</small></span></button>`).join('');
   const t=(id,v)=>document.getElementById(id).textContent=v,S=f=>soma(municipios.map(f)),q=g=>municipios.filter(m=>m.g===g).length;
   t('k-mun',municipios.length);t('k-mun-d',`${q('A')} AVANTE · ${q('L')} aliados · ${q('N')} neutros`);
   const X=f=>soma(municipios.filter(m=>!m.bh).map(f)),bh=municipios.find(m=>m.bh);
-  t('k-ban',rs(X(m=>m.mid)));t('k-ban-d',`5 anos, sem Belo Horizonte · de ${rs(X(m=>m.cen[0]))} a ${rs(X(m=>m.cen[2]))}`);
+  t('k-ban',rs(X(m=>m.mid)));t('k-ban-d',`Estimativa, 5 anos, sem Belo Horizonte. Do conservador ao agressivo: ${rs(X(m=>m.cen[0]))} a ${rs(X(m=>m.cen[2]))}`);
   t('k-bh',rs(bh.mid));
   t('k-hon',rs(X(m=>m.mid)*TAXA/100));
-  t('k-car',rs(S(m=>m.issCart)));t('k-car-d',`Por ano, a 5% · ${S(m=>cartAtivos(m).length).toLocaleString('pt-BR')} cartórios`);
+  t('k-car',rs(S(m=>m.issCart)));t('k-car-d',`5% dos emolumentos de 12 meses de ${S(m=>cartAtivos(m).length).toLocaleString('pt-BR')} cartórios (TJMG)`);
   document.querySelectorAll('[data-nmun]').forEach(e=>e.textContent=municipios.length);
 }
 
@@ -1033,58 +1047,33 @@ function graficoIss(m){
 }
 
 // === DRE ===
-let dreChart=null;
+// Lucro Presumido sobre a RECEITA: Lei 9.249/1995, arts. 3º, 15 e 20; Lei 7.689/1988, art. 3º; LC 224/2025, art. 4º, §§ 4º e 5º (redação da LC 239/2026)
+function impostosLP(r){ // r = receita anual em R$
+  const base=.32*Math.min(r,5e6)+.32*1.2*Math.max(0,r-5e6);
+  return {pc:r*.0365,iss:r*ALIQ,ir:base*.15+Math.max(0,base-240000)*.10,cs:base*.09};
+}
+let dreChart=null,simOrigem='';
 function updateDRE(){
-  const mun=parseInt(document.getElementById('sl-mun').value);
-  const iss=parseFloat(document.getElementById('sl-iss').value);
-  document.getElementById('sl-mun-val').textContent=mun;
-  document.getElementById('sl-iss-val').textContent=`R$${iss}M`;
-
-  const taxas=[TAXA];
-  const scenarios=taxas.map(v=>v/100);
-  const labels=['Honorário de 20%'];
-  const receitas=scenarios.map(p=>mun*iss*p);
-  const opex=0.12*mun;
-  const ebtidas=receitas.map(r=>r-opex);
-  const impostos=ebtidas.map(e=>Math.max(0,e*.1833));
-  const lucros=ebtidas.map((e,i)=>e-impostos[i]);
-
-  const ctx=document.getElementById('chart-dre').getContext('2d');
+  const v=id=>parseFloat(document.getElementById(id).value),t=(id,x)=>document.getElementById(id).textContent=x;
+  const mun=v('sl-mun'),iss=v('sl-iss')*1e6,custo=v('sl-opex')*1e3;
+  t('sl-mun-val',mun);t('sl-iss-val',rs(iss));t('sl-opex-val',rs(custo));
+  t('sim-origem',simOrigem||'R$8,0M é só um exemplo para começar. Para usar o valor de uma cidade, abra a cidade e clique em "Simular honorário".');
+  const rec=mun*iss*TAXA/100,op=mun*custo*12,i=impostosLP(rec),ebitda=rec-i.pc-i.iss-op,lucro=ebitda-i.ir-i.cs;
+  const f=x=>(x<0?'−':'')+rs(Math.abs(x));
   if(dreChart)dreChart.destroy();
-  dreChart=new Chart(ctx,{
-    type:'bar',
-    data:{
-      labels:labels,
-      datasets:[
-        {label:'Receita bruta (R$M)',data:receitas.map(v=>+v.toFixed(2)),maxBarThickness:140,backgroundColor:'rgba(127,178,229,1)',borderColor:'rgba(127,178,229,1)',borderWidth:1.5,borderRadius:5},
-        {label:'Lucro líquido (R$M)',data:lucros.map(v=>+v.toFixed(2)),maxBarThickness:140,backgroundColor:'rgba(63,185,80,1)',borderColor:'rgba(63,185,80,1)',borderWidth:1.5,borderRadius:5}
-      ]
-    },
-    options:{
-      responsive:true,
-      plugins:{legend:{labels:{color:()=>temaCor('--fg3'),font:{size:12}}},tooltip:{callbacks:{label:v=>`R$${v.raw}M`}}},
-      scales:{
-        x:{grid:{color:'rgba(140,159,179,.18)'},ticks:{color:()=>temaCor('--fg3')}},
-        y:{grid:{color:'rgba(140,159,179,.18)'},ticks:{color:()=>temaCor('--fg3'),callback:v=>`R$${v}M`},beginAtZero:true}
-      }
-    }
-  });
-
-  const tbody=document.getElementById('dre-body');
-  const fmt=v=>`R$${(v).toFixed(2).replace('.',',')}M`;
-  tbody.innerHTML=`
-    <tr class="section-head"><td colspan="2">Receita</td></tr>
-    <tr><td>Honorários de êxito (${mun} mun. × R$${iss}M)</td>${scenarios.map((_,i)=>`<td style="color:var(--blue)">${fmt(receitas[i])}</td>`).join('')}</tr>
-    <tr class="section-head"><td colspan="2">Custos</td></tr>
-    <tr><td>OPEX (R$10k/mês × ${mun} mun.)</td>${scenarios.map(()=>`<td style="color:var(--red)">-${fmt(opex)}</td>`).join('')}</tr>
-    <tr class="total"><td>EBITDA</td>${ebtidas.map(v=>`<td class="${v>0?'pos':''}">${fmt(v)}</td>`).join('')}</tr>
-    <tr class="section-head"><td colspan="2">Impostos</td></tr>
-    <tr><td>Tributos — Lucro Presumido (~18,33%)</td>${impostos.map(v=>`<td style="color:var(--red)">-${fmt(v)}</td>`).join('')}</tr>
-    <tr class="total"><td>Lucro Líquido</td>${lucros.map(v=>`<td class="${v>0?'pos':''}">${fmt(v)}</td>`).join('')}</tr>
-  `;
+  dreChart=new Chart(document.getElementById('chart-dre').getContext('2d'),{type:'bar',
+    data:{labels:['Receita (honorários)','Custos e impostos','Lucro líquido'],datasets:[{data:[rec,rec-lucro,lucro],backgroundColor:()=>[temaCor('--blue'),temaCor('--red'),temaCor('--green')],borderRadius:5,maxBarThickness:110}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>' '+f(x.raw)}}},scales:{x:eixo(),y:eixo(1)}}});
+  const l=(a,b,c)=>`<tr><td>${a}</td><td style="color:var(--${c});white-space:nowrap">${b}</td></tr>`,h=a=>`<tr class="section-head"><td colspan="2">${a}</td></tr>`;
+  document.getElementById('dre-body').innerHTML=h('Receita')
+    +l(`Honorário de êxito: ${TAXA}% de ${rs(mun*iss)} (${mun} município${mun>1?'s':''} × ${rs(iss)})`,f(rec),'blue')
+    +h('Impostos sobre a receita')+l('PIS e Cofins: 3,65% da receita',f(-i.pc),'red')+l('ISS da Munivero: 5% da receita (teto legal)',f(-i.iss),'red')
+    +h('Custos')+l(`Operação: ${rs(custo)} por mês × 12 meses × ${mun} município${mun>1?'s':''}`,f(-op),'red')
+    +`<tr class="total"><td>EBITDA (resultado antes de IRPJ e CSLL)</td><td class="${ebitda>0?'pos':''}">${f(ebitda)}</td></tr>`
+    +h('Impostos sobre o lucro presumido')+l('IRPJ: 15% + 10% sobre o que passa de R$240 mil por ano',f(-i.ir),'red')+l('CSLL: 9%',f(-i.cs),'red')
+    +`<tr class="total"><td>Lucro líquido no ano</td><td class="${lucro>0?'pos':''}">${f(lucro)}</td></tr>`;
 }
 
-// === MODULES RENDER ===
 function renderModules(){
   const el=document.getElementById('mod-grid');
   el.innerHTML=modulos.map(m=>`
@@ -1260,7 +1249,7 @@ function fiscoResponder(q){
   const munMatch=municipios.filter(m=>new RegExp('(^|[^a-z])'+semAc(m.n).replace(/[^a-z]+/g,'[^a-z]+')+'($|[^a-z])').test(ql)).sort((a,b)=>b.n.length-a.n.length)[0];
   if(munMatch){
     const m=munMatch;
-    return `<strong>${m.n}</strong> · ${GRUPO[m.g]}<br><br>• <strong>População:</strong> ${pop(m)}<br>• <strong>Atendimento:</strong> ${ATEND[m.at]}${m.b.length?' ('+m.b.map(b=>b[0]).join(', ')+')':''}<br>• <strong>Bancos, a recuperar em 5 anos:</strong> ${m.banco?faixa(m)+' (estimativa)':'a apurar'}<br>${m.banco?`• <strong>Honorário no cenário moderado:</strong> ${rs(m.mid*TAXA/100)}<br>`:''}• <strong>Cartórios:</strong> ${cartAtivos(m).length}, com ${rs(m.emol)} em emolumentos; ISS de até ${rs(m.issCart)} por ano<br>• <strong>Prioridade:</strong> ${PRIO[m.pr][0]}<br><br><button class="btn btn-gold btn-sm" onclick="closeFisco();viewCity(${municipios.indexOf(m)})">Abrir a análise</button>`;
+    return `<strong>${m.n}</strong> · ${GRUPO[m.g]}<br><br>• <strong>População:</strong> ${pop(m)}<br>• <strong>Atendimento:</strong> ${ATEND[m.at]}${m.b.length?' ('+m.b.map(b=>b[0]).join(', ')+')':''}<br>• <strong>ISS de bancos a recuperar em 5 anos:</strong> ${m.banco?faixa(m)+' (estimativa)':'a apurar'}<br>${m.banco?`• <strong>Honorário no cenário moderado:</strong> ${rs(m.mid*TAXA/100)}<br>`:''}• <strong>Cartórios:</strong> ${cartAtivos(m).length}, com ${rs(m.emol)} em emolumentos; ISS devido de até ${rs(m.issCart)} por ano<br>• <strong>Prioridade:</strong> ${PRIO[m.pr][0]}<br><small>Fontes: IBGE 2025, Banco Central, Tesouro (ISS de 2021 a 2025) e TJMG (nov/2025 a out/2026).</small><br><br><button class="btn btn-gold btn-sm" onclick="closeFisco();viewCity(${municipios.indexOf(m)})">Abrir a análise</button>`;
   }
   // Base legal
   if(/tema 355|355|localizac|localização|estabeleciment/.test(ql))return leiTxt(3);
