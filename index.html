@@ -371,19 +371,14 @@ body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
           <div class="kpi-delta"><span class="delta-up"><i class="fa fa-arrow-up"></i> Rede AVANTE MG</span> · 2025–2028</div>
         </div>
         <div class="kpi-card green">
-          <div class="kpi-label"><i class="fa fa-dollar-sign"></i> Potencial total (ISS)</div>
+          <div class="kpi-label"><i class="fa fa-dollar-sign"></i> ISS não recolhido (GAP)</div>
           <div class="kpi-value">R$280M+</div>
-          <div class="kpi-delta"><span class="delta-up">Gap estimado acumulado</span> · 58 municípios</div>
+          <div class="kpi-delta"><span class="delta-up">COSIF − DES-IF acumulado</span> · 58 municípios</div>
         </div>
         <div class="kpi-card blue">
-          <div class="kpi-label"><i class="fa fa-bullseye"></i> Prioridade alta</div>
-          <div class="kpi-value">27</div>
-          <div class="kpi-delta"><span class="delta-up">Semáforo verde</span> · Score ≥ 72</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><i class="fa fa-flask"></i> Piloto ativo</div>
-          <div class="kpi-value">1</div>
-          <div class="kpi-delta"><i class="fa fa-circle-dot" style="color:var(--green)"></i>&nbsp;Santa Luzia — Módulo 1</div>
+          <div class="kpi-label"><i class="fa fa-handshake"></i> Honorários Fiscalis (25%)</div>
+          <div class="kpi-value">R$70M+</div>
+          <div class="kpi-delta"><span class="delta-up">Receita potencial da empresa</span> · sobre ISS recuperado</div>
         </div>
         <div class="kpi-card purple">
           <div class="kpi-label"><i class="fa fa-landmark"></i> Bancos auditáveis</div>
@@ -392,20 +387,9 @@ body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
         </div>
       </div>
 
-      <div class="row2">
-        <div class="card">
-          <div class="card-title"><i class="fa fa-chart-bar"></i> ISS Bancário — Santa Luzia (R$ M)</div>
-          <canvas id="chart-iss" height="180"></canvas>
-        </div>
-        <div class="card">
-          <div class="card-title"><i class="fa fa-trophy"></i> Top Municípios por Potencial</div>
-          <div class="tbl-wrap">
-            <table>
-              <thead><tr><th>#</th><th>Município</th><th>Score</th><th>Potencial</th></tr></thead>
-              <tbody id="top-table"></tbody>
-            </table>
-          </div>
-        </div>
+      <div class="card">
+        <div class="card-title"><i class="fa fa-trophy"></i> Top 10 Municípios por Potencial</div>
+        <div id="top-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0"></div>
       </div>
 
       <div class="card">
@@ -855,8 +839,9 @@ function pilotoAnalise(m){
         <div class="city-meta">
           <span><i class="fa fa-users"></i> ${m.p} mil habitantes</span>
           <span><i class="fa fa-map-marker-alt"></i> Região Metropolitana de BH · MG</span>
-          <span><i class="fa fa-university"></i> 5 bancos auditáveis</span>
+          <span><i class="fa fa-university"></i> Bancos auditáveis</span>
         </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${bankChips(m)}</div>
       </div>
       <div class="city-kpis">
         <div class="city-kpi">
@@ -880,8 +865,8 @@ function pilotoAnalise(m){
         <div class="gap-row"><div class="gap-label">Honorários Fiscalis (25%)</div><div class="gap-val green">R$1,96M</div></div>
       </div>
       <div class="card">
-        <div class="card-title"><i class="fa fa-chart-bar"></i> COSIF vs DES-IF por banco</div>
-        <canvas id="chart-city" height="200"></canvas>
+        <div class="card-title"><i class="fa fa-chart-bar"></i> COSIF × DES-IF por banco <span style="font-size:11px;color:var(--fg3);margin-left:6px">· barra hachurada = GAP</span></div>
+        <canvas id="chart-city" height="230"></canvas>
       </div>
     </div>
 
@@ -925,8 +910,9 @@ function preAnalise(m){
         <div class="city-meta">
           <span><i class="fa fa-users"></i> ${m.p} mil habitantes</span>
           <span><i class="fa fa-map-marker-alt"></i> Minas Gerais · AVANTE</span>
-          <span><i class="fa fa-university"></i> Bancos auditáveis estimados</span>
+          <span><i class="fa fa-university"></i> Bancos auditáveis</span>
         </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${bankChips(m)}</div>
       </div>
       <div class="city-kpis">
         <div class="city-kpi">
@@ -957,7 +943,7 @@ function preAnalise(m){
         <div style="font-size:11px;color:var(--fg3);margin-top:8px">* Estimativa metodológica — confirma após acesso DES-IF local</div>
       </div>
       <div class="card">
-        <div class="card-title"><i class="fa fa-chart-bar"></i> COSIF × DES-IF × GAP por banco <span style="font-size:11px;color:var(--red);font-weight:500;margin-left:6px">🔴 GAP = ISS não tributado</span></div>
+        <div class="card-title"><i class="fa fa-chart-bar"></i> COSIF × DES-IF por banco <span style="font-size:11px;color:var(--fg3);margin-left:6px">· barra hachurada = GAP (ISS não recolhido)</span></div>
         <canvas id="${chartId}" height="230"></canvas>
       </div>
     </div>
@@ -1000,61 +986,107 @@ function showActivateModal(){
 
 // === CHARTS ===
 function renderMainCharts(){
-  const ctx=document.getElementById('chart-iss').getContext('2d');
-  new Chart(ctx,{
-    type:'bar',
-    data:{
-      labels:['2020','2021','2022','2023','2024'],
-      datasets:[{
-        label:'ISS Bancário Arrecadado (R$M)',
-        data:[18.2,21.4,24.8,26.1,25.4],
-        backgroundColor:'rgba(240,165,0,0.6)',
-        borderColor:'rgba(240,165,0,1)',
-        borderWidth:1.5,
-        borderRadius:5
-      }]
-    },
-    options:{
-      responsive:true,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>`R$${v.raw}M`}}},
-      scales:{
-        x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8b949e'}},
-        y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8b949e',callback:v=>`R$${v}M`},beginAtZero:true}
-      }
-    }
-  });
-
-  const tb=document.getElementById('top-table');
-  tb.innerHTML=municipios.slice(0,6).map((m,i)=>`
-    <tr onclick="viewCity(${i})">
-      <td>${i+1}</td>
-      <td>${m.n}</td>
-      <td><span class="chip ${m.st==='piloto'?'piloto':m.sc>=80?'alta':'media'}">${m.sc}</span></td>
-      <td style="color:var(--gold);font-weight:600">R$${m.mi}M–${m.mx}M</td>
-    </tr>`).join('');
+  // Top 10 em 2 colunas de 5
+  const grid=document.getElementById('top-grid');
+  if(!grid)return;
+  // 2 half-tables: left col 1-5, right col 6-10
+  const mkCol=(slice,offset)=>`
+    <div style="border-right:${offset===0?'1px solid var(--border)':'none'}">
+      <table style="width:100%">
+        <thead><tr style="font-size:11px;color:var(--fg3)"><th style="padding:8px 12px">#</th><th>Município</th><th>Score</th><th style="padding:8px 12px">Potencial ISS</th></tr></thead>
+        <tbody>${slice.map((m,i)=>{
+          const rank=i+offset+1;
+          return `<tr onclick="viewCity(${municipios.indexOf(m)})" style="cursor:pointer">
+            <td style="padding:9px 12px;font-size:13px;color:var(--fg3);font-weight:600">${rank}</td>
+            <td style="padding:9px 6px;font-size:13px;color:var(--fg)">${m.n}${m.st==='piloto'?` <span style="font-size:10px;background:rgba(26,122,46,.15);color:var(--green);border-radius:4px;padding:1px 5px">Piloto</span>`:''}</td>
+            <td style="padding:9px 6px"><span class="chip ${m.st==='piloto'?'piloto':m.sc>=80?'alta':'media'}">${m.sc}</span></td>
+            <td style="padding:9px 12px;color:var(--gold);font-weight:600;font-size:13px">R$${m.mi}M–${m.mx}M</td>
+          </tr>`;}).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  grid.innerHTML=mkCol(municipios.slice(0,5),0)+mkCol(municipios.slice(5,10),5);
 }
 
-function renderCityChart(){
-  const c=document.getElementById('chart-city');
+function makeHatch(ctx2d,color){
+  const sz=8,cv=document.createElement('canvas');
+  cv.width=sz;cv.height=sz;
+  const p=cv.getContext('2d');
+  p.strokeStyle=color;p.lineWidth=1.5;
+  p.beginPath();p.moveTo(0,sz);p.lineTo(sz,0);p.stroke();
+  return ctx2d.createPattern(cv,'repeat');
+}
+
+function stackedCosifChart(canvasId,cosifVals,desifVals,labels){
+  const c=document.getElementById(canvasId);
   if(!c)return;
-  new Chart(c.getContext('2d'),{
+  const ctx=c.getContext('2d');
+  const gapVals=cosifVals.map((v,i)=>v-desifVals[i]);
+  const hatch=makeHatch(ctx,'rgba(248,81,73,.85)');
+
+  // Plugin: rótulos no topo (COSIF total) e no meio do GAP
+  const labels_plugin={
+    id:'stackLabels',
+    afterDraw(chart){
+      const ctx2=chart.ctx;
+      ctx2.save();
+      ctx2.textAlign='center';
+      // rótulo GAP dentro da barra vermelha
+      const gapMeta=chart.getDatasetMeta(1);
+      gapMeta.data.forEach((bar,i)=>{
+        const v=gapVals[i];
+        if(v<2)return;
+        const midY=(bar.y+bar.base)/2;
+        ctx2.font='bold 10px Inter,sans-serif';
+        ctx2.fillStyle='#fff';
+        ctx2.textBaseline='middle';
+        ctx2.fillText(`GAP R$${v}M`,bar.x,midY);
+      });
+      // rótulo COSIF total no topo
+      const desMeta=chart.getDatasetMeta(0);
+      ctx2.font='11px Inter,sans-serif';
+      ctx2.fillStyle='rgba(88,166,255,.9)';
+      ctx2.textBaseline='bottom';
+      desMeta.data.forEach((bar,i)=>{
+        const cosifTop=chart.getDatasetMeta(1).data[i].y;
+        ctx2.fillText(`R$${cosifVals[i]}M`,bar.x,cosifTop-4);
+      });
+      ctx2.restore();
+    }
+  };
+
+  new Chart(ctx,{
     type:'bar',
+    plugins:[labels_plugin],
     data:{
-      labels:['BB','Caixa','Itaú','Bradesco','Santander'],
+      labels,
       datasets:[
-        {label:'COSIF est. (R$M)',data:[92,74,68,59,47],backgroundColor:'rgba(88,166,255,.6)',borderColor:'rgba(88,166,255,1)',borderWidth:1.5,borderRadius:4},
-        {label:'DES-IF decl. (R$M)',data:[51,38,36,32,26],backgroundColor:'rgba(210,153,34,.6)',borderColor:'rgba(210,153,34,1)',borderWidth:1.5,borderRadius:4}
+        {label:'DES-IF — declarado ao município (R$M)',data:desifVals,backgroundColor:'rgba(210,153,34,.75)',borderColor:'rgba(210,153,34,1)',borderWidth:1.5,borderRadius:{topLeft:0,topRight:0,bottomLeft:4,bottomRight:4},stack:'s'},
+        {label:'GAP — ISS não tributado (R$M)',data:gapVals,backgroundColor:hatch,borderColor:'rgba(248,81,73,.9)',borderWidth:2,borderRadius:{topLeft:4,topRight:4,bottomLeft:0,bottomRight:0},stack:'s'}
       ]
     },
     options:{
       responsive:true,
-      plugins:{legend:{labels:{color:'#8b949e',font:{size:12}}},tooltip:{callbacks:{label:v=>`R$${v.raw}M`}}},
+      layout:{padding:{top:24}},
+      plugins:{
+        legend:{labels:{color:'#8b949e',font:{size:11},padding:12}},
+        tooltip:{callbacks:{
+          label:v=>{
+            if(v.datasetIndex===0)return `DES-IF (declarado): R$${v.raw}M`;
+            return `GAP (não tributado): R$${v.raw}M · COSIF total: R$${cosifVals[v.dataIndex]}M`;
+          }
+        }}
+      },
       scales:{
-        x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8b949e'}},
-        y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8b949e',callback:v=>`R$${v}M`},beginAtZero:true}
+        x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#8b949e',font:{size:11}},stacked:true},
+        y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#8b949e',callback:v=>`R$${v}M`,font:{size:11}},beginAtZero:true,stacked:true}
       }
     }
   });
+}
+
+function renderCityChart(){
+  stackedCosifChart('chart-city',[92,74,68,59,47],[51,38,36,32,26],['BB','Caixa','Itaú','Bradesco','Santander']);
 }
 
 function renderCityChart2(){
@@ -1186,6 +1218,22 @@ function closeDrawer(){
   document.getElementById('overlay').classList.remove('show');
 }
 
+// === BANKS PER MUNICIPALITY ===
+// Todos os municípios AVANTE têm os 5 principais bancos com agências;
+// cidades menores (pop < 70k) tipicamente não têm Itaú físico — estimativa conservadora.
+function bankChips(m){
+  const all=['BB','Caixa','Bradesco','Santander','Itaú'];
+  // Cidades com pop < 70k: sem Itaú (estimativa); < 50k: sem Santander também
+  const banks=all.filter(b=>{
+    if(b==='Itaú'&&m.p<70)return false;
+    if(b==='Santander'&&m.p<50)return false;
+    return true;
+  });
+  const color={'BB':'rgba(255,204,0,.2)','Caixa':'rgba(0,100,180,.2)','Bradesco':'rgba(204,0,0,.2)','Santander':'rgba(255,0,0,.2)','Itaú':'rgba(255,165,0,.2)'};
+  const border={'BB':'rgba(255,204,0,.5)','Caixa':'rgba(0,100,180,.5)','Bradesco':'rgba(204,0,0,.5)','Santander':'rgba(255,0,0,.5)','Itaú':'rgba(255,165,0,.5)'};
+  return banks.map(b=>`<span style="font-size:11px;padding:2px 8px;border-radius:5px;border:1px solid ${border[b]};background:${color[b]};color:var(--fg2)">${b}</span>`).join('');
+}
+
 // === MODULE 2 CARD ===
 // Dados CNJ Justiça Aberta pré-carregados por município (fonte pública, semestral: jan e jul)
 // Santa Luzia: dados reais do relatório CNJ 1º sem/2026; demais: CNJ proporcional à pop.
@@ -1309,63 +1357,10 @@ function loadCNJCsv(input){
 // === PRE-ANALYSIS CHART ===
 function renderPreChart(m){
   const id='chart-pre-'+m.n.replace(/[^a-z0-9]/gi,'_');
-  const c=document.getElementById(id);
-  if(!c)return;
   const scale=Math.max(0.05,m.p/228);
   const cosifVals=[92,74,68,59,47].map(v=>Math.round(v*scale));
   const desifVals=[51,38,36,32,26].map(v=>Math.round(v*scale));
-  const gapVals=cosifVals.map((v,i)=>v-desifVals[i]);
-
-  // Plugin para rótulos do GAP em cima de cada barra
-  const gapLabels={
-    id:'gapLabels',
-    afterDraw(chart){
-      const ctx=chart.ctx;
-      const meta=chart.getDatasetMeta(2);
-      ctx.save();
-      ctx.font='bold 11px Inter,sans-serif';
-      ctx.textAlign='center';
-      ctx.textBaseline='bottom';
-      meta.data.forEach((bar,i)=>{
-        const v=gapVals[i];
-        if(v>0){
-          ctx.fillStyle='rgba(248,81,73,1)';
-          ctx.fillText(`R$${v}M`,bar.x,bar.y-3);
-        }
-      });
-      ctx.restore();
-    }
-  };
-
-  new Chart(c.getContext('2d'),{
-    type:'bar',
-    plugins:[gapLabels],
-    data:{
-      labels:['BB','Caixa','Itaú','Bradesco','Santander'],
-      datasets:[
-        {label:'COSIF — base real (R$M)',data:cosifVals,backgroundColor:'rgba(88,166,255,.55)',borderColor:'rgba(88,166,255,.9)',borderWidth:1.5,borderRadius:4},
-        {label:'DES-IF — declarado ao município (R$M)',data:desifVals,backgroundColor:'rgba(210,153,34,.55)',borderColor:'rgba(210,153,34,.9)',borderWidth:1.5,borderRadius:4},
-        {label:'GAP — não tributado (R$M)',data:gapVals,backgroundColor:'rgba(248,81,73,.65)',borderColor:'rgba(248,81,73,1)',borderWidth:2,borderRadius:4}
-      ]
-    },
-    options:{
-      responsive:true,
-      layout:{padding:{top:22}},
-      plugins:{
-        legend:{labels:{color:'#8b949e',font:{size:11},padding:12}},
-        tooltip:{callbacks:{
-          label:v=>{
-            const labels=['COSIF (declarado ao BACEN)','DES-IF (declarado ao município)','GAP = ISS não tributado'];
-            return `${labels[v.datasetIndex]}: R$${v.raw}M`;
-          }
-        }}
-      },
-      scales:{
-        x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#8b949e',font:{size:11}}},
-        y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#8b949e',callback:v=>`R$${v}M`,font:{size:11}},beginAtZero:true}
-      }
-    }
-  });
+  stackedCosifChart(id,cosifVals,desifVals,['BB','Caixa','Itaú','Bradesco','Santander']);
 }
 
 // === THEME TOGGLE ===
