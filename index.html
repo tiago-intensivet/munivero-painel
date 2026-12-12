@@ -262,6 +262,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
   .phase-grid{grid-template-columns:1fr}
 }
 
+/* HONORARIO */
+.taxa{display:flex;align-items:center;gap:3px;background:var(--bg4);border:1px solid var(--border2);border-radius:9px;padding:3px}
+.taxa-lbl{font-size:12px;font-weight:600;color:var(--fg2);padding:0 6px 0 8px}
+.taxa button{border:none;background:none;color:var(--fg2);font:600 13px 'Inter',sans-serif;padding:5px 10px;border-radius:6px;cursor:pointer;transition:background .15s}
+.taxa button:hover{color:var(--fg)}
+.taxa button.on{background:#F0A500;color:#0B1F33}
+.taxa button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.dre-table .sel,.dre-table tr.total .sel{background:var(--gold-bg)}
+.main{min-width:0}
+@media(max-width:768px){#top-grid{grid-template-columns:minmax(0,1fr)!important}#top-grid>*{min-width:0;overflow-x:auto;border-right:none!important}.topbar-breadcrumb{min-width:0;overflow:hidden;white-space:nowrap}}
+.dre-table th.sel{color:var(--gold)}
+@media(max-width:900px){.topbar-right .topbar-pill,.topbar-right .demo-badge{display:none}}
+@media(max-width:480px){.taxa-lbl{display:none}.taxa button{padding:5px 8px}}
+
 /* LIGHT THEME */
 body.light{--bg:#F3F6F9;--bg2:#FFFFFF;--bg3:#EDF1F6;--bg4:#E2E9F0;--border:#CFD8E3;--border2:#B8C5D3;--fg:#0B1F33;--fg2:#40526A;--fg3:#5B6B80;--logo:#0B1F33;--gold:#8F5F00;--gold2:#754E00;--gold-bg:rgba(240,165,0,.16);--green:#1a7a2e;--green-bg:rgba(26,122,46,.10);--yellow:#8a6200;--yellow-bg:rgba(138,98,0,.10);--red:#c0392b;--red-bg:rgba(192,57,43,.10);--blue:#1F5C94;--blue-bg:rgba(31,92,148,.10);--purple:#4A627C;--purple-bg:rgba(74,98,124,.10)}
 body.light .sidebar{background:#ffffff;border-right:1px solid #CFD8E3}
@@ -347,6 +361,7 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
       <i class="fa fa-chart-line"></i>&nbsp;<span>Dashboard</span>
     </div>
     <div class="topbar-right">
+      <div class="taxa" role="group" aria-label="Percentual de honorário" title="Honorário sobre o ISS recuperado. 20% é o percentual dos contratos de 2026 que levantamos."><span class="taxa-lbl">Honorário</span><button type="button" data-taxa="15" onclick="setTaxa(15)">15%</button><button type="button" data-taxa="20" onclick="setTaxa(20)">20%</button><button type="button" data-taxa="25" onclick="setTaxa(25)">25%</button></div>
       <div class="topbar-pill"><i class="fa fa-circle-dot"></i> Piloto ativo</div>
       <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()" title="Alternar tema claro/escuro"><i class="fa fa-sun" id="theme-icon"></i></button>
       <div class="demo-badge">Demonstrativo</div>
@@ -372,8 +387,8 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
           <div class="kpi-delta"><span class="delta-up">COSIF − DES-IF acumulado</span> · 58 municípios</div>
         </div>
         <div class="kpi-card blue">
-          <div class="kpi-label"><i class="fa fa-handshake"></i> Honorários Munivero (25%)</div>
-          <div class="kpi-value">R$70M+</div>
+          <div class="kpi-label"><i class="fa fa-handshake"></i> <span>Honorários Munivero (<span data-tx>20%</span>)</span></div>
+          <div class="kpi-value"><span data-hon="280" data-casas="0" data-suf="M+">R$56M+</span></div>
           <div class="kpi-delta"><span class="delta-up">Receita potencial da empresa</span> · sobre ISS recuperado</div>
         </div>
         <div class="kpi-card purple">
@@ -407,7 +422,7 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
             <div class="tl-dot doing"></div>
             <div class="tl-date">Jan–Mar 2027</div>
             <div class="tl-title">Proposta e contrato com prefeitura piloto</div>
-            <div class="tl-desc">Honorários 25% do ISS recuperado · Lei 14.133/2021 art. 74 III c · Em andamento</div>
+            <div class="tl-desc">Honorários <span data-tx>20%</span> do ISS recuperado · Lei 14.133/2021 art. 74 III c · Em andamento</div>
           </div>
           <div class="tl-item">
             <div class="tl-dot pend"></div>
@@ -579,16 +594,16 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
             <thead>
               <tr>
                 <th>Item</th>
-                <th>Conservador (15%)</th>
-                <th>Base (17,5%)</th>
-                <th>Otimista (20%)</th>
+                <th data-col="15">15%</th>
+                <th data-col="20">20% (mercado)</th>
+                <th data-col="25">25%</th>
               </tr>
             </thead>
             <tbody id="dre-body"></tbody>
           </table>
         </div>
         <div style="margin-top:12px;font-size:12px;color:var(--fg3)">
-          * Honorários: 25% do ISS recuperado · OPEX: R$10k/mês · Tributação: Lucro Presumido (~18,33%)
+          * Honorários sobre o ISS recuperado; a coluna em destaque é a escolhida no topo · OPEX: R$10k/mês · Tributação: Lucro Presumido (~18,33%)
         </div>
       </div>
     </div><!-- /sec-simulador -->
@@ -679,6 +694,24 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
 </div>
 
 <script>
+// === HONORÁRIO (15, 20 ou 25%) ===
+let TAXA=20;
+try{const s=+localStorage.getItem('munivero-taxa');if([15,20,25].includes(s))TAXA=s;}catch(e){}
+function honTxt(base,casas,suf){return 'R$'+(base*TAXA/100).toFixed(casas).replace('.',',')+suf;}
+function tx(){return `<span data-tx>${TAXA}%</span>`;}
+function hon(base,casas=2,suf='M'){return `<span data-hon="${base}" data-casas="${casas}" data-suf="${suf}">${honTxt(base,casas,suf)}</span>`;}
+function aplicaTaxa(){
+  document.querySelectorAll('[data-tx]').forEach(e=>{e.textContent=TAXA+'%';});
+  document.querySelectorAll('[data-hon]').forEach(e=>{e.textContent=honTxt(+e.dataset.hon,+e.dataset.casas,e.dataset.suf);});
+  document.querySelectorAll('[data-taxa]').forEach(b=>{const on=+b.dataset.taxa===TAXA;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+}
+function setTaxa(v){
+  TAXA=v;
+  try{localStorage.setItem('munivero-taxa',v);}catch(e){}
+  aplicaTaxa();
+  updateDRE();
+}
+
 // === DATA ===
 const municipios = [
   {n:"Santa Luzia",p:228,mi:7,mx:23,s:"v",sc:95,st:"piloto"},
@@ -858,7 +891,7 @@ function pilotoAnalise(m){
         <div class="gap-row"><div class="gap-label">DES-IF declarado (ISS base)</div><div class="gap-val desif">R$183M</div></div>
         <div class="gap-row"><div class="gap-label">Gap não tributado</div><div class="gap-val gap">R$157M (46%)</div></div>
         <div class="gap-row"><div class="gap-label">ISS recuperável estimado (5%)</div><div class="gap-val iss">R$7,85M</div></div>
-        <div class="gap-row"><div class="gap-label">Honorários Munivero (25%)</div><div class="gap-val green">R$1,96M</div></div>
+        <div class="gap-row"><div class="gap-label">Honorários Munivero (${tx()})</div><div class="gap-val green">${hon(7.85)}</div></div>
       </div>
       <div class="card">
         <div class="card-title"><i class="fa fa-chart-bar"></i> COSIF × DES-IF por banco <span style="font-size:11px;color:var(--fg3);margin-left:6px">· bloco âmbar = GAP</span></div>
@@ -896,7 +929,6 @@ function preAnalise(m){
   const desif=Math.round(cosif*0.54);
   const gap=cosif-desif;
   const gapPct=Math.round((gap/cosif)*100);
-  const honor=(issGap*0.25).toFixed(2).replace('.',',');
   const chartId='chart-pre-'+m.n.replace(/[^a-z0-9]/gi,'_');
   return `
     <div class="city-header">
@@ -935,7 +967,7 @@ function preAnalise(m){
         <div class="gap-row"><div class="gap-label">DES-IF estimado (ISS base declarada)</div><div class="gap-val desif">R$${desif}M*</div></div>
         <div class="gap-row"><div class="gap-label">Gap não tributado estimado</div><div class="gap-val gap">R$${gap}M (~${gapPct}%)*</div></div>
         <div class="gap-row"><div class="gap-label">ISS recuperável estimado (5%)</div><div class="gap-val iss">R$${m.mi}M–${m.mx}M</div></div>
-        <div class="gap-row"><div class="gap-label">Honorários Munivero (25%)</div><div class="gap-val green">R$${honor}M*</div></div>
+        <div class="gap-row"><div class="gap-label">Honorários Munivero (${tx()})</div><div class="gap-val green">${hon(issGap,2,'M*')}</div></div>
         <div style="font-size:11px;color:var(--fg3);margin-top:8px">* Estimativa metodológica — confirma após acesso DES-IF local</div>
       </div>
       <div class="card">
@@ -965,7 +997,7 @@ function preAnalise(m){
       <div style="font-size:14px;color:var(--fg2);line-height:1.8;margin-bottom:16px">
         Para ${m.n} avançar para análise formal:<br>
         <strong style="color:var(--fg)">1.</strong> Contato com a Secretaria da Fazenda (via Dr. Carlos Carvalho)<br>
-        <strong style="color:var(--fg)">2.</strong> Proposta de honorários sucumbenciais (25% do ISS recuperado)<br>
+        <strong style="color:var(--fg)">2.</strong> Proposta de honorários sucumbenciais (${tx()} do ISS recuperado)<br>
         <strong style="color:var(--fg)">3.</strong> Acesso aos dados reais BACEN + DES-IF local<br>
         <strong style="color:var(--fg)">4.</strong> Entrega da análise completa em 30 dias
       </div>
@@ -1131,8 +1163,9 @@ function updateDRE(){
   document.getElementById('sl-mun-val').textContent=mun;
   document.getElementById('sl-iss-val').textContent=`R$${iss}M`;
 
-  const scenarios=[.15,.175,.20];
-  const labels=['15%','17,5%','20%'];
+  const taxas=[15,20,25];
+  const scenarios=taxas.map(v=>v/100);
+  const labels=['15%','20% (mercado)','25%'];
   const receitas=scenarios.map(p=>mun*iss*p);
   const opex=0.12*mun;
   const ebtidas=receitas.map(r=>r-opex);
@@ -1146,8 +1179,8 @@ function updateDRE(){
     data:{
       labels:labels,
       datasets:[
-        {label:'Receita bruta (R$M)',data:receitas.map(v=>+v.toFixed(2)),backgroundColor:'rgba(127,178,229,.5)',borderColor:'rgba(127,178,229,1)',borderWidth:1.5,borderRadius:5},
-        {label:'Lucro líquido (R$M)',data:lucros.map(v=>+v.toFixed(2)),backgroundColor:'rgba(63,185,80,.5)',borderColor:'rgba(63,185,80,1)',borderWidth:1.5,borderRadius:5}
+        {label:'Receita bruta (R$M)',data:receitas.map(v=>+v.toFixed(2)),backgroundColor:taxas.map(v=>v===TAXA?'rgba(127,178,229,1)':'rgba(127,178,229,.35)'),borderColor:'rgba(127,178,229,1)',borderWidth:1.5,borderRadius:5},
+        {label:'Lucro líquido (R$M)',data:lucros.map(v=>+v.toFixed(2)),backgroundColor:taxas.map(v=>v===TAXA?'rgba(63,185,80,1)':'rgba(63,185,80,.35)'),borderColor:'rgba(63,185,80,1)',borderWidth:1.5,borderRadius:5}
       ]
     },
     options:{
@@ -1172,6 +1205,9 @@ function updateDRE(){
     <tr><td>Tributos — Lucro Presumido (~18,33%)</td>${impostos.map(v=>`<td style="color:var(--red)">-${fmt(v)}</td>`).join('')}</tr>
     <tr class="total"><td>Lucro Líquido</td>${lucros.map(v=>`<td class="${v>0?'pos':''}">${fmt(v)}</td>`).join('')}</tr>
   `;
+  const ci=taxas.indexOf(TAXA)+1;
+  tbody.querySelectorAll('tr:not(.section-head)').forEach(tr=>tr.children[ci].classList.add('sel'));
+  document.querySelectorAll('.dre-table th[data-col]').forEach(th=>th.classList.toggle('sel',+th.dataset.col===TAXA));
 }
 
 // === MODULES RENDER ===
@@ -1314,7 +1350,6 @@ function module2Card(m){
     </tr>`;
   });
 
-  const honorK=Math.round(issEspKTotal*0.25);
   return `<div class="card">
     <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
       <span><i class="fa fa-stamp"></i> Módulo 2 — Cartórios · ${m.n}</span>
@@ -1337,7 +1372,7 @@ function module2Card(m){
     <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
       <div style="font-size:13px;color:var(--fg3)">
         <strong style="color:var(--gold)">ISS potencial total:</strong> R$${issEspKTotal}k/ano &nbsp;·&nbsp;
-        <strong style="color:var(--gold)">Honorários Munivero (25%):</strong> R$${honorK}k
+        <strong style="color:var(--gold)">Honorários Munivero (${tx()}):</strong> ${hon(issEspKTotal,0,'k/ano')}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-gold btn-sm" onclick="window.open('https://www.cnj.jus.br/transparencia-cnj/justica-aberta/','_blank')"><i class="fa fa-sync-alt"></i> Atualizar dados CNJ</button>
@@ -1387,8 +1422,8 @@ const kbData=[
   {id:8,cat:'Base Legal',title:'REsp 1.187.464/RS — Base de cálculo ISS nos cartórios',body:`O STJ definiu: a base de cálculo do ISS nos cartórios é o <strong>total dos emolumentos brutos</strong>, não o valor líquido após deduzir repasses obrigatórios (FUNAJURIS, FUNEJ, etc.). Importância: impede que os cartórios argumentem base de cálculo reduzida. O ISS incide sobre o valor total cobrado pelo ato notarial.`,tags:['REsp 1187464','STJ','cartórios','base de cálculo','emolumentos brutos']},
   {id:9,cat:'Metodologia',title:'COSIF — O que é e como usar na auditoria',body:`O COSIF (Plano Contábil das Instituições do Sistema Financeiro Nacional) é o plano contábil padronizado pelo Banco Central. As contas COSIF 7xxx (receitas de prestação de serviços) representam a base sobre a qual o ISS deveria ter sido calculado. Cruzamento COSIF × DES-IF identifica o gap: receitas de serviços reconhecidas contabilmente mas não declaradas ao município. Fonte: portal dadosabertos.bcb.gov.br (público, atualizado trimestralmente).`,tags:['COSIF','metodologia','banco central','receitas','auditoria','dadosabertos']},
   {id:10,cat:'Metodologia',title:'DES-IF — O que é e como obter',body:`O DES-IF (Documento Eletrônico de Serviços das Instituições Financeiras) é a declaração que os bancos enviam mensalmente aos municípios informando a base de cálculo e o ISS devido — é o documento de autoapuração. Para a auditoria: comparamos o DES-IF declarado com a base COSIF para identificar divergências (DES-IF menor que COSIF = subapuração). Acesso: obtido junto à Secretaria Municipal de Fazenda após assinatura do contrato.`,tags:['DES-IF','declaração','municípios','ISS','comparação']},
-  {id:11,cat:'Metodologia',title:'Como calcular o gap ISS bancário — passo a passo',body:`<strong>Metodologia Munivero:</strong><br>1. Obter dados COSIF do BACEN (público: dadosabertos.bcb.gov.br)<br>2. Obter DES-IF declarado ao município (precisa de acesso via Secretaria de Fazenda)<br>3. Gap = Base COSIF – Base DES-IF<br>4. ISS sobre gap = Gap × Alíquota ISS (geralmente 5%)<br>5. ISS recuperável = ISS sobre gap × anos auditáveis (até 5 anos)<br>6. Honorários Munivero = ISS recuperável × 25%<br><br><strong>Exemplo Santa Luzia:</strong> COSIF R$340M – DES-IF R$183M = Gap R$157M × 5% = R$7,85M ISS. Honorários: R$1,96M.`,tags:['metodologia','cálculo','gap','COSIF','DES-IF','passo a passo']},
-  {id:12,cat:'Metodologia',title:'Honorários sucumbenciais — como funciona',body:`O modelo é de <strong>contingência</strong>: a Munivero não cobra adiantado. Remuneração: <strong>25% do ISS efetivamente recuperado</strong>. Exemplo: município recupera R$7,85M → Munivero recebe R$1,96M. Vantagens para o município: risco zero (só paga se houver resultado), alinhamento de interesses. Base legal: Lei 14.133/2021 permite honorários de êxito em serviços de consultoria especializada.`,tags:['honorários','sucumbencial','25%','contingência','resultado']},
+  {id:11,cat:'Metodologia',title:'Como calcular o gap ISS bancário — passo a passo',get body(){return `<strong>Metodologia Munivero:</strong><br>1. Obter dados COSIF do BACEN (público: dadosabertos.bcb.gov.br)<br>2. Obter DES-IF declarado ao município (precisa de acesso via Secretaria de Fazenda)<br>3. Gap = Base COSIF – Base DES-IF<br>4. ISS sobre gap = Gap × Alíquota ISS (geralmente 5%)<br>5. ISS recuperável = ISS sobre gap × anos auditáveis (até 5 anos)<br>6. Honorários Munivero = ISS recuperável × ${tx()}<br><br><strong>Exemplo Santa Luzia:</strong> COSIF R$340M – DES-IF R$183M = Gap R$157M × 5% = R$7,85M ISS. Honorários: ${hon(7.85)}.`;},tags:['metodologia','cálculo','gap','COSIF','DES-IF','passo a passo']},
+  {id:12,cat:'Metodologia',title:'Honorários sucumbenciais — como funciona',get body(){return `O modelo é de <strong>contingência</strong>: a Munivero não cobra adiantado. Remuneração: <strong>${tx()} do ISS efetivamente recuperado</strong>. Exemplo: município recupera R$7,85M → Munivero recebe ${hon(7.85)}. Vantagens para o município: risco zero (só paga se houver resultado), alinhamento de interesses. Base legal: Lei 14.133/2021 permite honorários de êxito em serviços de consultoria especializada.`;},tags:['honorários','sucumbencial','percentual','contingência','resultado']},
   {id:13,cat:'Metodologia',title:'Score de prioridade — como é calculado',body:`O score (0-100) dos municípios usa: <strong>Potencial ISS × 0,4 + Porte populacional × 0,3 + Semáforo AVANTE × 0,3</strong>. Ajustes: prefeito AVANTE com forte relação com Dr. Carlos = multiplicador 1,5× (semáforo verde). Score ≥ 80 = Alta prioridade (verde) · 60-79 = Média (amarelo) · <60 = Baixa (cinza).`,tags:['score','prioridade','metodologia','cálculo','ranking']},
   {id:14,cat:'Módulos',title:'Módulo 1 — Bancos: como funciona a auditoria',body:`<strong>O que faz:</strong> cruza dados COSIF (declarações contábeis dos bancos ao BACEN) com DES-IF (declarações de ISS ao município) para identificar o gap tributário.<br><br><strong>Dados necessários:</strong><br>• COSIF: público no portal dadosabertos.bcb.gov.br (atualizado trimestralmente)<br>• DES-IF: obtido com a Secretaria Municipal de Fazenda (exige acesso formal)<br><br><strong>Bancos auditáveis em MG:</strong> BB, Caixa, Itaú, Bradesco, Santander, Sicoob, Sicredi e outros com agências no município.<br><br><strong>Prazo médio:</strong> 30 dias para análise completa após acesso ao DES-IF local.`,tags:['Módulo 1','bancos','auditoria','COSIF','DES-IF','prazo']},
   {id:15,cat:'Módulos',title:'Módulo 2 — Cartórios: como funciona',body:`<strong>O que faz:</strong> cruza emolumentos dos cartórios (CNJ Justiça Aberta) com ISS declarado ao município.<br><br><strong>Dados disponíveis (públicos, sem custo):</strong><br>• Portal CNJ Justiça Aberta: dados semestrais de emolumentos por cartório<br>• Inclui: valor de emolumentos, tipo de ato, estado, município<br><br><strong>Dados que precisam de acesso via prefeitura:</strong><br>• ISS declarado pelos cartórios ao município (DES mensal)<br><br><strong>Cartórios em cada município:</strong> média de 4–6 cartórios (registro civil, notas, imóveis, protesto).`,tags:['Módulo 2','cartórios','CNJ','Justiça Aberta','emolumentos']},
@@ -1396,9 +1431,9 @@ const kbData=[
   {id:17,cat:'Reforma Tributária',title:'EC 132/2023 — O fim do ISS e a criação do IBS',body:`A EC 132/2023 (aprovada em dezembro de 2023) é a maior reforma tributária desde 1988. Para o projeto: o ISS será <strong>extinto gradualmente entre 2029 e 2032</strong>, substituído pelo IBS (Imposto sobre Bens e Serviços). <strong>Por que isso cria urgência:</strong> o ISS existe em plena alíquota até 2028. A partir de 2029, a alíquota ISS reduz 25%/ano. Municípios que não agirem agora perdem a janela de maior potencial de recuperação.`,tags:['EC 132','reforma tributária','IBS','CBS','ISS','extinção']},
   {id:18,cat:'Reforma Tributária',title:'LC 214/2025 — Cronograma definitivo da transição',body:`A LC 214/2025 regulamentou a EC 132/2023 com cronograma definitivo:<br>• 2026–2028: ISS pleno (100%)<br>• 2029: ISS 75% | IBS 25%<br>• 2030: ISS 50% | IBS 50%<br>• 2031: ISS 25% | IBS 75%<br>• 2032: ISS extinto | IBS 100%<br><br>A CTN art. 150 §4° (decadência 5 anos) permite auditar ISS retroativamente mesmo após 2032. Municípios poderão continuar cobrando ISS de competências anteriores até 2037.`,tags:['LC 214','cronograma','IBS','transição','2032','decadência']},
   {id:19,cat:'Reforma Tributária',title:'Janela operacional 2026-2037: por que agir agora',body:`<strong>Análise da janela:</strong><br>2026–2028 (ISS pleno): Melhor momento — auditar competências 2021–2026, ISS a 5% pleno.<br>2029–2031 (coexistência): ISS reduzindo, retroatividade mantém competências anteriores auditáveis.<br>2032–2037 (ISS extinto): Apenas cobrança retroativa de competências até 2032.<br><br><strong>Recomendação:</strong> iniciar contratos em 2026–2027. Municípios assinando em 2026 auditam 2021–2026 = 6 competências anuais. Cada ano de atraso = 1 competência a menos.`,tags:['janela operacional','estratégia','urgência','2026','quando agir']},
-  {id:20,cat:'Contrato e Gestão',title:'Estrutura do contrato com a prefeitura',body:`<strong>Tipo:</strong> Contrato de prestação de serviços de consultoria especializada<br><strong>Base legal:</strong> Lei 14.133/2021 art. 74, III, "c" (inexigibilidade)<br><strong>Cláusulas principais:</strong><br>• Escopo: auditoria ISS bancário + cartórios<br>• Prazo: 90 dias para entrega da análise completa<br>• Honorários: 25% do ISS efetivamente recuperado (sucumbencial)<br>• Pagamento: após efetivo recebimento pelo município<br>• Responsável técnico: Dr. Carlos Carvalho (OAB-MG)`,tags:['contrato','prefeitura','cláusulas','pagamento','Lei 14133']},
+  {id:20,cat:'Contrato e Gestão',title:'Estrutura do contrato com a prefeitura',get body(){return `<strong>Tipo:</strong> Contrato de prestação de serviços de consultoria especializada<br><strong>Base legal:</strong> Lei 14.133/2021 art. 74, III, "c" (inexigibilidade)<br><strong>Cláusulas principais:</strong><br>• Escopo: auditoria ISS bancário + cartórios<br>• Prazo: 90 dias para entrega da análise completa<br>• Honorários: ${tx()} do ISS efetivamente recuperado (sucumbencial)<br>• Pagamento: após efetivo recebimento pelo município<br>• Responsável técnico: Dr. Carlos Carvalho (OAB-MG)`;},tags:['contrato','prefeitura','cláusulas','pagamento','Lei 14133']},
   {id:21,cat:'Contrato e Gestão',title:'Como fazer a abordagem à prefeitura',body:`<strong>Fluxo via Dr. Carlos Carvalho:</strong><br>1. Contato com prefeito/vice através da rede AVANTE<br>2. Reunião: "recuperação de créditos sem custo para o município"<br>3. Encaminhar nota técnica + estimativa de potencial ISS<br>4. Apresentar proposta de contrato (inexigibilidade)<br>5. Secretaria de Fazenda assina termo de acesso ao DES-IF<br>6. Início dos trabalhos (30 dias)<br>7. Entrega do relatório técnico e autos de infração<br>8. Município cobra bancos/cartórios<br>9. Pagamento dos honorários após recebimento<br><br><strong>Tom:</strong> "dinheiro que já é do município e não está sendo recebido", sem risco político.`,tags:['abordagem','prefeito','reunião','estratégia','apresentação']},
-  {id:22,cat:'Contrato e Gestão',title:'Projeto piloto — Santa Luzia (MG)',body:`<strong>Status:</strong> Piloto ativo (Dez/2026)<br><strong>Gap identificado:</strong> R$7,85M (COSIF R$340M × DES-IF R$183M = Gap R$157M × 5%)<br><strong>Honorários potenciais:</strong> R$1,96M (25% × R$7,85M)<br><strong>Bancos auditados:</strong> BB, Caixa, Itaú, Bradesco, Santander<br><strong>Fase:</strong> Análise técnica entregue, aguardando assinatura do contrato formal<br><strong>Próximo passo:</strong> Apresentação à Secretaria de Fazenda + proposta formal (Jan/2027)`,tags:['Santa Luzia','piloto','gap','status','R$7,85M']},
+  {id:22,cat:'Contrato e Gestão',title:'Projeto piloto — Santa Luzia (MG)',get body(){return `<strong>Status:</strong> Piloto ativo (Dez/2026)<br><strong>Gap identificado:</strong> R$7,85M (COSIF R$340M × DES-IF R$183M = Gap R$157M × 5%)<br><strong>Honorários potenciais:</strong> ${hon(7.85)} (${tx()} × R$7,85M)<br><strong>Bancos auditados:</strong> BB, Caixa, Itaú, Bradesco, Santander<br><strong>Fase:</strong> Análise técnica entregue, aguardando assinatura do contrato formal<br><strong>Próximo passo:</strong> Apresentação à Secretaria de Fazenda + proposta formal (Jan/2027)`;},tags:['Santa Luzia','piloto','gap','status','R$7,85M']},
   {id:23,cat:'Glossário',title:'ISS — Imposto Sobre Serviços',body:`Tributo municipal previsto na CF art. 156 III e regulamentado pela LC 116/2003. Alíquota: 2% a 5% (definida por lei municipal). Sujeito ativo: município onde o serviço é prestado. Sujeito passivo: prestador do serviço. Lançamento: por homologação (contribuinte declara e paga). Decadência: 5 anos (CTN art. 150 §4°).`,tags:['ISS','imposto','definição','municipal','alíquota']},
   {id:24,cat:'Glossário',title:'IBS — Imposto sobre Bens e Serviços (Reforma)',body:`Novo imposto criado pela EC 132/2023 para substituir ISS (municipal) e ICMS (estadual) a partir de 2032. Competência subnacional gerenciada pelo Comitê Gestor do IBS. Para o projeto: o IBS abre nova oportunidade de auditoria a partir de 2029, quando os municípios terão sua cota-parte para fiscalizar.`,tags:['IBS','reforma','EC 132','2032','novo imposto']},
   {id:25,cat:'Glossário',title:'BACEN — Banco Central do Brasil',body:`Órgão regulador do sistema financeiro nacional. Fonte de dados públicos essenciais: o portal dadosabertos.bcb.gov.br disponibiliza dados COSIF agregados por instituição e município, atualizados trimestralmente. Permitem estimar a base tributável de serviços bancários em cada município sem necessidade de acesso privilegiado.`,tags:['BACEN','banco central','dados','dadosabertos','portal']},
@@ -1472,7 +1507,7 @@ function fiscoResponder(q){
   if(munMatch){
     const stC=munMatch.st==='piloto'?'var(--gold)':munMatch.sc>=72?'var(--green)':'var(--yellow)';
     const stT=munMatch.st==='piloto'?'🏆 Piloto ativo':munMatch.sc>=72?'✅ Alta prioridade':'🟡 Média prioridade';
-    return `<strong>${munMatch.n}</strong><br><br>• <strong>Potencial ISS:</strong> R$${munMatch.mi}M–R$${munMatch.mx}M<br>• <strong>Score:</strong> ${munMatch.sc}/100 — ${stT}<br>• <strong>População:</strong> ${munMatch.p} mil hab.<br>• <strong>Honorários est.:</strong> R$${((munMatch.mi+munMatch.mx)/2*0.25).toFixed(1)}M (25%)<br>• <strong>Semáforo:</strong> ${munMatch.s==='v'?'🟢 Verde (alta)':'🟡 Amarelo (média)'}<br><br>${munMatch.st==='pre'?'📋 Pré-análise — pendente de contrato com a prefeitura.':munMatch.st==='analise'?'📊 Alta prioridade para abordagem em 2027.':'🏆 Piloto ativo — análise COSIF × DES-IF em andamento.'}`;
+    return `<strong>${munMatch.n}</strong><br><br>• <strong>Potencial ISS:</strong> R$${munMatch.mi}M–R$${munMatch.mx}M<br>• <strong>Score:</strong> ${munMatch.sc}/100 — ${stT}<br>• <strong>População:</strong> ${munMatch.p} mil hab.<br>• <strong>Honorários est.:</strong> ${hon((munMatch.mi+munMatch.mx)/2,1)} (${tx()})<br>• <strong>Semáforo:</strong> ${munMatch.s==='v'?'🟢 Verde (alta)':'🟡 Amarelo (média)'}<br><br>${munMatch.st==='pre'?'📋 Pré-análise — pendente de contrato com a prefeitura.':munMatch.st==='analise'?'📊 Alta prioridade para abordagem em 2027.':'🏆 Piloto ativo — análise COSIF × DES-IF em andamento.'}`;
   }
   // Base legal
   if(/sumula|súmula|424|stj/.test(ql))return '<strong>Súmula 424/STJ:</strong> "É legítima a incidência do ISS sobre os serviços prestados por instituições financeiras." — Editada em 2009, elimina qualquer defesa dos bancos sobre a incidência do ISS. A discussão atual é apenas sobre QUANTO e ONDE é devido.';
@@ -1482,8 +1517,8 @@ function fiscoResponder(q){
   if(/lc ?116|116\/2003|grupo 15|lista/.test(ql))return '<strong>LC 116/2003 — Grupo 15:</strong> Lista os serviços bancários sujeitos ao ISS — de 15.01 (fundos) a 15.16 (securitização). Alíquota: 2% a 5%, definida pelo município. Esta lei é a âncora legal de toda a auditoria.';
   if(/inexigibilidade|licitac|14\.133|contrat/.test(ql))return '<strong>Lei 14.133/2021 art. 74 III "c":</strong> Permite contratação direta por inexigibilidade para serviços de natureza singular com notória especialização. A consultoria ISS bancário se enquadra: metodologia proprietária + especialização técnica e jurídica do Dr. Carlos Carvalho. Viabiliza contratos sem processo licitatório.';
   // Metodologia
-  if(/cosif|como calcul|gap|metodolog|passo/.test(ql))return '<strong>Metodologia COSIF × DES-IF:</strong><br><br>1. COSIF (público — dadosabertos.bcb.gov.br): receitas de serviços bancários<br>2. DES-IF (via Secretaria de Fazenda): ISS declarado pelo banco<br>3. Gap = COSIF – DES-IF<br>4. ISS recuperável = Gap × 5% (alíquota)<br>5. Honorários = ISS × 25%<br><br>Exemplo Santa Luzia: R$340M – R$183M = Gap R$157M × 5% = <strong>R$7,85M ISS</strong>';
-  if(/honorar|25%|quanto cobr|remuner/.test(ql))return '<strong>Honorários sucumbenciais — 25% do ISS recuperado.</strong><br><br>Modelo de contingência: a Munivero não cobra adiantado. Só recebe quando o município recebe. Exemplo: município recupera R$7,85M → Munivero recebe R$1,96M. Base legal: Lei 14.133/2021 permite honorários de êxito em consultoria especializada.';
+  if(/cosif|como calcul|gap|metodolog|passo/.test(ql))return `<strong>Metodologia COSIF × DES-IF:</strong><br><br>1. COSIF (público — dadosabertos.bcb.gov.br): receitas de serviços bancários<br>2. DES-IF (via Secretaria de Fazenda): ISS declarado pelo banco<br>3. Gap = COSIF – DES-IF<br>4. ISS recuperável = Gap × 5% (alíquota)<br>5. Honorários = ISS × ${tx()}<br><br>Exemplo Santa Luzia: R$340M – R$183M = Gap R$157M × 5% = <strong>R$7,85M ISS</strong>`;
+  if(/honorar|15%|20%|25%|quanto cobr|remuner/.test(ql))return `<strong>Honorários sucumbenciais — ${tx()} do ISS recuperado.</strong><br><br>Modelo de contingência: a Munivero não cobra adiantado. Só recebe quando o município recebe. Exemplo: município recupera R$7,85M → Munivero recebe ${hon(7.85)}. Base legal: Lei 14.133/2021 permite honorários de êxito em consultoria especializada.`;
   if(/desif|des-if|declarac/.test(ql))return '<strong>DES-IF (Documento Eletrônico de Serviços das Instituições Financeiras):</strong> declaração mensal que os bancos enviam aos municípios informando a base de cálculo e o ISS devido. É o documento de autoapuração. Obtido junto à Secretaria Municipal de Fazenda após assinatura do contrato.';
   if(/score|prioridade|ranking/.test(ql))return '<strong>Score de prioridade (0-100):</strong><br>Potencial ISS × 0,4 + Porte populacional × 0,3 + Semáforo AVANTE × 0,3<br><br>Ajuste: prefeito com forte relação com Dr. Carlos = multiplicador 1,5× (semáforo verde).<br>≥80 = Alta prioridade (verde) · 60-79 = Média (amarelo) · <60 = Baixa.';
   // Reforma
@@ -1491,7 +1526,7 @@ function fiscoResponder(q){
   // Cartórios
   if(/cartori|emolument|cnj|justica aberta|modulo 2|módulo 2/.test(ql))return '<strong>Módulo 2 — Cartórios:</strong><br><br>Dados CNJ Justiça Aberta (público, sem custo): emolumentos semestrais de todos os cartórios do Brasil. Cruzamos com ISS declarado ao município para identificar gap.<br><br>Exemplo Santa Luzia: 4 cartórios, emolumentos estimados R$11,6M/ano, ISS potencial R$580k/ano.<br><br>Base legal: ADI 3089/STF (constitucional) + STJ REsp 1.187.464/RS (base = emolumentos brutos).';
   // Piloto
-  if(/santa luzia|piloto|andamento|status/.test(ql))return '<strong>Piloto Santa Luzia (MG) — Dez/2026:</strong><br><br>• Gap identificado: R$7,85M<br>• COSIF R$340M × DES-IF R$183M = Gap R$157M × 5%<br>• Honorários potenciais: R$1,96M<br>• Bancos: BB, Caixa, Itaú, Bradesco, Santander<br>• Fase: análise técnica entregue, aguardando assinatura do contrato formal';
+  if(/santa luzia|piloto|andamento|status/.test(ql))return `<strong>Piloto Santa Luzia (MG) — Dez/2026:</strong><br><br>• Gap identificado: R$7,85M<br>• COSIF R$340M × DES-IF R$183M = Gap R$157M × 5%<br>• Honorários potenciais: ${hon(7.85)}<br>• Bancos: BB, Caixa, Itaú, Bradesco, Santander<br>• Fase: análise técnica entregue, aguardando assinatura do contrato formal`;
   // AVANTE
   if(/avante|partido|prefeito|quantos municipios|58/.test(ql))return '<strong>Rede AVANTE MG (2025–2028):</strong> 58 municípios com prefeitos AVANTE eleitos em 2024. Potencial agregado: R$280M+ em ISS bancário não tributado. A conexão do Dr. Carlos Carvalho com lideranças do AVANTE viabiliza contratos por inexigibilidade — que dependem de confiança pessoal do gestor.';
   // Default
@@ -1507,6 +1542,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   renderModules();
   updateDRE();
   renderKB();
+  aplicaTaxa();
   try{if(localStorage.getItem('munivero-theme')==='light'){document.body.classList.add('light');const ic=document.getElementById('theme-icon');if(ic)ic.className='fa fa-moon';}}catch(e){}
 });
 </script>
