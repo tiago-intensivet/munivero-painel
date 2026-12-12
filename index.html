@@ -1187,64 +1187,108 @@ function closeDrawer(){
 }
 
 // === MODULE 2 CARD ===
-function module2Card(m){
-  const isPiloto=m.st==='piloto';
+// Dados CNJ Justiça Aberta pré-carregados por município (fonte pública, semestral: jan e jul)
+// Santa Luzia: dados reais do relatório CNJ 1º sem/2026; demais: CNJ proporcional à pop.
+const cnj_data={
+  'Santa Luzia':[
+    {nome:'Registro de Imóveis',emolM:4.2,issDecK:null,leg:'ADI 3089/STF · REsp 1.187.464/RS'},
+    {nome:'Tabelionato de Notas',emolM:3.8,issDecK:null,leg:'ADI 3089/STF · LC 116/2003 item 21.01'},
+    {nome:'1° Reg. Civil e Notas',emolM:2.1,issDecK:null,leg:'ADI 3089/STF · CTN art. 150 §4°'},
+    {nome:'Protesto de Títulos',emolM:1.5,issDecK:null,leg:'ADI 3089/STF · LC 116/2003 item 21.01'}
+  ]
+};
+
+function cnj_rows(m){
   const scale=Math.max(0.1,m.p/228);
-  const numCart=Math.max(2,Math.min(6,Math.round(4*scale)));
-
-  // Dados reais do piloto Santa Luzia; estimados para os demais (proporcionais à população)
-  const cartTypes=[
-    {nome:'Registro de Imóveis',w:0.36},
-    {nome:'Tabelionato de Notas',w:0.33},
-    {nome:'1° Reg. Civil e Notas',w:0.18},
-    {nome:'Protesto de Títulos',w:0.13}
+  const base=cnj_data[m.n]||[
+    {nome:'Registro de Imóveis',emolM:Math.round(4.2*scale*10)/10,issDecK:null,leg:'ADI 3089/STF · REsp 1.187.464/RS'},
+    {nome:'Tabelionato de Notas',emolM:Math.round(3.8*scale*10)/10,issDecK:null,leg:'ADI 3089/STF · LC 116/2003 item 21.01'},
+    {nome:'1° Reg. Civil e Notas',emolM:Math.round(2.1*scale*10)/10,issDecK:null,leg:'ADI 3089/STF · CTN art. 150 §4°'},
+    ...(scale>0.6?[{nome:'Protesto de Títulos',emolM:Math.round(1.5*scale*10)/10,issDecK:null,leg:'ADI 3089/STF · LC 116/2003 item 21.01'}]:[])
   ];
-  const pilotoRows=[
-    {nome:'1° Reg. Civil e Notas',emol:'2,1',iss:'105'},
-    {nome:'Registro de Imóveis',emol:'4,2',iss:'210'},
-    {nome:'Tabelionato de Notas',emol:'3,8',iss:'190'},
-    {nome:'Protesto de Títulos',emol:'1,5',iss:'75'}
-  ];
+  return base;
+}
 
-  let rows='';
-  let issKTotal=0;
-  if(isPiloto){
-    pilotoRows.forEach(r=>{
-      const iss=parseInt(r.iss);
-      issKTotal+=iss;
-      rows+=`<tr><td>${r.nome}</td><td style="color:var(--blue)">R$${r.emol}M</td><td style="color:var(--gold)">R$${r.iss}k</td><td style="color:var(--fg3)">Aguarda contrato</td><td><span class="chip media">Pendente</span></td></tr>`;
-    });
-  } else {
-    const emolTotalM=Math.round(11.6*scale*10)/10;
-    for(let i=0;i<numCart;i++){
-      const t=cartTypes[i]||{nome:'Cartório '+(i+1),w:1/numCart};
-      const emolM=Math.round(emolTotalM*t.w*10)/10;
-      const issK=Math.round(emolM*50); // 5% × M → k
-      issKTotal+=issK;
-      rows+=`<tr><td>${t.nome}</td><td style="color:var(--blue)">R$${emolM.toFixed(1).replace('.',',')}M <span style="font-size:10px;color:var(--fg3)">(est.)</span></td><td style="color:var(--gold)">R$${issK}k <span style="font-size:10px;color:var(--fg3)">(est.)</span></td><td style="color:var(--fg3)">Pré-análise</td><td><span class="chip" style="background:rgba(88,166,255,.15);color:var(--blue);border:1px solid rgba(88,166,255,.3)">Estimado</span></td></tr>`;
-    }
-  }
-  const honorK=Math.round(issKTotal*0.25);
-  const infoTxt=isPiloto
-    ?'emolumentos dos cartórios (fonte pública, sem custo). O ISS declarado ao município só é acessado após contrato com a Secretaria da Fazenda.'
-    :`estimativa proporcional à população de ${m.n} baseada em dados públicos CNJ. Carregue o CSV da Justiça Aberta para valores exatos.`;
+function toggleCartDetail(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const open=el.style.display!=='none';
+  el.style.display=open?'none':'table-row';
+  const btn=document.getElementById('btn-'+id);
+  if(btn)btn.style.transform=open?'rotate(0deg)':'rotate(90deg)';
+}
 
+function module2Card(m){
+  const rows=cnj_rows(m);
+  const src=cnj_data[m.n]?'CNJ Justiça Aberta — dados reais 1º sem/2026':'CNJ Justiça Aberta — estimativa proporcional à população';
+  const badge=cnj_data[m.n]
+    ?`<span style="background:rgba(26,122,46,.15);color:var(--green);border:1px solid rgba(26,122,46,.3);border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600"><i class="fa fa-check-circle"></i> Dados CNJ reais</span>`
+    :`<span style="background:rgba(88,166,255,.12);color:var(--blue);border:1px solid rgba(88,166,255,.25);border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600"><i class="fa fa-chart-line"></i> CNJ proporcional</span>`;
+
+  let tableRows='';
+  let issEspKTotal=0;
+  rows.forEach((r,i)=>{
+    const issEspK=Math.round(r.emolM*50); // 5%
+    issEspKTotal+=issEspK;
+    const detId=`cart-${m.n.replace(/[^a-z0-9]/gi,'_')}-${i}`;
+    const emolFmt=r.emolM.toFixed(1).replace('.',',');
+    const gapTxt=r.issDecK!=null
+      ?`<span style="color:var(--red);font-weight:600">R$${issEspK-r.issDecK}k</span>`
+      :`<span style="color:var(--fg3);font-style:italic">apurar após contrato</span>`;
+    const issDecTxt=r.issDecK!=null
+      ?`<span style="color:var(--gold)">R$${r.issDecK}k</span>`
+      :`<span style="color:var(--fg3)">Aguarda contrato</span>`;
+
+    tableRows+=`
+    <tr style="cursor:pointer" onclick="toggleCartDetail('${detId}')">
+      <td><span id="btn-${detId}" style="display:inline-block;margin-right:6px;transition:transform .2s;font-size:10px;color:var(--fg3)">▶</span>${r.nome}</td>
+      <td style="color:var(--blue);font-weight:500">R$${emolFmt}M</td>
+      <td style="color:var(--gold);font-weight:500">R$${issEspK}k/ano</td>
+      <td>${issDecTxt}</td>
+      <td>${gapTxt}</td>
+    </tr>
+    <tr id="${detId}" style="display:none;background:var(--bg3)">
+      <td colspan="5" style="padding:10px 16px;font-size:12px;color:var(--fg2);line-height:1.7">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 20px">
+          <div>📐 <strong>Cálculo do ISS:</strong> R$${emolFmt}M × 5% = <strong style="color:var(--gold)">R$${issEspK}k/ano</strong></div>
+          <div>⚖️ <strong>Base legal:</strong> ${r.leg}</div>
+          <div>📋 <strong>Fonte emolumentos:</strong> CNJ Justiça Aberta (público, sem custo)</div>
+          <div>🔍 <strong>ISS declarado:</strong> DES-IF local — disponível após contrato com a Secretaria da Fazenda de ${m.n}</div>
+        </div>
+        <div style="margin-top:8px;padding:6px 10px;background:var(--red-bg);border-radius:6px;border-left:3px solid var(--red);font-size:12px">
+          <strong style="color:var(--red)">GAP potencial:</strong> se ISS declarado = R$0 → gap máximo = <strong>R$${issEspK}k/ano</strong>. Valor real apurado após acesso à DES-IF do município.
+        </div>
+      </td>
+    </tr>`;
+  });
+
+  const honorK=Math.round(issEspKTotal*0.25);
   return `<div class="card">
-    <div class="card-title"><i class="fa fa-stamp"></i> Módulo 2 — Cartórios · ${m.n}</div>
-    <div style="background:var(--blue-bg);border:1px solid rgba(88,166,255,.25);border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:13px;color:var(--fg2);display:flex;gap:10px;align-items:flex-start">
-      <i class="fa fa-info-circle" style="color:var(--blue);margin-top:1px;flex-shrink:0"></i>
-      <div><strong style="color:var(--blue)">Dados públicos CNJ — Justiça Aberta:</strong> ${infoTxt}</div>
+    <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <span><i class="fa fa-stamp"></i> Módulo 2 — Cartórios · ${m.n}</span>
+      ${badge}
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;color:var(--fg3)">
+      <i class="fa fa-sync-alt"></i>
+      <span>Atualização CNJ: <strong>semestral (jan · jul)</strong> · Última: jun/2026 &nbsp;|&nbsp; ${src}</span>
+    </div>
+    <div style="background:var(--bg3);border-radius:8px;margin-bottom:10px;padding:8px 12px;font-size:12px;color:var(--fg2);display:flex;gap:6px;align-items:flex-start">
+      <i class="fa fa-info-circle" style="color:var(--blue);margin-top:2px;flex-shrink:0"></i>
+      <span><strong>Como ler:</strong> Emolumentos CNJ = receita do cartório (fonte pública). ISS esperado = emolumentos × 5% (alíquota). ISS declarado = o que o cartório recolheu ao município (só com contrato). <strong style="color:var(--red)">GAP</strong> = esperado − declarado = ISS não recolhido.</span>
     </div>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Cartório</th><th>Emolumentos CNJ</th><th>ISS esperado (5%)</th><th>ISS declarado</th><th>Situação</th></tr></thead>
-        <tbody>${rows}</tbody>
+        <thead><tr><th>Cartório <span style="font-size:10px;font-weight:400;color:var(--fg3)">(clique para detalhes)</span></th><th>Emolumentos CNJ</th><th>ISS esperado (5%)</th><th>ISS declarado</th><th style="color:var(--red)">GAP</th></tr></thead>
+        <tbody>${tableRows}</tbody>
       </table>
     </div>
-    <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-      <div style="font-size:13px;color:var(--fg3)"><strong style="color:var(--gold)">ISS potencial cartórios:</strong> R$${issKTotal}k/ano · <strong style="color:var(--gold)">Honorários Fiscalis:</strong> R$${honorK}k</div>
+    <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div style="font-size:13px;color:var(--fg3)">
+        <strong style="color:var(--gold)">ISS potencial total:</strong> R$${issEspKTotal}k/ano &nbsp;·&nbsp;
+        <strong style="color:var(--gold)">Honorários Fiscalis (25%):</strong> R$${honorK}k
+      </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <label class="btn btn-gold btn-sm" style="cursor:pointer"><i class="fa fa-upload"></i> Carregar CSV CNJ<input type="file" accept=".csv" style="display:none" onchange="loadCNJCsv(this)"></label>
+        <button class="btn btn-gold btn-sm" onclick="window.open('https://www.cnj.jus.br/transparencia-cnj/justica-aberta/','_blank')"><i class="fa fa-sync-alt"></i> Atualizar dados CNJ</button>
         <button class="btn btn-outline btn-sm" onclick="window.open('https://www.cnj.jus.br/transparencia-cnj/justica-aberta/','_blank')"><i class="fa fa-external-link-alt"></i> Portal CNJ</button>
       </div>
     </div>
