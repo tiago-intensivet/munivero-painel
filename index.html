@@ -4,22 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Fiscalis — Painel Interno</title>
+<title>Munivero — Painel Interno</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIuMDAgNTEyLjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik11bml2ZXJvIj48dGl0bGU+TXVuaXZlcm88L3RpdGxlPjxyZWN0IHdpZHRoPSI1MTIuMDAiIGhlaWdodD0iNTEyLjAwIiByeD0iOTYiIGZpbGw9IiMwQjFGMzMiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MC40MCAxMDcuNjUpIHNjYWxlKDEuMTUwMCkiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMC4wMCkgc2NhbGUoMS4wMDAwKSI+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTAgMEgxMjlWMjU4SDBaTTE1OSAxMjlIMjg4VjI1OEgxNTlaIi8+PHBhdGggZmlsbD0iI0YwQTUwMCIgZD0iTTE1OSAwSDI4OFYxMjlIMTU5WiIvPjwvZz48L2c+PC9zdmc+">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 :root{
-  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2333;--bg4:#21262d;
-  --border:#30363d;--border2:#3d444d;
-  --fg:#e6edf3;--fg2:#8b949e;--fg3:#6e7681;
-  --gold:#f0a500;--gold2:#d4910a;--gold-bg:rgba(240,165,0,.12);
+  --bg:#071625;--bg2:#0B1F33;--bg3:#112A43;--bg4:#183550;
+  --border:#213D58;--border2:#30506F;
+  --fg:#F2F5F9;--fg2:#B0BECD;--fg3:#8C9FB3;--logo:#FFFFFF;
+  --gold:#F0A500;--gold2:#D4910A;--gold-bg:rgba(240,165,0,.12);
   --green:#3fb950;--green-bg:rgba(63,185,80,.12);
   --yellow:#d29922;--yellow-bg:rgba(210,153,34,.12);
   --red:#f85149;--red-bg:rgba(248,81,73,.12);
-  --blue:#58a6ff;--blue-bg:rgba(88,166,255,.12);
-  --purple:#bc8cff;--purple-bg:rgba(188,140,255,.12);
+  --blue:#7FB2E5;--blue-bg:rgba(127,178,229,.12);
+  --purple:#9DB2C8;--purple-bg:rgba(157,178,200,.12);
   --sidebar-w:240px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -28,17 +29,16 @@ body{font-family:'Inter',sans-serif;font-size:15px;background:var(--bg);color:va
 /* SIDEBAR */
 .sidebar{width:var(--sidebar-w);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:200;transition:transform .3s ease}
 .sidebar-logo{padding:20px 16px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
-.logo-box{width:36px;height:36px;background:var(--gold);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#1a0d00;flex-shrink:0}
 .logo-text{display:flex;flex-direction:column;line-height:1.1}
-.logo-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--fg);letter-spacing:-.3px}
-.logo-sub{font-size:10px;color:var(--fg3);letter-spacing:.5px;text-transform:uppercase}
+.mv-logo{display:block;width:172px;height:auto;color:var(--logo)}
+.logo-sub{font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:500;color:var(--fg2);margin-top:10px}
 .sidebar-nav{flex:1;padding:12px 8px;overflow-y:auto}
 .nav-label{font-size:11px;font-weight:600;color:var(--fg3);text-transform:uppercase;letter-spacing:.7px;padding:8px 10px 4px}
 .nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:7px;cursor:pointer;color:var(--fg2);font-size:14px;font-weight:500;transition:all .15s;margin-bottom:2px;border:none;background:none;width:100%;text-align:left}
 .nav-item:hover{background:var(--bg4);color:var(--fg)}
 .nav-item.active{background:var(--gold-bg);color:var(--gold);font-weight:600}
 .nav-item i{width:16px;text-align:center;font-size:14px;flex-shrink:0}
-.nav-badge{margin-left:auto;background:#f0a500;color:#1a0800;font-size:11px;font-weight:800;padding:2px 7px;border-radius:9px;min-width:20px;text-align:center;line-height:1.5}
+.nav-badge{margin-left:auto;background:#F0A500;color:#0B1F33;font-size:11px;font-weight:800;padding:2px 7px;border-radius:9px;min-width:20px;text-align:center;line-height:1.5}
 .sidebar-footer{padding:12px 8px;border-top:1px solid var(--border)}
 .sidebar-tag{background:var(--bg4);border:1px solid var(--border2);border-radius:7px;padding:9px 12px;font-size:11px;color:var(--fg3);line-height:1.5}
 .sidebar-tag strong{color:var(--fg2);display:block;margin-bottom:2px}
@@ -109,7 +109,7 @@ tbody td:first-child{color:var(--fg);font-weight:500}
 .chip.piloto{background:var(--gold-bg);color:var(--gold);border:1px solid rgba(240,165,0,.3)}
 .chip.alta{background:var(--green-bg);color:var(--green);border:1px solid rgba(63,185,80,.3)}
 .chip.media{background:var(--yellow-bg);color:var(--yellow);border:1px solid rgba(210,153,34,.3)}
-.chip.ativo{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(88,166,255,.3)}
+.chip.ativo{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(127,178,229,.3)}
 .chip.pronto{background:var(--green-bg);color:var(--green);border:1px solid rgba(63,185,80,.3)}
 .chip.roadmap{background:var(--bg4);color:var(--fg3);border:1px solid var(--border2)}
 
@@ -117,7 +117,7 @@ tbody td:first-child{color:var(--fg);font-weight:500}
 .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .mod-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative}
 .mod-card.ativo{border-color:rgba(63,185,80,.4);background:linear-gradient(135deg,var(--bg2) 0%,rgba(63,185,80,.04) 100%)}
-.mod-card.disponivel{border-color:rgba(88,166,255,.3)}
+.mod-card.disponivel{border-color:rgba(127,178,229,.3)}
 .mod-card.roadmap-card{opacity:.7}
 .mod-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}
 .mod-icon.i-green{background:var(--green-bg);color:var(--green)}
@@ -191,7 +191,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 .module-locked h4{font-size:14px;font-weight:600;color:var(--fg2);margin-bottom:6px}
 .module-locked p{font-size:13px;line-height:1.5;max-width:380px;margin:0 auto 14px}
 .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .15s}
-.btn-gold{background:var(--gold);color:#1a0d00}
+.btn-gold{background:#F0A500;color:#0B1F33}
 .btn-gold:hover{background:var(--gold2)}
 .btn-outline{background:transparent;border:1px solid var(--border2);color:var(--fg2)}
 .btn-outline:hover{background:var(--bg4);color:var(--fg)}
@@ -216,7 +216,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 .pagination{display:flex;align-items:center;gap:6px;margin-top:12px;justify-content:flex-end;flex-wrap:wrap}
 .pg-btn{padding:5px 10px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--fg2);cursor:pointer;font-size:13px;transition:all .15s}
 .pg-btn:hover{background:var(--bg4);color:var(--fg)}
-.pg-btn.active{background:var(--gold);color:#1a0d00;border-color:var(--gold);font-weight:700}
+.pg-btn.active{background:#F0A500;color:#0B1F33;border-color:var(--gold);font-weight:700}
 .pg-info{font-size:13px;color:var(--fg3)}
 
 /* FILTER BAR */
@@ -236,8 +236,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 .gap-label{font-size:13px;color:var(--fg2);font-weight:500}
 .gap-val{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700}
 .gap-val.cosif{color:var(--blue)}
-.gap-val.desif{color:var(--yellow)}
-.gap-val.gap{color:var(--red)}
+.gap-val.desif{color:var(--fg)}
+.gap-val.gap{color:var(--gold)}
 .gap-val.iss{color:var(--gold)}
 .gap-val.green{color:var(--green)}
 
@@ -263,16 +263,16 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 }
 
 /* LIGHT THEME */
-body.light{--bg:#f4f5f7;--bg2:#ffffff;--bg3:#f0f1f3;--bg4:#e8eaed;--border:#d1d5da;--border2:#c0c7cf;--fg:#1a1d21;--fg2:#4a5568;--fg3:#6b7280;--gold:#a86800;--gold2:#8f5800;--gold-bg:rgba(168,104,0,.10);--green:#1a7a2e;--green-bg:rgba(26,122,46,.10);--yellow:#8a6200;--yellow-bg:rgba(138,98,0,.10);--red:#c0392b;--red-bg:rgba(192,57,43,.10);--blue:#1a5fb4;--blue-bg:rgba(26,95,180,.10);--purple:#6b3fa0;--purple-bg:rgba(107,63,160,.10)}
-body.light .sidebar{background:#ffffff;border-right:1px solid #d1d5da}
-body.light .topbar{background:#ffffff;border-bottom:1px solid #d1d5da}
-body.light .city-header{background:linear-gradient(135deg,#ffffff 0%,#f0f1f3 100%);border-color:#d1d5da}
-body.light .gap-row{background:#f0f1f3;border-color:#d1d5da}
-body.light tbody tr:hover{background:#f0f1f3}
-body.light .nav-item:hover{background:#e8eaed}
-body.light .nav-item.active{background:rgba(168,104,0,.10)}
-body.light .pg-btn.active{background:var(--gold);color:#fff}
-body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
+body.light{--bg:#F3F6F9;--bg2:#FFFFFF;--bg3:#EDF1F6;--bg4:#E2E9F0;--border:#CFD8E3;--border2:#B8C5D3;--fg:#0B1F33;--fg2:#40526A;--fg3:#5B6B80;--logo:#0B1F33;--gold:#8F5F00;--gold2:#754E00;--gold-bg:rgba(240,165,0,.16);--green:#1a7a2e;--green-bg:rgba(26,122,46,.10);--yellow:#8a6200;--yellow-bg:rgba(138,98,0,.10);--red:#c0392b;--red-bg:rgba(192,57,43,.10);--blue:#1F5C94;--blue-bg:rgba(31,92,148,.10);--purple:#4A627C;--purple-bg:rgba(74,98,124,.10)}
+body.light .sidebar{background:#ffffff;border-right:1px solid #CFD8E3}
+body.light .topbar{background:#ffffff;border-bottom:1px solid #CFD8E3}
+body.light .city-header{background:linear-gradient(135deg,#ffffff 0%,#EDF1F6 100%);border-color:#CFD8E3}
+body.light .gap-row{background:#EDF1F6;border-color:#CFD8E3}
+body.light tbody tr:hover{background:#EDF1F6}
+body.light .nav-item:hover{background:#E2E9F0}
+body.light .nav-item.active{background:rgba(240,165,0,.16)}
+body.light .pg-btn.active{background:#F0A500;color:#0B1F33}
+body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
 
 /* THEME TOGGLE */
 .theme-toggle{background:var(--bg3);border:1px solid var(--border2);border-radius:7px;padding:5px 10px;color:var(--fg2);cursor:pointer;font-size:14px;display:flex;align-items:center;gap:5px;transition:all .15s;line-height:1}
@@ -286,7 +286,7 @@ body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
 .kb-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .kb-cat{background:var(--bg3);border:1px solid var(--border2);border-radius:7px;padding:5px 13px;font-size:12px;font-weight:600;color:var(--fg2);cursor:pointer;transition:all .15s;border:none}
 .kb-cat:hover{background:var(--bg4);color:var(--fg)}
-.kb-cat.active{background:var(--gold);color:#1a0d00}
+.kb-cat.active{background:#F0A500;color:#0B1F33}
 .kb-entry{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
 .kb-entry:hover{border-color:var(--border2)}
 .kb-entry-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -305,7 +305,7 @@ body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
 .pre-analysis-banner{background:var(--yellow-bg);border:1px solid rgba(210,153,34,.3);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--fg2);display:flex;gap:10px;align-items:flex-start}
 .pre-analysis-banner i{color:var(--yellow);margin-top:1px;flex-shrink:0}
 .legal-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.legal-badge{background:var(--blue-bg);border:1px solid rgba(88,166,255,.2);border-radius:5px;padding:4px 10px;font-size:12px;color:var(--fg2)}
+.legal-badge{background:var(--blue-bg);border:1px solid rgba(127,178,229,.2);border-radius:5px;padding:4px 10px;font-size:12px;color:var(--fg2)}
 </style>
 </head>
 <body>
@@ -315,11 +315,7 @@ body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
 <!-- SIDEBAR -->
 <nav class="sidebar" id="sidebar">
   <div class="sidebar-logo">
-    <div class="logo-box">F</div>
-    <div class="logo-text">
-      <span class="logo-name">Fiscalis</span>
-      <span class="logo-sub">Inteligência Fiscal</span>
-    </div>
+    <div class="logo-text"><svg class="mv-logo" viewBox="0 0 1092.3 258" role="img" aria-label="Munivero"><path fill="currentColor" d="M0 0H129V258H0ZM159 129H288V258H159Z"/><path fill="#F0A500" d="M159 0H288V129H159Z"/><path fill="currentColor" fill-rule="evenodd" transform="translate(-142 -255)" d="M498.8 326.65H540.6L563.3 426L586.2 326.65H627.8V443.5H605V341L579.4 443.5H547.3L521.85 341V443.5H498.8ZM646.7 359.75H669.8V402C669.80 406.85 667.50 426.60 687.50 426.60C695.01 426.60 706.85 422.34 706.85 402.00V359.75H729.65V443.5H706.4V431.5C705.52 432.68 698.72 445.40 680.50 445.40C643.63 445.40 646.70 405.71 646.70 403.00ZM749.35 443.5V359.75H771.9V372C773.67 369.63 779.96 358.10 798.00 358.10C834.58 358.10 832.90 392.70 832.90 398.00V443.5H810V400C810.00 395.07 811.34 376.90 792.50 376.90C770.87 376.90 772.20 399.74 772.20 402.00V443.5ZM852.8 359.75H875.9V443.5H852.8ZM849.6 336.1A14.8 14.1 0 1 1 879.2 336.1A14.8 14.1 0 1 1 849.6 336.1ZM888 359.75H912.1L932.8 427.8L953.2 359.75H977.3L949.1 443.5H916.1ZM1068.4 402C1068.40 381.74 1058.34 357.80 1025.80 357.80C1000.34 357.80 982.20 375.30 982.20 402.00C982.20 427.03 999.46 445.70 1027.00 445.70C1049.71 445.70 1060.62 433.46 1065.60 423.50L1047.3 415.2C1040.01 427.59 1029.55 426.40 1027.00 426.40C1009.22 426.40 1005.60 412.23 1005.60 408.00H1068.2ZM1006.1 391.9C1006.80 387.26 1010.40 376.90 1025.70 376.90C1036.84 376.90 1043.93 382.11 1045.40 391.90ZM1083.7 359.75H1106.2V371C1111.14 362.60 1116.30 359.50 1127.00 359.50H1137.05V379.3H1129C1111.42 379.30 1106.50 384.42 1106.50 402.00V443.5H1083.7ZM1143.9 402C1143.90 372.27 1164.43 357.75 1189.10 357.75C1210.61 357.75 1234.30 369.74 1234.30 402.00C1234.30 432.82 1211.75 445.75 1189.10 445.75C1165.20 445.75 1143.90 431.57 1143.90 402.00ZM1167 402C1167.00 381.50 1180.93 377.50 1189.20 377.50C1206.41 377.50 1211.45 391.08 1211.45 402.00C1211.45 416.40 1202.95 426.00 1189.20 426.00C1180.37 426.00 1167.00 420.96 1167.00 402.00Z"/></svg><span class="logo-sub">O que é do município, de volta.</span></div>
   </div>
   <div class="sidebar-nav">
     <div class="nav-label">Operações</div>
@@ -332,11 +328,11 @@ body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
     <button class="nav-item" onclick="showSec('simulador',this)"><i class="fa fa-calculator"></i> Simulador DRE</button>
     <button class="nav-item" onclick="showSec('base',this)"><i class="fa fa-book-open"></i> Base de Conhecimento</button>
     <div class="nav-label">Assistente</div>
-    <button class="nav-item" onclick="openFisco()" style="background:var(--gold-bg);color:var(--gold)"><i class="fa fa-robot"></i> Fisco <span style="font-size:11px;background:#f0a500;color:#1a0800;border-radius:4px;padding:2px 7px;margin-left:auto;font-weight:800;line-height:1.5">IA</span></button>
+    <button class="nav-item" onclick="openFisco()" style="background:var(--gold-bg);color:var(--gold)"><i class="fa fa-robot"></i> Fisco <span style="font-size:11px;background:#F0A500;color:#0B1F33;border-radius:4px;padding:2px 7px;margin-left:auto;font-weight:800;line-height:1.5">IA</span></button>
   </div>
   <div class="sidebar-footer">
     <div class="sidebar-tag">
-      <strong>Fiscalis — Uso interno</strong>
+      <strong>Munivero — Uso interno</strong>
       Dados demonstrativos · Fase Piloto<br>
       MG — Rede AVANTE 2025–2028
     </div>
@@ -376,7 +372,7 @@ body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
           <div class="kpi-delta"><span class="delta-up">COSIF − DES-IF acumulado</span> · 58 municípios</div>
         </div>
         <div class="kpi-card blue">
-          <div class="kpi-label"><i class="fa fa-handshake"></i> Honorários Fiscalis (25%)</div>
+          <div class="kpi-label"><i class="fa fa-handshake"></i> Honorários Munivero (25%)</div>
           <div class="kpi-value">R$70M+</div>
           <div class="kpi-delta"><span class="delta-up">Receita potencial da empresa</span> · sobre ISS recuperado</div>
         </div>
@@ -558,7 +554,7 @@ body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
 
     <!-- SIMULADOR DRE -->
     <div class="section" id="sec-simulador">
-      <div class="section-title">Simulador DRE — Fiscalis</div>
+      <div class="section-title">Simulador DRE — Munivero</div>
       <div class="section-sub">Projeção de receita e lucro por número de contratos ativos</div>
 
       <div class="card">
@@ -622,13 +618,13 @@ body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
 
 <!-- FISCO CHAT -->
 <style>
-.fisco-fab{position:fixed;bottom:24px;right:24px;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#1a0d00;border:none;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(240,165,0,.4);transition:all .2s;z-index:500}
+.fisco-fab{position:fixed;bottom:24px;right:24px;width:52px;height:52px;border-radius:50%;background:#F0A500;color:#0B1F33;border:none;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(240,165,0,.4);transition:all .2s;z-index:500}
 .fisco-fab:hover{transform:scale(1.08);box-shadow:0 6px 24px rgba(240,165,0,.5)}
 .fisco-panel{position:fixed;bottom:84px;right:24px;width:360px;max-width:calc(100vw - 32px);background:var(--bg2);border:1px solid var(--border2);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.3);z-index:499;display:none;flex-direction:column;max-height:520px;overflow:hidden}
 .fisco-panel.open{display:flex}
 .fisco-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--bg3) 0%,var(--bg2) 100%)}
 .fisco-header-left{display:flex;align-items:center;gap:10px}
-.fisco-avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:16px;color:#1a0d00;flex-shrink:0}
+.fisco-avatar{width:36px;height:36px;border-radius:50%;background:#F0A500;display:flex;align-items:center;justify-content:center;font-size:16px;color:#0B1F33;flex-shrink:0}
 .fisco-name{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--fg)}
 .fisco-status{font-size:11px;color:var(--green);display:flex;align-items:center;gap:4px}
 .fisco-close{background:none;border:none;color:var(--fg3);cursor:pointer;font-size:16px;padding:4px}
@@ -636,7 +632,7 @@ body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
 .fisco-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
 .fisco-msg{max-width:88%;font-size:13px;line-height:1.6;padding:10px 13px;border-radius:11px}
 .fisco-msg.bot{background:var(--bg3);color:var(--fg2);border-bottom-left-radius:3px;align-self:flex-start}
-.fisco-msg.user{background:var(--gold);color:#1a0d00;border-bottom-right-radius:3px;align-self:flex-end;font-weight:500}
+.fisco-msg.user{background:#F0A500;color:#0B1F33;border-bottom-right-radius:3px;align-self:flex-end;font-weight:500}
 .fisco-msg strong{color:var(--fg)}
 .fisco-msg.bot strong{color:var(--gold)}
 .fisco-typing{display:flex;gap:5px;align-items:center;padding:10px 13px;background:var(--bg3);border-radius:11px;width:fit-content}
@@ -647,7 +643,7 @@ body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
 .fisco-input-row{padding:12px 14px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center}
 .fisco-input{flex:1;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:8px 12px;color:var(--fg);font-size:13px;outline:none;font-family:'Inter',sans-serif;resize:none}
 .fisco-input:focus{border-color:var(--gold)}
-.fisco-send{background:var(--gold);color:#1a0d00;border:none;border-radius:8px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.fisco-send{background:#F0A500;color:#0B1F33;border:none;border-radius:8px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
 .fisco-send:hover{background:var(--gold2)}
 .fisco-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 .fisco-chip{background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:4px 9px;font-size:11px;color:var(--fg2);cursor:pointer;transition:all .15s}
@@ -668,7 +664,7 @@ body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
     <button class="fisco-close" onclick="closeFisco()"><i class="fa fa-times"></i></button>
   </div>
   <div class="fisco-msgs" id="fisco-msgs">
-    <div class="fisco-msg bot">Olá! Sou o <strong>Fisco</strong>, consultor de ISS Municipal da Fiscalis. Posso te ajudar com:<br><br>• Dados de qualquer município (potencial, score)<br>• Cálculos e metodologia<br>• Base legal (LC 116, Súmulas, Temas)<br>• Reforma tributária<br><br>O que você quer saber?</div>
+    <div class="fisco-msg bot">Olá! Sou o <strong>Fisco</strong>, consultor de ISS Municipal da Munivero. Posso te ajudar com:<br><br>• Dados de qualquer município (potencial, score)<br>• Cálculos e metodologia<br>• Base legal (LC 116, Súmulas, Temas)<br>• Reforma tributária<br><br>O que você quer saber?</div>
     <div class="fisco-chips">
       <span class="fisco-chip" onclick="fiscoSend('Qual o potencial de Paraisópolis?')">Paraisópolis</span>
       <span class="fisco-chip" onclick="fiscoSend('Como calcular o gap ISS?')">Como calcular</span>
@@ -862,10 +858,10 @@ function pilotoAnalise(m){
         <div class="gap-row"><div class="gap-label">DES-IF declarado (ISS base)</div><div class="gap-val desif">R$183M</div></div>
         <div class="gap-row"><div class="gap-label">Gap não tributado</div><div class="gap-val gap">R$157M (46%)</div></div>
         <div class="gap-row"><div class="gap-label">ISS recuperável estimado (5%)</div><div class="gap-val iss">R$7,85M</div></div>
-        <div class="gap-row"><div class="gap-label">Honorários Fiscalis (25%)</div><div class="gap-val green">R$1,96M</div></div>
+        <div class="gap-row"><div class="gap-label">Honorários Munivero (25%)</div><div class="gap-val green">R$1,96M</div></div>
       </div>
       <div class="card">
-        <div class="card-title"><i class="fa fa-chart-bar"></i> COSIF × DES-IF por banco <span style="font-size:11px;color:var(--fg3);margin-left:6px">· vermelho = GAP</span></div>
+        <div class="card-title"><i class="fa fa-chart-bar"></i> COSIF × DES-IF por banco <span style="font-size:11px;color:var(--fg3);margin-left:6px">· bloco âmbar = GAP</span></div>
         <canvas id="chart-city" height="250"></canvas>
       </div>
     </div>
@@ -939,11 +935,11 @@ function preAnalise(m){
         <div class="gap-row"><div class="gap-label">DES-IF estimado (ISS base declarada)</div><div class="gap-val desif">R$${desif}M*</div></div>
         <div class="gap-row"><div class="gap-label">Gap não tributado estimado</div><div class="gap-val gap">R$${gap}M (~${gapPct}%)*</div></div>
         <div class="gap-row"><div class="gap-label">ISS recuperável estimado (5%)</div><div class="gap-val iss">R$${m.mi}M–${m.mx}M</div></div>
-        <div class="gap-row"><div class="gap-label">Honorários Fiscalis (25%)</div><div class="gap-val green">R$${honor}M*</div></div>
+        <div class="gap-row"><div class="gap-label">Honorários Munivero (25%)</div><div class="gap-val green">R$${honor}M*</div></div>
         <div style="font-size:11px;color:var(--fg3);margin-top:8px">* Estimativa metodológica — confirma após acesso DES-IF local</div>
       </div>
       <div class="card">
-        <div class="card-title"><i class="fa fa-chart-bar"></i> COSIF × DES-IF por banco <span style="font-size:11px;color:var(--fg3);margin-left:6px">· vermelho = GAP (ISS não recolhido)</span></div>
+        <div class="card-title"><i class="fa fa-chart-bar"></i> COSIF × DES-IF por banco <span style="font-size:11px;color:var(--fg3);margin-left:6px">· bloco âmbar = GAP (ISS não recolhido)</span></div>
         <canvas id="${chartId}" height="250"></canvas>
       </div>
     </div>
@@ -1008,7 +1004,9 @@ function renderMainCharts(){
   grid.innerHTML=mkCol(municipios.slice(0,5),0)+mkCol(municipios.slice(5,10),5);
 }
 
-// Gráfico: 3 grupos por banco — COSIF (azul) | DES-IF (ouro) + GAP descolado (vermelho)
+function temaCor(v){return getComputedStyle(document.body).getPropertyValue(v).trim();}
+
+// Gráfico: COSIF (azul) | DES-IF (cor das barras da logo) + GAP descolado (âmbar)
 function stackedCosifChart(canvasId,cosifVals,desifVals,labels){
   const c=document.getElementById(canvasId);
   if(!c)return;
@@ -1018,7 +1016,6 @@ function stackedCosifChart(canvasId,cosifVals,desifVals,labels){
   const realGap=cosifVals.map((v,i)=>Math.max(0,Math.round(v-desifVals[i])));
   const spacer=2; // espaço visual entre DES-IF e GAP
   const vizGap=realGap.map(v=>Math.max(0,v-spacer));
-  const cardBg='#1c2128'; // fundo do card para criar separação visual
 
   const labPlugin={
     id:'cosifLabels',
@@ -1026,12 +1023,12 @@ function stackedCosifChart(canvasId,cosifVals,desifVals,labels){
       const c2=chart.ctx;
       c2.save();c2.textAlign='center';
       // Valor acima da barra COSIF
-      c2.fillStyle='rgba(100,170,255,.9)';c2.font='bold 10px Inter,sans-serif';c2.textBaseline='bottom';
+      c2.fillStyle=temaCor('--blue');c2.font='bold 10px Inter,sans-serif';c2.textBaseline='bottom';
       chart.getDatasetMeta(0).data.forEach((bar,i)=>{c2.fillText(`R$${cosifVals[i]}M`,bar.x,bar.y-4);});
-      // Valor GAP acima da barrinha vermelha
-      c2.fillStyle='rgba(255,120,110,.9)';c2.font='bold 10px Inter,sans-serif';c2.textBaseline='bottom';
+      // Valor GAP dentro do bloco âmbar
+      c2.fillStyle='#0B1F33';c2.font='bold 11px Inter,sans-serif';c2.textBaseline='middle';
       chart.getDatasetMeta(3).data.forEach((bar,i)=>{
-        if(realGap[i]>3)c2.fillText(`+R$${realGap[i]}M`,bar.x,bar.y-4);
+        if(bar.base-bar.y>14)c2.fillText(`+${realGap[i]}M`,bar.x,(bar.y+bar.base)/2);
       });
       c2.restore();
     }
@@ -1045,20 +1042,20 @@ function stackedCosifChart(canvasId,cosifVals,desifVals,labels){
       datasets:[
         // Coluna 1: COSIF sozinho
         {label:'COSIF — declarado ao BACEN (R$M)',data:cosifVals,
-         backgroundColor:'rgba(64,150,255,.72)',borderColor:'rgba(100,185,255,1)',
-         borderWidth:1.5,borderRadius:5,borderSkipped:false,stack:'cosif'},
+         backgroundColor:()=>temaCor('--blue'),borderColor:()=>temaCor('--blue'),
+         borderWidth:0,borderRadius:5,borderSkipped:false,stack:'cosif'},
         // Coluna 2: DES-IF (base)
         {label:'DES-IF — declarado ao município (R$M)',data:desifVals,
-         backgroundColor:'rgba(210,153,34,.82)',borderColor:'rgba(240,180,60,1)',
-         borderWidth:1.5,borderRadius:5,borderSkipped:false,stack:'desif'},
+         backgroundColor:()=>temaCor('--logo'),borderColor:()=>temaCor('--logo'),
+         borderWidth:0,borderRadius:5,borderSkipped:false,stack:'desif'},
         // Spacer transparente (cria gap visual entre DES-IF e GAP)
         {label:'',data:desifVals.map(()=>spacer),
-         backgroundColor:cardBg,borderColor:'transparent',borderWidth:0,
+         backgroundColor:'transparent',borderColor:'transparent',borderWidth:0,
          stack:'desif'},
         // GAP (flutua acima do DES-IF)
         {label:'GAP — ISS não tributado (R$M)',data:vizGap,
-         backgroundColor:'rgba(248,81,73,.78)',borderColor:'rgba(255,110,100,1)',
-         borderWidth:1.5,borderRadius:5,borderSkipped:false,stack:'desif'}
+         backgroundColor:'#F0A500',borderColor:'#F0A500',
+         borderWidth:0,borderRadius:5,borderSkipped:false,stack:'desif'}
       ]
     },
     options:{
@@ -1067,12 +1064,12 @@ function stackedCosifChart(canvasId,cosifVals,desifVals,labels){
       plugins:{
         legend:{
           labels:{
-            color:'#8b949e',font:{size:11},padding:14,
+            color:()=>temaCor('--fg3'),font:{size:11},padding:14,
             filter:item=>item.text!==''
           }
         },
         tooltip:{
-          backgroundColor:'rgba(13,17,23,.95)',borderColor:'rgba(255,255,255,.12)',borderWidth:1,padding:10,
+          backgroundColor:'rgba(7,22,37,.95)',borderColor:'rgba(255,255,255,.12)',borderWidth:1,padding:10,
           filter:item=>item.dataset.label!=='',
           callbacks:{
             label:v=>{
@@ -1085,8 +1082,8 @@ function stackedCosifChart(canvasId,cosifVals,desifVals,labels){
         }
       },
       scales:{
-        x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#8b949e',font:{size:11}},stacked:true},
-        y:{grid:{color:'rgba(255,255,255,.06)'},ticks:{color:'#8b949e',callback:v=>`R$${v}M`,font:{size:11}},beginAtZero:true,stacked:true}
+        x:{grid:{color:'rgba(140,159,179,.18)'},ticks:{color:()=>temaCor('--fg3'),font:{size:11}},stacked:true},
+        y:{grid:{color:'rgba(140,159,179,.18)'},ticks:{color:()=>temaCor('--fg3'),callback:v=>`R$${v}M`,font:{size:11}},beginAtZero:true,stacked:true}
       }
     }
   });
@@ -1119,8 +1116,8 @@ function renderCityChart2(){
       responsive:true,
       plugins:{legend:{display:false}},
       scales:{
-        x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8b949e'}},
-        y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8b949e',callback:v=>`R$${v}M`},beginAtZero:false}
+        x:{grid:{color:'rgba(140,159,179,.18)'},ticks:{color:()=>temaCor('--fg3')}},
+        y:{grid:{color:'rgba(140,159,179,.18)'},ticks:{color:()=>temaCor('--fg3'),callback:v=>`R$${v}M`},beginAtZero:false}
       }
     }
   });
@@ -1149,16 +1146,16 @@ function updateDRE(){
     data:{
       labels:labels,
       datasets:[
-        {label:'Receita bruta (R$M)',data:receitas.map(v=>+v.toFixed(2)),backgroundColor:'rgba(88,166,255,.5)',borderColor:'rgba(88,166,255,1)',borderWidth:1.5,borderRadius:5},
+        {label:'Receita bruta (R$M)',data:receitas.map(v=>+v.toFixed(2)),backgroundColor:'rgba(127,178,229,.5)',borderColor:'rgba(127,178,229,1)',borderWidth:1.5,borderRadius:5},
         {label:'Lucro líquido (R$M)',data:lucros.map(v=>+v.toFixed(2)),backgroundColor:'rgba(63,185,80,.5)',borderColor:'rgba(63,185,80,1)',borderWidth:1.5,borderRadius:5}
       ]
     },
     options:{
       responsive:true,
-      plugins:{legend:{labels:{color:'#8b949e',font:{size:12}}},tooltip:{callbacks:{label:v=>`R$${v.raw}M`}}},
+      plugins:{legend:{labels:{color:()=>temaCor('--fg3'),font:{size:12}}},tooltip:{callbacks:{label:v=>`R$${v.raw}M`}}},
       scales:{
-        x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8b949e'}},
-        y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8b949e',callback:v=>`R$${v}M`},beginAtZero:true}
+        x:{grid:{color:'rgba(140,159,179,.18)'},ticks:{color:()=>temaCor('--fg3')}},
+        y:{grid:{color:'rgba(140,159,179,.18)'},ticks:{color:()=>temaCor('--fg3'),callback:v=>`R$${v}M`},beginAtZero:true}
       }
     }
   });
@@ -1278,7 +1275,7 @@ function module2Card(m){
   const src=cnj_data[m.n]?'CNJ Justiça Aberta — dados reais 1º sem/2026':'CNJ Justiça Aberta — estimativa proporcional à população';
   const badge=cnj_data[m.n]
     ?`<span style="background:rgba(26,122,46,.15);color:var(--green);border:1px solid rgba(26,122,46,.3);border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600"><i class="fa fa-check-circle"></i> Dados CNJ reais</span>`
-    :`<span style="background:rgba(88,166,255,.12);color:var(--blue);border:1px solid rgba(88,166,255,.25);border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600"><i class="fa fa-chart-line"></i> CNJ proporcional</span>`;
+    :`<span style="background:rgba(127,178,229,.12);color:var(--blue);border:1px solid rgba(127,178,229,.25);border-radius:12px;padding:2px 10px;font-size:11px;font-weight:600"><i class="fa fa-chart-line"></i> CNJ proporcional</span>`;
 
   let tableRows='';
   let issEspKTotal=0;
@@ -1311,7 +1308,7 @@ function module2Card(m){
           <div>🔍 <strong>ISS declarado:</strong> DES-IF local — disponível após contrato com a Secretaria da Fazenda de ${m.n}</div>
         </div>
         <div style="margin-top:8px;padding:6px 10px;background:var(--red-bg);border-radius:6px;border-left:3px solid var(--red);font-size:12px">
-          <strong style="color:var(--red)">GAP potencial:</strong> se ISS declarado = R$0 → gap máximo = <strong>R$${issEspK}k/ano</strong>. Valor real apurado após acesso à DES-IF do município.
+          <strong style="color:var(--gold)">GAP potencial:</strong> se ISS declarado = R$0 → gap máximo = <strong>R$${issEspK}k/ano</strong>. Valor real apurado após acesso à DES-IF do município.
         </div>
       </td>
     </tr>`;
@@ -1340,7 +1337,7 @@ function module2Card(m){
     <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
       <div style="font-size:13px;color:var(--fg3)">
         <strong style="color:var(--gold)">ISS potencial total:</strong> R$${issEspKTotal}k/ano &nbsp;·&nbsp;
-        <strong style="color:var(--gold)">Honorários Fiscalis (25%):</strong> R$${honorK}k
+        <strong style="color:var(--gold)">Honorários Munivero (25%):</strong> R$${honorK}k
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-gold btn-sm" onclick="window.open('https://www.cnj.jus.br/transparencia-cnj/justica-aberta/','_blank')"><i class="fa fa-sync-alt"></i> Atualizar dados CNJ</button>
@@ -1374,7 +1371,8 @@ function renderPreChart(m){
 function toggleTheme(){
   const isLight=document.body.classList.toggle('light');
   document.getElementById('theme-icon').className=isLight?'fa fa-moon':'fa fa-sun';
-  try{localStorage.setItem('fiscalis-theme',isLight?'light':'dark');}catch(e){}
+  try{localStorage.setItem('munivero-theme',isLight?'light':'dark');}catch(e){}
+  Object.values(Chart.instances).forEach(c=>c.update());
 }
 
 // === KNOWLEDGE BASE ===
@@ -1389,8 +1387,8 @@ const kbData=[
   {id:8,cat:'Base Legal',title:'REsp 1.187.464/RS — Base de cálculo ISS nos cartórios',body:`O STJ definiu: a base de cálculo do ISS nos cartórios é o <strong>total dos emolumentos brutos</strong>, não o valor líquido após deduzir repasses obrigatórios (FUNAJURIS, FUNEJ, etc.). Importância: impede que os cartórios argumentem base de cálculo reduzida. O ISS incide sobre o valor total cobrado pelo ato notarial.`,tags:['REsp 1187464','STJ','cartórios','base de cálculo','emolumentos brutos']},
   {id:9,cat:'Metodologia',title:'COSIF — O que é e como usar na auditoria',body:`O COSIF (Plano Contábil das Instituições do Sistema Financeiro Nacional) é o plano contábil padronizado pelo Banco Central. As contas COSIF 7xxx (receitas de prestação de serviços) representam a base sobre a qual o ISS deveria ter sido calculado. Cruzamento COSIF × DES-IF identifica o gap: receitas de serviços reconhecidas contabilmente mas não declaradas ao município. Fonte: portal dadosabertos.bcb.gov.br (público, atualizado trimestralmente).`,tags:['COSIF','metodologia','banco central','receitas','auditoria','dadosabertos']},
   {id:10,cat:'Metodologia',title:'DES-IF — O que é e como obter',body:`O DES-IF (Documento Eletrônico de Serviços das Instituições Financeiras) é a declaração que os bancos enviam mensalmente aos municípios informando a base de cálculo e o ISS devido — é o documento de autoapuração. Para a auditoria: comparamos o DES-IF declarado com a base COSIF para identificar divergências (DES-IF menor que COSIF = subapuração). Acesso: obtido junto à Secretaria Municipal de Fazenda após assinatura do contrato.`,tags:['DES-IF','declaração','municípios','ISS','comparação']},
-  {id:11,cat:'Metodologia',title:'Como calcular o gap ISS bancário — passo a passo',body:`<strong>Metodologia Fiscalis:</strong><br>1. Obter dados COSIF do BACEN (público: dadosabertos.bcb.gov.br)<br>2. Obter DES-IF declarado ao município (precisa de acesso via Secretaria de Fazenda)<br>3. Gap = Base COSIF – Base DES-IF<br>4. ISS sobre gap = Gap × Alíquota ISS (geralmente 5%)<br>5. ISS recuperável = ISS sobre gap × anos auditáveis (até 5 anos)<br>6. Honorários Fiscalis = ISS recuperável × 25%<br><br><strong>Exemplo Santa Luzia:</strong> COSIF R$340M – DES-IF R$183M = Gap R$157M × 5% = R$7,85M ISS. Honorários: R$1,96M.`,tags:['metodologia','cálculo','gap','COSIF','DES-IF','passo a passo']},
-  {id:12,cat:'Metodologia',title:'Honorários sucumbenciais — como funciona',body:`O modelo é de <strong>contingência</strong>: a Fiscalis não cobra adiantado. Remuneração: <strong>25% do ISS efetivamente recuperado</strong>. Exemplo: município recupera R$7,85M → Fiscalis recebe R$1,96M. Vantagens para o município: risco zero (só paga se houver resultado), alinhamento de interesses. Base legal: Lei 14.133/2021 permite honorários de êxito em serviços de consultoria especializada.`,tags:['honorários','sucumbencial','25%','contingência','resultado']},
+  {id:11,cat:'Metodologia',title:'Como calcular o gap ISS bancário — passo a passo',body:`<strong>Metodologia Munivero:</strong><br>1. Obter dados COSIF do BACEN (público: dadosabertos.bcb.gov.br)<br>2. Obter DES-IF declarado ao município (precisa de acesso via Secretaria de Fazenda)<br>3. Gap = Base COSIF – Base DES-IF<br>4. ISS sobre gap = Gap × Alíquota ISS (geralmente 5%)<br>5. ISS recuperável = ISS sobre gap × anos auditáveis (até 5 anos)<br>6. Honorários Munivero = ISS recuperável × 25%<br><br><strong>Exemplo Santa Luzia:</strong> COSIF R$340M – DES-IF R$183M = Gap R$157M × 5% = R$7,85M ISS. Honorários: R$1,96M.`,tags:['metodologia','cálculo','gap','COSIF','DES-IF','passo a passo']},
+  {id:12,cat:'Metodologia',title:'Honorários sucumbenciais — como funciona',body:`O modelo é de <strong>contingência</strong>: a Munivero não cobra adiantado. Remuneração: <strong>25% do ISS efetivamente recuperado</strong>. Exemplo: município recupera R$7,85M → Munivero recebe R$1,96M. Vantagens para o município: risco zero (só paga se houver resultado), alinhamento de interesses. Base legal: Lei 14.133/2021 permite honorários de êxito em serviços de consultoria especializada.`,tags:['honorários','sucumbencial','25%','contingência','resultado']},
   {id:13,cat:'Metodologia',title:'Score de prioridade — como é calculado',body:`O score (0-100) dos municípios usa: <strong>Potencial ISS × 0,4 + Porte populacional × 0,3 + Semáforo AVANTE × 0,3</strong>. Ajustes: prefeito AVANTE com forte relação com Dr. Carlos = multiplicador 1,5× (semáforo verde). Score ≥ 80 = Alta prioridade (verde) · 60-79 = Média (amarelo) · <60 = Baixa (cinza).`,tags:['score','prioridade','metodologia','cálculo','ranking']},
   {id:14,cat:'Módulos',title:'Módulo 1 — Bancos: como funciona a auditoria',body:`<strong>O que faz:</strong> cruza dados COSIF (declarações contábeis dos bancos ao BACEN) com DES-IF (declarações de ISS ao município) para identificar o gap tributário.<br><br><strong>Dados necessários:</strong><br>• COSIF: público no portal dadosabertos.bcb.gov.br (atualizado trimestralmente)<br>• DES-IF: obtido com a Secretaria Municipal de Fazenda (exige acesso formal)<br><br><strong>Bancos auditáveis em MG:</strong> BB, Caixa, Itaú, Bradesco, Santander, Sicoob, Sicredi e outros com agências no município.<br><br><strong>Prazo médio:</strong> 30 dias para análise completa após acesso ao DES-IF local.`,tags:['Módulo 1','bancos','auditoria','COSIF','DES-IF','prazo']},
   {id:15,cat:'Módulos',title:'Módulo 2 — Cartórios: como funciona',body:`<strong>O que faz:</strong> cruza emolumentos dos cartórios (CNJ Justiça Aberta) com ISS declarado ao município.<br><br><strong>Dados disponíveis (públicos, sem custo):</strong><br>• Portal CNJ Justiça Aberta: dados semestrais de emolumentos por cartório<br>• Inclui: valor de emolumentos, tipo de ato, estado, município<br><br><strong>Dados que precisam de acesso via prefeitura:</strong><br>• ISS declarado pelos cartórios ao município (DES mensal)<br><br><strong>Cartórios em cada município:</strong> média de 4–6 cartórios (registro civil, notas, imóveis, protesto).`,tags:['Módulo 2','cartórios','CNJ','Justiça Aberta','emolumentos']},
@@ -1485,7 +1483,7 @@ function fiscoResponder(q){
   if(/inexigibilidade|licitac|14\.133|contrat/.test(ql))return '<strong>Lei 14.133/2021 art. 74 III "c":</strong> Permite contratação direta por inexigibilidade para serviços de natureza singular com notória especialização. A consultoria ISS bancário se enquadra: metodologia proprietária + especialização técnica e jurídica do Dr. Carlos Carvalho. Viabiliza contratos sem processo licitatório.';
   // Metodologia
   if(/cosif|como calcul|gap|metodolog|passo/.test(ql))return '<strong>Metodologia COSIF × DES-IF:</strong><br><br>1. COSIF (público — dadosabertos.bcb.gov.br): receitas de serviços bancários<br>2. DES-IF (via Secretaria de Fazenda): ISS declarado pelo banco<br>3. Gap = COSIF – DES-IF<br>4. ISS recuperável = Gap × 5% (alíquota)<br>5. Honorários = ISS × 25%<br><br>Exemplo Santa Luzia: R$340M – R$183M = Gap R$157M × 5% = <strong>R$7,85M ISS</strong>';
-  if(/honorar|25%|quanto cobr|remuner/.test(ql))return '<strong>Honorários sucumbenciais — 25% do ISS recuperado.</strong><br><br>Modelo de contingência: a Fiscalis não cobra adiantado. Só recebe quando o município recebe. Exemplo: município recupera R$7,85M → Fiscalis recebe R$1,96M. Base legal: Lei 14.133/2021 permite honorários de êxito em consultoria especializada.';
+  if(/honorar|25%|quanto cobr|remuner/.test(ql))return '<strong>Honorários sucumbenciais — 25% do ISS recuperado.</strong><br><br>Modelo de contingência: a Munivero não cobra adiantado. Só recebe quando o município recebe. Exemplo: município recupera R$7,85M → Munivero recebe R$1,96M. Base legal: Lei 14.133/2021 permite honorários de êxito em consultoria especializada.';
   if(/desif|des-if|declarac/.test(ql))return '<strong>DES-IF (Documento Eletrônico de Serviços das Instituições Financeiras):</strong> declaração mensal que os bancos enviam aos municípios informando a base de cálculo e o ISS devido. É o documento de autoapuração. Obtido junto à Secretaria Municipal de Fazenda após assinatura do contrato.';
   if(/score|prioridade|ranking/.test(ql))return '<strong>Score de prioridade (0-100):</strong><br>Potencial ISS × 0,4 + Porte populacional × 0,3 + Semáforo AVANTE × 0,3<br><br>Ajuste: prefeito com forte relação com Dr. Carlos = multiplicador 1,5× (semáforo verde).<br>≥80 = Alta prioridade (verde) · 60-79 = Média (amarelo) · <60 = Baixa.';
   // Reforma
@@ -1509,7 +1507,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   renderModules();
   updateDRE();
   renderKB();
-  try{if(localStorage.getItem('fiscalis-theme')==='light'){document.body.classList.add('light');const ic=document.getElementById('theme-icon');if(ic)ic.className='fa fa-moon';}}catch(e){}
+  try{if(localStorage.getItem('munivero-theme')==='light'){document.body.classList.add('light');const ic=document.getElementById('theme-icon');if(ic)ic.className='fa fa-moon';}}catch(e){}
 });
 </script>
 </body>
