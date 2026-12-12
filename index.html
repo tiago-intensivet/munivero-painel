@@ -957,8 +957,8 @@ function preAnalise(m){
         <div style="font-size:11px;color:var(--fg3);margin-top:8px">* Estimativa metodológica — confirma após acesso DES-IF local</div>
       </div>
       <div class="card">
-        <div class="card-title"><i class="fa fa-chart-bar"></i> COSIF × DES-IF estimado por banco</div>
-        <canvas id="${chartId}" height="200"></canvas>
+        <div class="card-title"><i class="fa fa-chart-bar"></i> COSIF × DES-IF × GAP por banco <span style="font-size:11px;color:var(--red);font-weight:500;margin-left:6px">🔴 GAP = ISS não tributado</span></div>
+        <canvas id="${chartId}" height="230"></canvas>
       </div>
     </div>
 
@@ -1270,21 +1270,55 @@ function renderPreChart(m){
   const scale=Math.max(0.05,m.p/228);
   const cosifVals=[92,74,68,59,47].map(v=>Math.round(v*scale));
   const desifVals=[51,38,36,32,26].map(v=>Math.round(v*scale));
+  const gapVals=cosifVals.map((v,i)=>v-desifVals[i]);
+
+  // Plugin para rótulos do GAP em cima de cada barra
+  const gapLabels={
+    id:'gapLabels',
+    afterDraw(chart){
+      const ctx=chart.ctx;
+      const meta=chart.getDatasetMeta(2);
+      ctx.save();
+      ctx.font='bold 11px Inter,sans-serif';
+      ctx.textAlign='center';
+      ctx.textBaseline='bottom';
+      meta.data.forEach((bar,i)=>{
+        const v=gapVals[i];
+        if(v>0){
+          ctx.fillStyle='rgba(248,81,73,1)';
+          ctx.fillText(`R$${v}M`,bar.x,bar.y-3);
+        }
+      });
+      ctx.restore();
+    }
+  };
+
   new Chart(c.getContext('2d'),{
     type:'bar',
+    plugins:[gapLabels],
     data:{
       labels:['BB','Caixa','Itaú','Bradesco','Santander'],
       datasets:[
-        {label:'COSIF est. (R$M)',data:cosifVals,backgroundColor:'rgba(88,166,255,.6)',borderColor:'rgba(88,166,255,1)',borderWidth:1.5,borderRadius:4},
-        {label:'DES-IF est. (R$M)',data:desifVals,backgroundColor:'rgba(210,153,34,.6)',borderColor:'rgba(210,153,34,1)',borderWidth:1.5,borderRadius:4}
+        {label:'COSIF — base real (R$M)',data:cosifVals,backgroundColor:'rgba(88,166,255,.55)',borderColor:'rgba(88,166,255,.9)',borderWidth:1.5,borderRadius:4},
+        {label:'DES-IF — declarado ao município (R$M)',data:desifVals,backgroundColor:'rgba(210,153,34,.55)',borderColor:'rgba(210,153,34,.9)',borderWidth:1.5,borderRadius:4},
+        {label:'GAP — não tributado (R$M)',data:gapVals,backgroundColor:'rgba(248,81,73,.65)',borderColor:'rgba(248,81,73,1)',borderWidth:2,borderRadius:4}
       ]
     },
     options:{
       responsive:true,
-      plugins:{legend:{labels:{color:'#8b949e',font:{size:12}}},tooltip:{callbacks:{label:v=>`R$${v.raw}M`}}},
+      layout:{padding:{top:22}},
+      plugins:{
+        legend:{labels:{color:'#8b949e',font:{size:11},padding:12}},
+        tooltip:{callbacks:{
+          label:v=>{
+            const labels=['COSIF (declarado ao BACEN)','DES-IF (declarado ao município)','GAP = ISS não tributado'];
+            return `${labels[v.datasetIndex]}: R$${v.raw}M`;
+          }
+        }}
+      },
       scales:{
-        x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8b949e'}},
-        y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8b949e',callback:v=>`R$${v}M`},beginAtZero:true}
+        x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#8b949e',font:{size:11}}},
+        y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#8b949e',callback:v=>`R$${v}M`,font:{size:11}},beginAtZero:true}
       }
     }
   });
