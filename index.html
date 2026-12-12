@@ -904,7 +904,7 @@ function pilotoAnalise(m){
       </div>
     </div>
 
-    ${module2Card({n:'Santa Luzia',st:'piloto'})}`;
+    ${module2Card(m)}`;
 }
 
 function preAnalise(m){
@@ -1211,7 +1211,7 @@ function module2Card(m){
         <div style="font-size:13px;color:var(--fg3)"><strong style="color:var(--gold)">ISS potencial cartórios:</strong> R$580k/ano · <strong style="color:var(--gold)">Honorários Fiscalis:</strong> R$145k</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <label class="btn btn-gold btn-sm" style="cursor:pointer"><i class="fa fa-upload"></i> Carregar CSV CNJ<input type="file" accept=".csv" style="display:none" onchange="loadCNJCsv(this)"></label>
-          <button class="btn btn-outline btn-sm" onclick="window.open('https://dados.cnj.jus.br','_blank')"><i class="fa fa-external-link-alt"></i> Portal CNJ</button>
+          <button class="btn btn-outline btn-sm" onclick="window.open('https://www.cnj.jus.br/transparencia-cnj/justica-aberta/','_blank')"><i class="fa fa-external-link-alt"></i> Portal CNJ</button>
         </div>
       </div>
     </div>`;
@@ -1229,7 +1229,7 @@ function module2Card(m){
         <div style="font-size:13px;color:var(--fg2);line-height:1.6;margin-bottom:12px">Para ativar a análise de cartórios de ${m.n}: (1) baixar CSV da Justiça Aberta/CNJ; (2) filtrar por município = ${m.n} · UF = MG; (3) carregar abaixo. O sistema calcula o ISS esperado e compara com o declarado após contrato.</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <label class="btn btn-gold btn-sm" style="cursor:pointer"><i class="fa fa-upload"></i> Carregar CSV CNJ<input type="file" accept=".csv" style="display:none" onchange="loadCNJCsv(this)"></label>
-          <button class="btn btn-outline btn-sm" onclick="window.open('https://dados.cnj.jus.br','_blank')"><i class="fa fa-external-link-alt"></i> Portal CNJ</button>
+          <button class="btn btn-outline btn-sm" onclick="window.open('https://www.cnj.jus.br/transparencia-cnj/justica-aberta/','_blank')"><i class="fa fa-external-link-alt"></i> Portal CNJ</button>
         </div>
       </div>
     </div>`;
