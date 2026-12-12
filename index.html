@@ -261,6 +261,51 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
   .kpi-value{font-size:24px}
   .phase-grid{grid-template-columns:1fr}
 }
+
+/* LIGHT THEME */
+body.light{--bg:#f4f5f7;--bg2:#ffffff;--bg3:#f0f1f3;--bg4:#e8eaed;--border:#d1d5da;--border2:#c0c7cf;--fg:#1a1d21;--fg2:#4a5568;--fg3:#6b7280;--gold:#a86800;--gold2:#8f5800;--gold-bg:rgba(168,104,0,.10);--green:#1a7a2e;--green-bg:rgba(26,122,46,.10);--yellow:#8a6200;--yellow-bg:rgba(138,98,0,.10);--red:#c0392b;--red-bg:rgba(192,57,43,.10);--blue:#1a5fb4;--blue-bg:rgba(26,95,180,.10);--purple:#6b3fa0;--purple-bg:rgba(107,63,160,.10)}
+body.light .sidebar{background:#ffffff;border-right:1px solid #d1d5da}
+body.light .topbar{background:#ffffff;border-bottom:1px solid #d1d5da}
+body.light .city-header{background:linear-gradient(135deg,#ffffff 0%,#f0f1f3 100%);border-color:#d1d5da}
+body.light .gap-row{background:#f0f1f3;border-color:#d1d5da}
+body.light tbody tr:hover{background:#f0f1f3}
+body.light .nav-item:hover{background:#e8eaed}
+body.light .nav-item.active{background:rgba(168,104,0,.10)}
+body.light .pg-btn.active{background:var(--gold);color:#fff}
+body.light .back-btn{background:#f0f1f3;border-color:#c0c7cf}
+
+/* THEME TOGGLE */
+.theme-toggle{background:var(--bg3);border:1px solid var(--border2);border-radius:7px;padding:5px 10px;color:var(--fg2);cursor:pointer;font-size:14px;display:flex;align-items:center;gap:5px;transition:all .15s;line-height:1}
+.theme-toggle:hover{background:var(--bg4);color:var(--fg)}
+
+/* KNOWLEDGE BASE */
+.kb-search-wrap{position:relative;margin-bottom:20px}
+.kb-search-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--fg3);font-size:14px;pointer-events:none}
+.kb-search{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:11px 14px 11px 38px;color:var(--fg);font-size:15px;outline:none;transition:border-color .15s;font-family:'Inter',sans-serif}
+.kb-search:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(240,165,0,.15)}
+.kb-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.kb-cat{background:var(--bg3);border:1px solid var(--border2);border-radius:7px;padding:5px 13px;font-size:12px;font-weight:600;color:var(--fg2);cursor:pointer;transition:all .15s;border:none}
+.kb-cat:hover{background:var(--bg4);color:var(--fg)}
+.kb-cat.active{background:var(--gold);color:#1a0d00}
+.kb-entry{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.kb-entry:hover{border-color:var(--border2)}
+.kb-entry-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kb-entry-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--fg);display:flex;align-items:center;gap:7px}
+.kb-entry-cat{font-size:11px;font-weight:600;padding:2px 8px;border-radius:5px;background:var(--gold-bg);color:var(--gold);white-space:nowrap;flex-shrink:0}
+.kb-entry-body{font-size:13px;color:var(--fg2);line-height:1.75;display:none;padding-top:12px;border-top:1px solid var(--border);margin-top:12px}
+.kb-entry.open .kb-entry-body{display:block}
+.kb-entry-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.kb-tag{font-size:11px;background:var(--bg3);border:1px solid var(--border2);border-radius:4px;padding:1px 7px;color:var(--fg3)}
+.kb-empty{text-align:center;padding:48px 20px;color:var(--fg3);font-size:14px}
+.kb-count{font-size:13px;color:var(--fg3);margin-bottom:14px}
+.kb-entry-body{display:none;padding:12px 16px 14px;font-size:13px;color:var(--fg2);line-height:1.75;border-top:1px solid var(--border)}
+.kb-entry.open .kb-entry-body{display:block}
+.kb-entry-header::after{content:'▸';margin-left:auto;color:var(--fg3);font-size:12px;transition:.15s}
+.kb-entry.open .kb-entry-header::after{content:'▾';color:var(--gold)}
+.pre-analysis-banner{background:var(--yellow-bg);border:1px solid rgba(210,153,34,.3);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--fg2);display:flex;gap:10px;align-items:flex-start}
+.pre-analysis-banner i{color:var(--yellow);margin-top:1px;flex-shrink:0}
+.legal-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.legal-badge{background:var(--blue-bg);border:1px solid rgba(88,166,255,.2);border-radius:5px;padding:4px 10px;font-size:12px;color:var(--fg2)}
 </style>
 </head>
 <body>
@@ -285,6 +330,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
     <button class="nav-item" onclick="showSec('modulos',this)"><i class="fa fa-cubes"></i> Módulos</button>
     <button class="nav-item" onclick="showSec('roadmap',this)"><i class="fa fa-road"></i> Roadmap</button>
     <button class="nav-item" onclick="showSec('simulador',this)"><i class="fa fa-calculator"></i> Simulador DRE</button>
+    <button class="nav-item" onclick="showSec('base',this)"><i class="fa fa-book-open"></i> Base de Conhecimento</button>
+    <div class="nav-label">Assistente</div>
+    <button class="nav-item" onclick="openFisco()" style="background:var(--gold-bg);color:var(--gold)"><i class="fa fa-robot"></i> Fisco <span style="font-size:10px;background:var(--gold);color:#1a0d00;border-radius:4px;padding:1px 5px;margin-left:auto">IA</span></button>
   </div>
   <div class="sidebar-footer">
     <div class="sidebar-tag">
@@ -304,6 +352,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
     </div>
     <div class="topbar-right">
       <div class="topbar-pill"><i class="fa fa-circle-dot"></i> Piloto ativo</div>
+      <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()" title="Alternar tema claro/escuro"><i class="fa fa-sun" id="theme-icon"></i></button>
       <div class="demo-badge">Demonstrativo</div>
     </div>
   </div>
@@ -562,10 +611,92 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
           * Honorários: 25% do ISS recuperado · OPEX: R$10k/mês · Tributação: Lucro Presumido (~18,33%)
         </div>
       </div>
+    <!-- BASE DE CONHECIMENTO -->
+    <div class="section" id="sec-base">
+      <div class="section-title">Base de Conhecimento</div>
+      <div class="section-sub">Leis, metodologia, módulos, reforma tributária e glossário do projeto — extraído da nota técnica V6</div>
+      <div class="kb-search-wrap">
+        <i class="fa fa-search"></i>
+        <input class="kb-search" id="kb-search-input" type="text" placeholder="Buscar: Súmula 424, decadência, como calcular gap, cartórios..." oninput="filterKB()">
+      </div>
+      <div class="kb-cats" id="kb-cat-btns">
+        <button class="kb-cat" data-cat="Base Legal" onclick="setCat('Base Legal')">⚖️ Base Legal</button>
+        <button class="kb-cat" data-cat="Metodologia" onclick="setCat('Metodologia')">📊 Metodologia</button>
+        <button class="kb-cat" data-cat="Módulos" onclick="setCat('Módulos')">🔧 Módulos</button>
+        <button class="kb-cat" data-cat="Reforma Tributária" onclick="setCat('Reforma Tributária')">🏛️ Reforma Tributária</button>
+        <button class="kb-cat" data-cat="Contrato e Gestão" onclick="setCat('Contrato e Gestão')">📋 Contrato e Gestão</button>
+        <button class="kb-cat" data-cat="Glossário" onclick="setCat('Glossário')">📖 Glossário</button>
+      </div>
+      <div class="kb-count" id="kb-count"></div>
+      <div id="kb-entries"></div>
+    </div>
+
     </div>
 
   </div><!-- /content -->
 </div><!-- /main -->
+
+<!-- FISCO CHAT -->
+<style>
+.fisco-fab{position:fixed;bottom:24px;right:24px;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#1a0d00;border:none;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(240,165,0,.4);transition:all .2s;z-index:500}
+.fisco-fab:hover{transform:scale(1.08);box-shadow:0 6px 24px rgba(240,165,0,.5)}
+.fisco-panel{position:fixed;bottom:84px;right:24px;width:360px;max-width:calc(100vw - 32px);background:var(--bg2);border:1px solid var(--border2);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.3);z-index:499;display:none;flex-direction:column;max-height:520px;overflow:hidden}
+.fisco-panel.open{display:flex}
+.fisco-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--bg3) 0%,var(--bg2) 100%)}
+.fisco-header-left{display:flex;align-items:center;gap:10px}
+.fisco-avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:16px;color:#1a0d00;flex-shrink:0}
+.fisco-name{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--fg)}
+.fisco-status{font-size:11px;color:var(--green);display:flex;align-items:center;gap:4px}
+.fisco-close{background:none;border:none;color:var(--fg3);cursor:pointer;font-size:16px;padding:4px}
+.fisco-close:hover{color:var(--fg)}
+.fisco-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.fisco-msg{max-width:88%;font-size:13px;line-height:1.6;padding:10px 13px;border-radius:11px}
+.fisco-msg.bot{background:var(--bg3);color:var(--fg2);border-bottom-left-radius:3px;align-self:flex-start}
+.fisco-msg.user{background:var(--gold);color:#1a0d00;border-bottom-right-radius:3px;align-self:flex-end;font-weight:500}
+.fisco-msg strong{color:var(--fg)}
+.fisco-msg.bot strong{color:var(--gold)}
+.fisco-typing{display:flex;gap:5px;align-items:center;padding:10px 13px;background:var(--bg3);border-radius:11px;width:fit-content}
+.fisco-typing span{width:7px;height:7px;border-radius:50%;background:var(--fg3);animation:fisco-bounce .9s infinite}
+.fisco-typing span:nth-child(2){animation-delay:.15s}
+.fisco-typing span:nth-child(3){animation-delay:.3s}
+@keyframes fisco-bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+.fisco-input-row{padding:12px 14px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center}
+.fisco-input{flex:1;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:8px 12px;color:var(--fg);font-size:13px;outline:none;font-family:'Inter',sans-serif;resize:none}
+.fisco-input:focus{border-color:var(--gold)}
+.fisco-send{background:var(--gold);color:#1a0d00;border:none;border-radius:8px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.fisco-send:hover{background:var(--gold2)}
+.fisco-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.fisco-chip{background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:4px 9px;font-size:11px;color:var(--fg2);cursor:pointer;transition:all .15s}
+.fisco-chip:hover{background:var(--gold-bg);color:var(--gold);border-color:rgba(240,165,0,.3)}
+</style>
+
+<button class="fisco-fab" onclick="openFisco()" title="Fisco — Consultor ISS" id="fisco-fab"><i class="fa fa-robot"></i></button>
+
+<div class="fisco-panel" id="fisco-panel">
+  <div class="fisco-header">
+    <div class="fisco-header-left">
+      <div class="fisco-avatar">🤖</div>
+      <div>
+        <div class="fisco-name">Fisco</div>
+        <div class="fisco-status"><i class="fa fa-circle" style="font-size:7px"></i> Consultor ISS · Online</div>
+      </div>
+    </div>
+    <button class="fisco-close" onclick="closeFisco()"><i class="fa fa-times"></i></button>
+  </div>
+  <div class="fisco-msgs" id="fisco-msgs">
+    <div class="fisco-msg bot">Olá! Sou o <strong>Fisco</strong>, consultor de ISS Municipal da Fiscalis. Posso te ajudar com:<br><br>• Dados de qualquer município (potencial, score)<br>• Cálculos e metodologia<br>• Base legal (LC 116, Súmulas, Temas)<br>• Reforma tributária<br><br>O que você quer saber?</div>
+    <div class="fisco-chips">
+      <span class="fisco-chip" onclick="fiscoSend('Qual o potencial de Paraisópolis?')">Paraisópolis</span>
+      <span class="fisco-chip" onclick="fiscoSend('Como calcular o gap ISS?')">Como calcular</span>
+      <span class="fisco-chip" onclick="fiscoSend('O que é Súmula 424 do STJ?')">Súmula 424</span>
+      <span class="fisco-chip" onclick="fiscoSend('Qual o status do piloto Santa Luzia?')">Santa Luzia</span>
+    </div>
+  </div>
+  <div class="fisco-input-row">
+    <input class="fisco-input" id="fisco-input" type="text" placeholder="Digite sua pergunta..." onkeydown="if(event.key==='Enter')fiscoSend()">
+    <button class="fisco-send" onclick="fiscoSend()"><i class="fa fa-paper-plane"></i></button>
+  </div>
+</div>
 
 <script>
 // === DATA ===
@@ -711,6 +842,7 @@ function renderAnalise(m){
     setTimeout(()=>{renderCityChart();renderCityChart2();},100);
   } else {
     el.innerHTML=preAnalise(m);
+    setTimeout(()=>{renderPreChart(m);},100);
   }
 }
 
@@ -772,23 +904,19 @@ function pilotoAnalise(m){
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title"><i class="fa fa-lock"></i> Módulo 2 — Cartórios (aguardando ativação)</div>
-      <div class="module-locked">
-        <i class="fa fa-stamp"></i>
-        <h4>Dados de cartórios não carregados</h4>
-        <p>Para ativar: (1) baixar CSV público da Justiça Aberta/CNJ com emolumentos de Santa Luzia; (2) cruzar com ISS declarado ao município. Fonte: CNJ dados abertos — sem custo, sem solicitação a cartórios.</p>
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-          <button class="btn btn-gold btn-sm" onclick="showActivateModal()"><i class="fa fa-bolt"></i> Ativar módulo (interno)</button>
-          <button class="btn btn-outline btn-sm"><i class="fa fa-external-link-alt"></i> Justiça Aberta / CNJ</button>
-        </div>
-      </div>
-    </div>`;
+    ${module2Card({n:'Santa Luzia',st:'piloto'})}`;
 }
 
 function preAnalise(m){
-  const stLabel=m.st==='analise'?'Alta prioridade':'Média prioridade';
   const stColor=m.st==='analise'?'var(--green)':'var(--yellow)';
+  const stLabel=m.st==='analise'?'Alta prioridade':'Média prioridade';
+  const issGap=(m.mi+m.mx)/2;
+  const cosif=Math.round(issGap/0.05/0.46);
+  const desif=Math.round(cosif*0.54);
+  const gap=cosif-desif;
+  const gapPct=Math.round((gap/cosif)*100);
+  const honor=(issGap*0.25).toFixed(2).replace('.',',');
+  const chartId='chart-pre-'+m.n.replace(/[^a-z0-9]/gi,'_');
   return `
     <div class="city-header">
       <div class="city-icon">🏘️</div>
@@ -797,11 +925,12 @@ function preAnalise(m){
         <div class="city-meta">
           <span><i class="fa fa-users"></i> ${m.p} mil habitantes</span>
           <span><i class="fa fa-map-marker-alt"></i> Minas Gerais · AVANTE</span>
+          <span><i class="fa fa-university"></i> Bancos auditáveis estimados</span>
         </div>
       </div>
       <div class="city-kpis">
         <div class="city-kpi">
-          <div class="city-kpi-label">Potencial estimado</div>
+          <div class="city-kpi-label">Potencial ISS</div>
           <div class="city-kpi-value">R$${m.mi}M–${m.mx}M</div>
         </div>
         <div class="city-kpi" style="margin-left:20px">
@@ -813,47 +942,41 @@ function preAnalise(m){
 
     <div class="pre-analysis-banner">
       <i class="fa fa-clock"></i>
-      <div><strong>Pré-análise concluída — análise formal pendente de contrato.</strong><br>
-      Os dados abaixo são estimativas da pré-análise baseadas em metodologia COSIF × DES-IF. A análise formal (com acesso aos dados reais do BACEN e da Secretaria da Fazenda) inicia após assinatura do contrato de prestação de serviços.</div>
+      <div><strong>Estimativa de pré-análise — dados reais disponíveis após contrato.</strong><br>
+      Os números são projeções baseadas na metodologia COSIF × DES-IF escalada proporcionalmente ao porte de ${m.n}. A análise confirmada inicia após assinatura do contrato com a Secretaria da Fazenda.</div>
     </div>
 
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label"><i class="fa fa-users"></i> População</div>
-        <div class="kpi-value">${m.p}k</div>
-        <div class="kpi-delta">habitantes (IBGE)</div>
+    <div class="row2">
+      <div class="card">
+        <div class="card-title"><i class="fa fa-chart-bar"></i> Estimativa COSIF × DES-IF</div>
+        <div class="gap-row"><div class="gap-label">Base COSIF estimada (serviços bancários)</div><div class="gap-val cosif">R$${cosif}M*</div></div>
+        <div class="gap-row"><div class="gap-label">DES-IF estimado (ISS base declarada)</div><div class="gap-val desif">R$${desif}M*</div></div>
+        <div class="gap-row"><div class="gap-label">Gap não tributado estimado</div><div class="gap-val gap">R$${gap}M (~${gapPct}%)*</div></div>
+        <div class="gap-row"><div class="gap-label">ISS recuperável estimado (5%)</div><div class="gap-val iss">R$${m.mi}M–${m.mx}M</div></div>
+        <div class="gap-row"><div class="gap-label">Honorários Fiscalis (25%)</div><div class="gap-val green">R$${honor}M*</div></div>
+        <div style="font-size:11px;color:var(--fg3);margin-top:8px">* Estimativa metodológica — confirma após acesso DES-IF local</div>
       </div>
-      <div class="kpi-card gold">
-        <div class="kpi-label"><i class="fa fa-dollar-sign"></i> ISS potencial mín.</div>
-        <div class="kpi-value">R$${m.mi}M</div>
-        <div class="kpi-delta">cenário conservador</div>
-      </div>
-      <div class="kpi-card green">
-        <div class="kpi-label"><i class="fa fa-dollar-sign"></i> ISS potencial máx.</div>
-        <div class="kpi-value">R$${m.mx}M</div>
-        <div class="kpi-delta">cenário otimista</div>
-      </div>
-      <div class="kpi-card blue">
-        <div class="kpi-label"><i class="fa fa-bullseye"></i> Score de prioridade</div>
-        <div class="kpi-value" style="color:${stColor}">${m.sc}</div>
-        <div class="kpi-delta">${stLabel}</div>
+      <div class="card">
+        <div class="card-title"><i class="fa fa-chart-bar"></i> COSIF × DES-IF estimado por banco</div>
+        <canvas id="${chartId}" height="200"></canvas>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title"><i class="fa fa-cubes"></i> Status dos módulos</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">
-        ${modulos.map(mod=>`
-          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 14px;display:flex;align-items:center;gap:10px">
-            <i class="fa ${mod.icon}" style="color:${mod.status==='ativo'?'var(--green)':mod.status==='disponivel'?'var(--blue)':'var(--border2)'};width:16px"></i>
-            <div>
-              <div style="font-size:13px;font-weight:600;color:${mod.status==='roadmap'?'var(--fg3)':'var(--fg)'}">${mod.name.replace('Módulo ','M')}</div>
-              <div style="font-size:11px;color:${mod.status==='ativo'?'var(--green)':mod.status==='disponivel'?'var(--blue)':'var(--fg3)'}">${mod.status==='ativo'?'Ativo':mod.status==='disponivel'?'Disponível para ativar':'Roadmap'}</div>
-            </div>
-          </div>
-        `).join('')}
+      <div class="card-title"><i class="fa fa-gavel"></i> Base Legal</div>
+      <div class="legal-row">
+        <div class="legal-badge"><strong>LC 116/2003</strong> Grupo 15</div>
+        <div class="legal-badge"><strong>Tema 355/STJ</strong> Localização ISS</div>
+        <div class="legal-badge"><strong>Súmula 424/STJ</strong> Incidência ISS Bancos</div>
+        <div class="legal-badge"><strong>CTN art. 150 §4°</strong> Decadência 5 anos</div>
+        <div class="legal-badge"><strong>Lei 14.133/21 art. 74 III c</strong> Inexigibilidade</div>
+      </div>
+      <div style="font-size:13px;color:var(--fg3);line-height:1.7">
+        O ISS sobre serviços bancários é devido ao município do estabelecimento prestador (Tema 355/STJ). A Súmula 424/STJ confirma a incidência. CTN art. 150 §4° permite auditar competências 2021–2026 ainda em 2026–2027.
       </div>
     </div>
+
+    ${module2Card(m)}
 
     <div class="card">
       <div class="card-title"><i class="fa fa-play-circle"></i> Próximo passo</div>
@@ -1043,8 +1166,8 @@ function showSec(id,btn){
     });
   }
   setBreadcrumb(
-    id==='dashboard'?'fa-chart-line':id==='municipios'?'fa-map-marker-alt':id==='analise'?'fa-search-dollar':id==='modulos'?'fa-cubes':id==='roadmap'?'fa-road':'fa-calculator',
-    id==='dashboard'?'Dashboard':id==='municipios'?'Municípios':id==='analise'?'Análise':id==='modulos'?'Módulos':id==='roadmap'?'Roadmap':'Simulador DRE'
+    id==='dashboard'?'fa-chart-line':id==='municipios'?'fa-map-marker-alt':id==='analise'?'fa-search-dollar':id==='modulos'?'fa-cubes':id==='roadmap'?'fa-road':id==='base'?'fa-book-open':'fa-calculator',
+    id==='dashboard'?'Dashboard':id==='municipios'?'Municípios':id==='analise'?'Análise':id==='modulos'?'Módulos':id==='roadmap'?'Roadmap':id==='base'?'Base de Conhecimento':'Simulador DRE'
   );
   if(id!=='analise'){selectedCity=null;}
   closeDrawer();
@@ -1063,12 +1186,235 @@ function closeDrawer(){
   document.getElementById('overlay').classList.remove('show');
 }
 
+// === MODULE 2 CARD ===
+function module2Card(m){
+  const isPiloto=m.st==='piloto';
+  if(isPiloto){
+    return `<div class="card">
+      <div class="card-title"><i class="fa fa-stamp"></i> Módulo 2 — Cartórios · Santa Luzia</div>
+      <div style="background:var(--blue-bg);border:1px solid rgba(88,166,255,.25);border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:13px;color:var(--fg2);display:flex;gap:10px;align-items:flex-start">
+        <i class="fa fa-info-circle" style="color:var(--blue);margin-top:1px;flex-shrink:0"></i>
+        <div><strong style="color:var(--blue)">Dados públicos CNJ — Justiça Aberta:</strong> emolumentos dos cartórios (fonte pública, sem custo). O ISS declarado ao município só é acessado após contrato com a Secretaria da Fazenda.</div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Cartório</th><th>Emolumentos CNJ (est.)</th><th>ISS esperado (5%)</th><th>ISS declarado</th><th>Situação</th></tr></thead>
+          <tbody>
+            <tr><td>1° Reg. Civil e Notas</td><td style="color:var(--blue)">R$2,1M</td><td style="color:var(--gold)">R$105k</td><td style="color:var(--fg3)">Aguarda contrato</td><td><span class="chip media">Pendente</span></td></tr>
+            <tr><td>Registro de Imóveis</td><td style="color:var(--blue)">R$4,2M</td><td style="color:var(--gold)">R$210k</td><td style="color:var(--fg3)">Aguarda contrato</td><td><span class="chip media">Pendente</span></td></tr>
+            <tr><td>Tabelionato de Notas</td><td style="color:var(--blue)">R$3,8M</td><td style="color:var(--gold)">R$190k</td><td style="color:var(--fg3)">Aguarda contrato</td><td><span class="chip media">Pendente</span></td></tr>
+            <tr><td>Protesto de Títulos</td><td style="color:var(--blue)">R$1,5M</td><td style="color:var(--gold)">R$75k</td><td style="color:var(--fg3)">Aguarda contrato</td><td><span class="chip media">Pendente</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div style="font-size:13px;color:var(--fg3)"><strong style="color:var(--gold)">ISS potencial cartórios:</strong> R$580k/ano · <strong style="color:var(--gold)">Honorários Fiscalis:</strong> R$145k</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <label class="btn btn-gold btn-sm" style="cursor:pointer"><i class="fa fa-upload"></i> Carregar CSV CNJ<input type="file" accept=".csv" style="display:none" onchange="loadCNJCsv(this)"></label>
+          <button class="btn btn-outline btn-sm" onclick="window.open('https://dados.cnj.jus.br','_blank')"><i class="fa fa-external-link-alt"></i> Portal CNJ</button>
+        </div>
+      </div>
+    </div>`;
+  } else {
+    return `<div class="card">
+      <div class="card-title"><i class="fa fa-stamp"></i> Módulo 2 — Cartórios</div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <i class="fa fa-cloud-download-alt" style="color:var(--blue);font-size:18px"></i>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--fg)">Dados CNJ disponíveis para download</div>
+            <div style="font-size:12px;color:var(--fg3)">Emolumentos da Justiça Aberta — gratuito, sem solicitação a cartórios</div>
+          </div>
+        </div>
+        <div style="font-size:13px;color:var(--fg2);line-height:1.6;margin-bottom:12px">Para ativar a análise de cartórios de ${m.n}: (1) baixar CSV da Justiça Aberta/CNJ; (2) filtrar por município = ${m.n} · UF = MG; (3) carregar abaixo. O sistema calcula o ISS esperado e compara com o declarado após contrato.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <label class="btn btn-gold btn-sm" style="cursor:pointer"><i class="fa fa-upload"></i> Carregar CSV CNJ<input type="file" accept=".csv" style="display:none" onchange="loadCNJCsv(this)"></label>
+          <button class="btn btn-outline btn-sm" onclick="window.open('https://dados.cnj.jus.br','_blank')"><i class="fa fa-external-link-alt"></i> Portal CNJ</button>
+        </div>
+      </div>
+    </div>`;
+  }
+}
+
+function loadCNJCsv(input){
+  const file=input.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const lines=e.target.result.split('\n').filter(l=>l.trim());
+    alert(`✓ CSV carregado: ${file.name}\n${lines.length} linhas encontradas.\n\nProcessamento completo disponível na versão com banco de dados (Módulo 2 completo).`);
+  };
+  reader.readAsText(file);
+}
+
+// === PRE-ANALYSIS CHART ===
+function renderPreChart(m){
+  const id='chart-pre-'+m.n.replace(/[^a-z0-9]/gi,'_');
+  const c=document.getElementById(id);
+  if(!c)return;
+  const scale=Math.max(0.05,m.p/228);
+  const cosifVals=[92,74,68,59,47].map(v=>Math.round(v*scale));
+  const desifVals=[51,38,36,32,26].map(v=>Math.round(v*scale));
+  new Chart(c.getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['BB','Caixa','Itaú','Bradesco','Santander'],
+      datasets:[
+        {label:'COSIF est. (R$M)',data:cosifVals,backgroundColor:'rgba(88,166,255,.6)',borderColor:'rgba(88,166,255,1)',borderWidth:1.5,borderRadius:4},
+        {label:'DES-IF est. (R$M)',data:desifVals,backgroundColor:'rgba(210,153,34,.6)',borderColor:'rgba(210,153,34,1)',borderWidth:1.5,borderRadius:4}
+      ]
+    },
+    options:{
+      responsive:true,
+      plugins:{legend:{labels:{color:'#8b949e',font:{size:12}}},tooltip:{callbacks:{label:v=>`R$${v.raw}M`}}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8b949e'}},
+        y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#8b949e',callback:v=>`R$${v}M`},beginAtZero:true}
+      }
+    }
+  });
+}
+
+// === THEME TOGGLE ===
+function toggleTheme(){
+  const isLight=document.body.classList.toggle('light');
+  document.getElementById('theme-icon').className=isLight?'fa fa-moon':'fa fa-sun';
+  try{localStorage.setItem('fiscalis-theme',isLight?'light':'dark');}catch(e){}
+}
+
+// === KNOWLEDGE BASE ===
+const kbData=[
+  {id:1,cat:'Base Legal',title:'LC 116/2003 — ISS Bancário (Grupo 15)',body:`A Lei Complementar 116/2003 lista os serviços sujeitos ao ISS. O <strong>Grupo 15</strong> cobre serviços financeiros e bancários: 15.01 (administração de fundos), 15.02 (abertura de contas), 15.03 (localização de crédito), 15.04 (cartão de crédito/débito), 15.06 (fornecimento de crédito), 15.07 (emissão de títulos), 15.09 (custódia de bens), 15.10 (intermediação), 15.14 (consultoria financeira) e outros. Alíquota ISS: 2% a 5% (definida pelo município). Esta é a âncora legal de toda a auditoria.`,tags:['LC 116','ISS','bancos','grupo 15','alíquota']},
+  {id:2,cat:'Base Legal',title:'Súmula 424/STJ — Incidência do ISS sobre serviços bancários',body:`A Súmula 424 do STJ confirma: <em>"É legítima a incidência do ISS sobre os serviços prestados por instituições financeiras."</em> Editada em 2009, é precedente vinculante consolidado. Importância para o projeto: elimina defesas preliminares dos bancos sobre a própria incidência do ISS. A discussão atual é apenas sobre QUANTO e ONDE é devido, não SE é.`,tags:['Súmula 424','STJ','incidência','bancos']},
+  {id:3,cat:'Base Legal',title:'Tema 355/STJ — Localização do ISS bancário',body:`O Tema 355 do STJ (REsp 1.060.210/SC, recurso repetitivo) definiu: o ISS é devido ao município do <strong>estabelecimento prestador</strong> do serviço bancário, não ao município do tomador. Para bancos com agências em múltiplas cidades, o ISS deve ser pago ao município onde está a agência que presta o serviço. Impacto: municípios com agências bancárias têm direito ao ISS gerado nessas agências, independentemente da sede do banco.`,tags:['Tema 355','STJ','localização','estabelecimento prestador','REsp 1060210']},
+  {id:4,cat:'Base Legal',title:'ADI 5835/STF — Cartão de crédito e fundos de investimento',body:`A ADI 5835 do STF definiu localização específica: o ISS sobre cartão de crédito/débito (item 15.04) e fundos de investimento (item 15.01) é devido ao município do <strong>domicílio do tomador do serviço</strong> (pessoa que usa o cartão ou investe). Diverge do Tema 355/STJ para esses itens específicos. Municípios com grande base de titulares de cartão e investidores têm potencial ISS adicional sobre esses itens.`,tags:['ADI 5835','STF','cartão de crédito','fundos','localização']},
+  {id:5,cat:'Base Legal',title:'CTN art. 150 §4° — Decadência de 5 anos',body:`O CTN, art. 150 §4°, estabelece que nos tributos com lançamento por homologação (como o ISS), a decadência ocorre em <strong>5 anos a partir do fato gerador</strong>. Para o projeto em 2026: podem ser auditadas competências de 2021 a 2026. A partir de 2027, o ano de 2021 começa a prescrever. <strong>Urgência:</strong> a janela operacional ótima é 2026–2027 para capturar o máximo de competências auditáveis.`,tags:['CTN','decadência','5 anos','prescrição','prazo','CTN 150']},
+  {id:6,cat:'Base Legal',title:'Lei 14.133/2021 art. 74 III "c" — Inexigibilidade de licitação',body:`A nova Lei de Licitações (14.133/2021), art. 74, III, "c", permite contratação direta por <strong>inexigibilidade</strong> para serviços de natureza singular quando houver notória especialização. A consultoria ISS bancário se enquadra: (1) metodologia COSIF × DES-IF proprietária; (2) exige notória especialização técnica e jurídica; (3) confiança pessoal do gestor no especialista. Viabiliza contratos com prefeituras sem licitação demorada.`,tags:['Lei 14133','licitação','inexigibilidade','contratação direta']},
+  {id:7,cat:'Base Legal',title:'ADI 3089/STF — ISS sobre cartórios é constitucional',body:`A ADI 3089 do STF decidiu: a incidência do ISS sobre serviços notariais e de registro (cartórios) é <strong>constitucional</strong>. Mesmo sendo serviços delegados pelo poder público, os cartorários exercem atividade econômica sujeita ao ISS. Base: LC 116/2003, item 21.01. Fundamento para o Módulo 2: elimina qualquer argumento de que cartórios não pagam ISS.`,tags:['ADI 3089','STF','cartórios','constitucionalidade']},
+  {id:8,cat:'Base Legal',title:'REsp 1.187.464/RS — Base de cálculo ISS nos cartórios',body:`O STJ definiu: a base de cálculo do ISS nos cartórios é o <strong>total dos emolumentos brutos</strong>, não o valor líquido após deduzir repasses obrigatórios (FUNAJURIS, FUNEJ, etc.). Importância: impede que os cartórios argumentem base de cálculo reduzida. O ISS incide sobre o valor total cobrado pelo ato notarial.`,tags:['REsp 1187464','STJ','cartórios','base de cálculo','emolumentos brutos']},
+  {id:9,cat:'Metodologia',title:'COSIF — O que é e como usar na auditoria',body:`O COSIF (Plano Contábil das Instituições do Sistema Financeiro Nacional) é o plano contábil padronizado pelo Banco Central. As contas COSIF 7xxx (receitas de prestação de serviços) representam a base sobre a qual o ISS deveria ter sido calculado. Cruzamento COSIF × DES-IF identifica o gap: receitas de serviços reconhecidas contabilmente mas não declaradas ao município. Fonte: portal dadosabertos.bcb.gov.br (público, atualizado trimestralmente).`,tags:['COSIF','metodologia','banco central','receitas','auditoria','dadosabertos']},
+  {id:10,cat:'Metodologia',title:'DES-IF — O que é e como obter',body:`O DES-IF (Documento Eletrônico de Serviços das Instituições Financeiras) é a declaração que os bancos enviam mensalmente aos municípios informando a base de cálculo e o ISS devido — é o documento de autoapuração. Para a auditoria: comparamos o DES-IF declarado com a base COSIF para identificar divergências (DES-IF menor que COSIF = subapuração). Acesso: obtido junto à Secretaria Municipal de Fazenda após assinatura do contrato.`,tags:['DES-IF','declaração','municípios','ISS','comparação']},
+  {id:11,cat:'Metodologia',title:'Como calcular o gap ISS bancário — passo a passo',body:`<strong>Metodologia Fiscalis:</strong><br>1. Obter dados COSIF do BACEN (público: dadosabertos.bcb.gov.br)<br>2. Obter DES-IF declarado ao município (precisa de acesso via Secretaria de Fazenda)<br>3. Gap = Base COSIF – Base DES-IF<br>4. ISS sobre gap = Gap × Alíquota ISS (geralmente 5%)<br>5. ISS recuperável = ISS sobre gap × anos auditáveis (até 5 anos)<br>6. Honorários Fiscalis = ISS recuperável × 25%<br><br><strong>Exemplo Santa Luzia:</strong> COSIF R$340M – DES-IF R$183M = Gap R$157M × 5% = R$7,85M ISS. Honorários: R$1,96M.`,tags:['metodologia','cálculo','gap','COSIF','DES-IF','passo a passo']},
+  {id:12,cat:'Metodologia',title:'Honorários sucumbenciais — como funciona',body:`O modelo é de <strong>contingência</strong>: a Fiscalis não cobra adiantado. Remuneração: <strong>25% do ISS efetivamente recuperado</strong>. Exemplo: município recupera R$7,85M → Fiscalis recebe R$1,96M. Vantagens para o município: risco zero (só paga se houver resultado), alinhamento de interesses. Base legal: Lei 14.133/2021 permite honorários de êxito em serviços de consultoria especializada.`,tags:['honorários','sucumbencial','25%','contingência','resultado']},
+  {id:13,cat:'Metodologia',title:'Score de prioridade — como é calculado',body:`O score (0-100) dos municípios usa: <strong>Potencial ISS × 0,4 + Porte populacional × 0,3 + Semáforo AVANTE × 0,3</strong>. Ajustes: prefeito AVANTE com forte relação com Dr. Carlos = multiplicador 1,5× (semáforo verde). Score ≥ 80 = Alta prioridade (verde) · 60-79 = Média (amarelo) · <60 = Baixa (cinza).`,tags:['score','prioridade','metodologia','cálculo','ranking']},
+  {id:14,cat:'Módulos',title:'Módulo 1 — Bancos: como funciona a auditoria',body:`<strong>O que faz:</strong> cruza dados COSIF (declarações contábeis dos bancos ao BACEN) com DES-IF (declarações de ISS ao município) para identificar o gap tributário.<br><br><strong>Dados necessários:</strong><br>• COSIF: público no portal dadosabertos.bcb.gov.br (atualizado trimestralmente)<br>• DES-IF: obtido com a Secretaria Municipal de Fazenda (exige acesso formal)<br><br><strong>Bancos auditáveis em MG:</strong> BB, Caixa, Itaú, Bradesco, Santander, Sicoob, Sicredi e outros com agências no município.<br><br><strong>Prazo médio:</strong> 30 dias para análise completa após acesso ao DES-IF local.`,tags:['Módulo 1','bancos','auditoria','COSIF','DES-IF','prazo']},
+  {id:15,cat:'Módulos',title:'Módulo 2 — Cartórios: como funciona',body:`<strong>O que faz:</strong> cruza emolumentos dos cartórios (CNJ Justiça Aberta) com ISS declarado ao município.<br><br><strong>Dados disponíveis (públicos, sem custo):</strong><br>• Portal CNJ Justiça Aberta: dados semestrais de emolumentos por cartório<br>• Inclui: valor de emolumentos, tipo de ato, estado, município<br><br><strong>Dados que precisam de acesso via prefeitura:</strong><br>• ISS declarado pelos cartórios ao município (DES mensal)<br><br><strong>Cartórios em cada município:</strong> média de 4–6 cartórios (registro civil, notas, imóveis, protesto).`,tags:['Módulo 2','cartórios','CNJ','Justiça Aberta','emolumentos']},
+  {id:16,cat:'Módulos',title:'Módulos 3 a 8 — Roadmap 2027-2029',body:`<strong>Módulo 3 — Planos de Saúde (2027):</strong> LC 116/2003 item 4. Cruzamento ANS × ISS. Alvo: operadoras com escritórios regionais no município.<br><strong>Módulo 4 — Seguradoras (2027):</strong> LC 116/2003 item 15.01. Fonte: SUSEP.<br><strong>Módulo 5 — Leasing (2028):</strong> STJ Tema 355 — locação de bens móveis.<br><strong>Módulo 6 — Administradoras de Cartão (2028):</strong> ADI 5835/STF — fundos e cartão de crédito.<br><strong>Módulo 7 — Cooperativas (2029):</strong> Sicoob, Sicredi.<br><strong>Módulo 8 — Financeiras (2029):</strong> Crédito pessoal, consórcio.`,tags:['roadmap','Módulo 3','Módulo 4','Módulo 5','planos de saúde','seguradoras','leasing']},
+  {id:17,cat:'Reforma Tributária',title:'EC 132/2023 — O fim do ISS e a criação do IBS',body:`A EC 132/2023 (aprovada em dezembro de 2023) é a maior reforma tributária desde 1988. Para o projeto: o ISS será <strong>extinto gradualmente entre 2029 e 2032</strong>, substituído pelo IBS (Imposto sobre Bens e Serviços). <strong>Por que isso cria urgência:</strong> o ISS existe em plena alíquota até 2028. A partir de 2029, a alíquota ISS reduz 25%/ano. Municípios que não agirem agora perdem a janela de maior potencial de recuperação.`,tags:['EC 132','reforma tributária','IBS','CBS','ISS','extinção']},
+  {id:18,cat:'Reforma Tributária',title:'LC 214/2025 — Cronograma definitivo da transição',body:`A LC 214/2025 regulamentou a EC 132/2023 com cronograma definitivo:<br>• 2026–2028: ISS pleno (100%)<br>• 2029: ISS 75% | IBS 25%<br>• 2030: ISS 50% | IBS 50%<br>• 2031: ISS 25% | IBS 75%<br>• 2032: ISS extinto | IBS 100%<br><br>A CTN art. 150 §4° (decadência 5 anos) permite auditar ISS retroativamente mesmo após 2032. Municípios poderão continuar cobrando ISS de competências anteriores até 2037.`,tags:['LC 214','cronograma','IBS','transição','2032','decadência']},
+  {id:19,cat:'Reforma Tributária',title:'Janela operacional 2026-2037: por que agir agora',body:`<strong>Análise da janela:</strong><br>2026–2028 (ISS pleno): Melhor momento — auditar competências 2021–2026, ISS a 5% pleno.<br>2029–2031 (coexistência): ISS reduzindo, retroatividade mantém competências anteriores auditáveis.<br>2032–2037 (ISS extinto): Apenas cobrança retroativa de competências até 2032.<br><br><strong>Recomendação:</strong> iniciar contratos em 2026–2027. Municípios assinando em 2026 auditam 2021–2026 = 6 competências anuais. Cada ano de atraso = 1 competência a menos.`,tags:['janela operacional','estratégia','urgência','2026','quando agir']},
+  {id:20,cat:'Contrato e Gestão',title:'Estrutura do contrato com a prefeitura',body:`<strong>Tipo:</strong> Contrato de prestação de serviços de consultoria especializada<br><strong>Base legal:</strong> Lei 14.133/2021 art. 74, III, "c" (inexigibilidade)<br><strong>Cláusulas principais:</strong><br>• Escopo: auditoria ISS bancário + cartórios<br>• Prazo: 90 dias para entrega da análise completa<br>• Honorários: 25% do ISS efetivamente recuperado (sucumbencial)<br>• Pagamento: após efetivo recebimento pelo município<br>• Responsável técnico: Dr. Carlos Carvalho (OAB-MG)`,tags:['contrato','prefeitura','cláusulas','pagamento','Lei 14133']},
+  {id:21,cat:'Contrato e Gestão',title:'Como fazer a abordagem à prefeitura',body:`<strong>Fluxo via Dr. Carlos Carvalho:</strong><br>1. Contato com prefeito/vice através da rede AVANTE<br>2. Reunião: "recuperação de créditos sem custo para o município"<br>3. Encaminhar nota técnica + estimativa de potencial ISS<br>4. Apresentar proposta de contrato (inexigibilidade)<br>5. Secretaria de Fazenda assina termo de acesso ao DES-IF<br>6. Início dos trabalhos (30 dias)<br>7. Entrega do relatório técnico e autos de infração<br>8. Município cobra bancos/cartórios<br>9. Pagamento dos honorários após recebimento<br><br><strong>Tom:</strong> "dinheiro que já é do município e não está sendo recebido", sem risco político.`,tags:['abordagem','prefeito','reunião','estratégia','apresentação']},
+  {id:22,cat:'Contrato e Gestão',title:'Projeto piloto — Santa Luzia (MG)',body:`<strong>Status:</strong> Piloto ativo (Dez/2026)<br><strong>Gap identificado:</strong> R$7,85M (COSIF R$340M × DES-IF R$183M = Gap R$157M × 5%)<br><strong>Honorários potenciais:</strong> R$1,96M (25% × R$7,85M)<br><strong>Bancos auditados:</strong> BB, Caixa, Itaú, Bradesco, Santander<br><strong>Fase:</strong> Análise técnica entregue, aguardando assinatura do contrato formal<br><strong>Próximo passo:</strong> Apresentação à Secretaria de Fazenda + proposta formal (Jan/2027)`,tags:['Santa Luzia','piloto','gap','status','R$7,85M']},
+  {id:23,cat:'Glossário',title:'ISS — Imposto Sobre Serviços',body:`Tributo municipal previsto na CF art. 156 III e regulamentado pela LC 116/2003. Alíquota: 2% a 5% (definida por lei municipal). Sujeito ativo: município onde o serviço é prestado. Sujeito passivo: prestador do serviço. Lançamento: por homologação (contribuinte declara e paga). Decadência: 5 anos (CTN art. 150 §4°).`,tags:['ISS','imposto','definição','municipal','alíquota']},
+  {id:24,cat:'Glossário',title:'IBS — Imposto sobre Bens e Serviços (Reforma)',body:`Novo imposto criado pela EC 132/2023 para substituir ISS (municipal) e ICMS (estadual) a partir de 2032. Competência subnacional gerenciada pelo Comitê Gestor do IBS. Para o projeto: o IBS abre nova oportunidade de auditoria a partir de 2029, quando os municípios terão sua cota-parte para fiscalizar.`,tags:['IBS','reforma','EC 132','2032','novo imposto']},
+  {id:25,cat:'Glossário',title:'BACEN — Banco Central do Brasil',body:`Órgão regulador do sistema financeiro nacional. Fonte de dados públicos essenciais: o portal dadosabertos.bcb.gov.br disponibiliza dados COSIF agregados por instituição e município, atualizados trimestralmente. Permitem estimar a base tributável de serviços bancários em cada município sem necessidade de acesso privilegiado.`,tags:['BACEN','banco central','dados','dadosabertos','portal']},
+  {id:26,cat:'Glossário',title:'Rede AVANTE — Os 58 municípios MG',body:`Partido AVANTE elegeu prefeitos em 58 municípios de MG nas eleições de 2024 (mandato 2025–2028). Esta rede é o mercado-alvo inicial do projeto. A conexão do Dr. Carlos Carvalho com lideranças do AVANTE facilita o acesso e a confiança necessária para contratos de inexigibilidade. Potencial agregado: R$280M+ em ISS bancário não tributado.`,tags:['AVANTE','MG','municípios','prefeitos','2024','rede']},
+  {id:27,cat:'Glossário',title:'Emolumentos dos cartórios — o que são',body:`Valores cobrados pelos cartórios pelos atos notariais e de registro (escrituras, registros de imóveis, protestos, registros civis, etc.). Fixados por lei estadual. Base de cálculo do ISS: total dos emolumentos brutos cobrados (STJ REsp 1.187.464/RS). Fonte pública: CNJ Justiça Aberta divulga semestralmente os emolumentos de todos os cartórios do Brasil, por município.`,tags:['emolumentos','cartórios','atos notariais','base de cálculo','CNJ']},
+];
+
+let kbFilter={q:'',cat:''};
+function renderKB(){
+  const q=kbFilter.q.toLowerCase();
+  const cat=kbFilter.cat;
+  const filtered=kbData.filter(e=>{
+    if(cat&&e.cat!==cat)return false;
+    if(q){const h=(e.title+' '+e.body+' '+(e.tags||[]).join(' ')).toLowerCase().replace(/<[^>]+>/g,' ');return h.includes(q);}
+    return true;
+  });
+  const el=document.getElementById('kb-entries');
+  const cnt=document.getElementById('kb-count');
+  if(cnt)cnt.textContent=filtered.length+' resultado'+(filtered.length!==1?'s':'');
+  if(!filtered.length){
+    el.innerHTML=`<div class="kb-empty"><i class="fa fa-search" style="font-size:28px;margin-bottom:10px;display:block"></i>Nenhum resultado${q?' para "'+q+'"':''}</div>`;
+    return;
+  }
+  el.innerHTML=filtered.map(e=>`
+    <div class="kb-entry" id="kb-${e.id}" onclick="toggleKBEntry(${e.id})">
+      <div class="kb-entry-header">
+        <div class="kb-entry-title"><i class="fa ${catIcon(e.cat)}" style="color:var(--gold);font-size:12px"></i>${e.title}</div>
+        <span class="kb-entry-cat">${e.cat}</span>
+      </div>
+      <div class="kb-entry-body">${e.body}${e.tags?`<div class="kb-entry-tags">${e.tags.map(t=>`<span class="kb-tag">${t}</span>`).join('')}</div>`:''}</div>
+    </div>`).join('');
+}
+function catIcon(c){return c==='Base Legal'?'fa-gavel':c==='Metodologia'?'fa-chart-bar':c==='Módulos'?'fa-cubes':c==='Reforma Tributária'?'fa-exchange-alt':c==='Contrato e Gestão'?'fa-file-contract':'fa-book';}
+function toggleKBEntry(id){document.getElementById('kb-'+id).classList.toggle('open');}
+function filterKB(){kbFilter.q=document.getElementById('kb-search-input').value;renderKB();}
+function setCat(cat){
+  kbFilter.cat=kbFilter.cat===cat?'':cat;
+  document.querySelectorAll('.kb-cat').forEach(el=>el.classList.toggle('active',el.dataset.cat===kbFilter.cat));
+  renderKB();
+}
+
+// === FISCO AI ENGINE ===
+function openFisco(){
+  document.getElementById('fisco-panel').classList.add('open');
+  closeDrawer();
+}
+function closeFisco(){document.getElementById('fisco-panel').classList.remove('open');}
+function fiscoSend(msg){
+  const input=document.getElementById('fisco-input');
+  const q=(msg||input.value).trim();
+  if(!q)return;
+  input.value='';
+  const msgs=document.getElementById('fisco-msgs');
+  msgs.innerHTML+=`<div class="fisco-msg user">${q}</div>`;
+  msgs.innerHTML+=`<div class="fisco-typing" id="fisco-typing"><span></span><span></span><span></span></div>`;
+  msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{
+    document.getElementById('fisco-typing')?.remove();
+    const resp=fiscoResponder(q);
+    msgs.innerHTML+=`<div class="fisco-msg bot">${resp}</div>`;
+    msgs.scrollTop=msgs.scrollHeight;
+  },700+Math.random()*400);
+}
+function fiscoResponder(q){
+  const ql=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  // Busca município
+  const munMatch=municipios.find(m=>{
+    const ml=m.n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+    return ql.includes(ml)||ml.includes(ql.split(' ').find(w=>w.length>4)||'XXX');
+  });
+  if(munMatch){
+    const stC=munMatch.st==='piloto'?'var(--gold)':munMatch.sc>=72?'var(--green)':'var(--yellow)';
+    const stT=munMatch.st==='piloto'?'🏆 Piloto ativo':munMatch.sc>=72?'✅ Alta prioridade':'🟡 Média prioridade';
+    return `<strong>${munMatch.n}</strong><br><br>• <strong>Potencial ISS:</strong> R$${munMatch.mi}M–R$${munMatch.mx}M<br>• <strong>Score:</strong> ${munMatch.sc}/100 — ${stT}<br>• <strong>População:</strong> ${munMatch.p} mil hab.<br>• <strong>Honorários est.:</strong> R$${((munMatch.mi+munMatch.mx)/2*0.25).toFixed(1)}M (25%)<br>• <strong>Semáforo:</strong> ${munMatch.s==='v'?'🟢 Verde (alta)':'🟡 Amarelo (média)'}<br><br>${munMatch.st==='pre'?'📋 Pré-análise — pendente de contrato com a prefeitura.':munMatch.st==='analise'?'📊 Alta prioridade para abordagem em 2027.':'🏆 Piloto ativo — análise COSIF × DES-IF em andamento.'}`;
+  }
+  // Base legal
+  if(/sumula|súmula|424|stj/.test(ql))return '<strong>Súmula 424/STJ:</strong> "É legítima a incidência do ISS sobre os serviços prestados por instituições financeiras." — Editada em 2009, elimina qualquer defesa dos bancos sobre a incidência do ISS. A discussão atual é apenas sobre QUANTO e ONDE é devido.';
+  if(/tema 355|355|localizac|localização|estabeleciment/.test(ql))return '<strong>Tema 355/STJ (REsp 1.060.210/SC):</strong> O ISS é devido ao município do <strong>estabelecimento prestador</strong> do serviço bancário. Para bancos com agências em múltiplas cidades, o ISS deve ser pago ao município onde está a agência que presta o serviço.';
+  if(/adi 5835|5835|cartao|cartão|fundo/.test(ql))return '<strong>ADI 5835/STF:</strong> Para cartão de crédito/débito (item 15.04) e fundos de investimento (item 15.01), o ISS é devido ao município do <strong>domicílio do tomador</strong> (quem usa o cartão ou investe). É exceção ao Tema 355/STJ.';
+  if(/decad|prazo|ctn 150|art.? ?150|5 anos|quantos anos/.test(ql))return '<strong>Decadência (CTN art. 150 §4°):</strong> 5 anos a partir do fato gerador. Em 2026, pode-se auditar competências de 2021 a 2026. A partir de 2027, o ano de 2021 começa a prescrever. <strong>Urgência: a janela ótima é 2026-2027.</strong>';
+  if(/lc ?116|116\/2003|grupo 15|lista/.test(ql))return '<strong>LC 116/2003 — Grupo 15:</strong> Lista os serviços bancários sujeitos ao ISS — de 15.01 (fundos) a 15.16 (securitização). Alíquota: 2% a 5%, definida pelo município. Esta lei é a âncora legal de toda a auditoria.';
+  if(/inexigibilidade|licitac|14\.133|contrat/.test(ql))return '<strong>Lei 14.133/2021 art. 74 III "c":</strong> Permite contratação direta por inexigibilidade para serviços de natureza singular com notória especialização. A consultoria ISS bancário se enquadra: metodologia proprietária + especialização técnica e jurídica do Dr. Carlos Carvalho. Viabiliza contratos sem processo licitatório.';
+  // Metodologia
+  if(/cosif|como calcul|gap|metodolog|passo/.test(ql))return '<strong>Metodologia COSIF × DES-IF:</strong><br><br>1. COSIF (público — dadosabertos.bcb.gov.br): receitas de serviços bancários<br>2. DES-IF (via Secretaria de Fazenda): ISS declarado pelo banco<br>3. Gap = COSIF – DES-IF<br>4. ISS recuperável = Gap × 5% (alíquota)<br>5. Honorários = ISS × 25%<br><br>Exemplo Santa Luzia: R$340M – R$183M = Gap R$157M × 5% = <strong>R$7,85M ISS</strong>';
+  if(/honorar|25%|quanto cobr|remuner/.test(ql))return '<strong>Honorários sucumbenciais — 25% do ISS recuperado.</strong><br><br>Modelo de contingência: a Fiscalis não cobra adiantado. Só recebe quando o município recebe. Exemplo: município recupera R$7,85M → Fiscalis recebe R$1,96M. Base legal: Lei 14.133/2021 permite honorários de êxito em consultoria especializada.';
+  if(/desif|des-if|declarac/.test(ql))return '<strong>DES-IF (Documento Eletrônico de Serviços das Instituições Financeiras):</strong> declaração mensal que os bancos enviam aos municípios informando a base de cálculo e o ISS devido. É o documento de autoapuração. Obtido junto à Secretaria Municipal de Fazenda após assinatura do contrato.';
+  if(/score|prioridade|ranking/.test(ql))return '<strong>Score de prioridade (0-100):</strong><br>Potencial ISS × 0,4 + Porte populacional × 0,3 + Semáforo AVANTE × 0,3<br><br>Ajuste: prefeito com forte relação com Dr. Carlos = multiplicador 1,5× (semáforo verde).<br>≥80 = Alta prioridade (verde) · 60-79 = Média (amarelo) · <60 = Baixa.';
+  // Reforma
+  if(/reforma|ec 132|ibs|cbs|lc 214|quando acaba|extinto/.test(ql))return '<strong>Reforma Tributária (EC 132/2023 + LC 214/2025):</strong><br><br>• 2026–2028: ISS pleno (100%)<br>• 2029–2031: Redução gradual (25%/ano)<br>• 2032: ISS extinto, IBS pleno<br>• 2032–2037: Retroatividade — municípios ainda cobram ISS de competências anteriores<br><br><strong>Urgência:</strong> cada ano sem contrato = -1 competência auditável.';
+  // Cartórios
+  if(/cartori|emolument|cnj|justica aberta|modulo 2|módulo 2/.test(ql))return '<strong>Módulo 2 — Cartórios:</strong><br><br>Dados CNJ Justiça Aberta (público, sem custo): emolumentos semestrais de todos os cartórios do Brasil. Cruzamos com ISS declarado ao município para identificar gap.<br><br>Exemplo Santa Luzia: 4 cartórios, emolumentos estimados R$11,6M/ano, ISS potencial R$580k/ano.<br><br>Base legal: ADI 3089/STF (constitucional) + STJ REsp 1.187.464/RS (base = emolumentos brutos).';
+  // Piloto
+  if(/santa luzia|piloto|andamento|status/.test(ql))return '<strong>Piloto Santa Luzia (MG) — Dez/2026:</strong><br><br>• Gap identificado: R$7,85M<br>• COSIF R$340M × DES-IF R$183M = Gap R$157M × 5%<br>• Honorários potenciais: R$1,96M<br>• Bancos: BB, Caixa, Itaú, Bradesco, Santander<br>• Fase: análise técnica entregue, aguardando assinatura do contrato formal';
+  // AVANTE
+  if(/avante|partido|prefeito|quantos municipios|58/.test(ql))return '<strong>Rede AVANTE MG (2025–2028):</strong> 58 municípios com prefeitos AVANTE eleitos em 2024. Potencial agregado: R$280M+ em ISS bancário não tributado. A conexão do Dr. Carlos Carvalho com lideranças do AVANTE viabiliza contratos por inexigibilidade — que dependem de confiança pessoal do gestor.';
+  // Default
+  const kbMatch=kbData.find(e=>{const h=(e.title+' '+(e.tags||[]).join(' ')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');return ql.split(' ').filter(w=>w.length>3).some(w=>h.includes(w));});
+  if(kbMatch)return `<strong>${kbMatch.title}</strong><br><br>${kbMatch.body.replace(/<br>/g,' ').replace(/<[^>]+>/g,'').substring(0,250)}...<br><br>💡 Consulte a seção <em>Base de Conhecimento</em> para ver o texto completo.`;
+  return 'Não encontrei uma resposta específica para isso na minha base atual. Posso te ajudar com:<br><br>• Dados de qualquer município (ex: "Paraisópolis", "Muriaé")<br>• Leis e jurisprudência (Súmula 424, Tema 355, LC 116)<br>• Metodologia (COSIF × DES-IF, como calcular gap)<br>• Reforma tributária (EC 132, quando o ISS acaba)<br>• Cartórios (Módulo 2, CNJ, emolumentos)';
+}
+
 // === INIT ===
 document.addEventListener('DOMContentLoaded',()=>{
   renderMunTable();
   renderMainCharts();
   renderModules();
   updateDRE();
+  renderKB();
+  try{if(localStorage.getItem('fiscalis-theme')==='light'){document.body.classList.add('light');const ic=document.getElementById('theme-icon');if(ic)ic.className='fa fa-moon';}}catch(e){}
 });
 </script>
 </body>
