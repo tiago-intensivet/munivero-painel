@@ -1189,51 +1189,66 @@ function closeDrawer(){
 // === MODULE 2 CARD ===
 function module2Card(m){
   const isPiloto=m.st==='piloto';
+  const scale=Math.max(0.1,m.p/228);
+  const numCart=Math.max(2,Math.min(6,Math.round(4*scale)));
+
+  // Dados reais do piloto Santa Luzia; estimados para os demais (proporcionais à população)
+  const cartTypes=[
+    {nome:'Registro de Imóveis',w:0.36},
+    {nome:'Tabelionato de Notas',w:0.33},
+    {nome:'1° Reg. Civil e Notas',w:0.18},
+    {nome:'Protesto de Títulos',w:0.13}
+  ];
+  const pilotoRows=[
+    {nome:'1° Reg. Civil e Notas',emol:'2,1',iss:'105'},
+    {nome:'Registro de Imóveis',emol:'4,2',iss:'210'},
+    {nome:'Tabelionato de Notas',emol:'3,8',iss:'190'},
+    {nome:'Protesto de Títulos',emol:'1,5',iss:'75'}
+  ];
+
+  let rows='';
+  let issKTotal=0;
   if(isPiloto){
-    return `<div class="card">
-      <div class="card-title"><i class="fa fa-stamp"></i> Módulo 2 — Cartórios · Santa Luzia</div>
-      <div style="background:var(--blue-bg);border:1px solid rgba(88,166,255,.25);border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:13px;color:var(--fg2);display:flex;gap:10px;align-items:flex-start">
-        <i class="fa fa-info-circle" style="color:var(--blue);margin-top:1px;flex-shrink:0"></i>
-        <div><strong style="color:var(--blue)">Dados públicos CNJ — Justiça Aberta:</strong> emolumentos dos cartórios (fonte pública, sem custo). O ISS declarado ao município só é acessado após contrato com a Secretaria da Fazenda.</div>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>Cartório</th><th>Emolumentos CNJ (est.)</th><th>ISS esperado (5%)</th><th>ISS declarado</th><th>Situação</th></tr></thead>
-          <tbody>
-            <tr><td>1° Reg. Civil e Notas</td><td style="color:var(--blue)">R$2,1M</td><td style="color:var(--gold)">R$105k</td><td style="color:var(--fg3)">Aguarda contrato</td><td><span class="chip media">Pendente</span></td></tr>
-            <tr><td>Registro de Imóveis</td><td style="color:var(--blue)">R$4,2M</td><td style="color:var(--gold)">R$210k</td><td style="color:var(--fg3)">Aguarda contrato</td><td><span class="chip media">Pendente</span></td></tr>
-            <tr><td>Tabelionato de Notas</td><td style="color:var(--blue)">R$3,8M</td><td style="color:var(--gold)">R$190k</td><td style="color:var(--fg3)">Aguarda contrato</td><td><span class="chip media">Pendente</span></td></tr>
-            <tr><td>Protesto de Títulos</td><td style="color:var(--blue)">R$1,5M</td><td style="color:var(--gold)">R$75k</td><td style="color:var(--fg3)">Aguarda contrato</td><td><span class="chip media">Pendente</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-        <div style="font-size:13px;color:var(--fg3)"><strong style="color:var(--gold)">ISS potencial cartórios:</strong> R$580k/ano · <strong style="color:var(--gold)">Honorários Fiscalis:</strong> R$145k</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <label class="btn btn-gold btn-sm" style="cursor:pointer"><i class="fa fa-upload"></i> Carregar CSV CNJ<input type="file" accept=".csv" style="display:none" onchange="loadCNJCsv(this)"></label>
-          <button class="btn btn-outline btn-sm" onclick="window.open('https://www.cnj.jus.br/transparencia-cnj/justica-aberta/','_blank')"><i class="fa fa-external-link-alt"></i> Portal CNJ</button>
-        </div>
-      </div>
-    </div>`;
+    pilotoRows.forEach(r=>{
+      const iss=parseInt(r.iss);
+      issKTotal+=iss;
+      rows+=`<tr><td>${r.nome}</td><td style="color:var(--blue)">R$${r.emol}M</td><td style="color:var(--gold)">R$${r.iss}k</td><td style="color:var(--fg3)">Aguarda contrato</td><td><span class="chip media">Pendente</span></td></tr>`;
+    });
   } else {
-    return `<div class="card">
-      <div class="card-title"><i class="fa fa-stamp"></i> Módulo 2 — Cartórios</div>
-      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-          <i class="fa fa-cloud-download-alt" style="color:var(--blue);font-size:18px"></i>
-          <div>
-            <div style="font-size:14px;font-weight:600;color:var(--fg)">Dados CNJ disponíveis para download</div>
-            <div style="font-size:12px;color:var(--fg3)">Emolumentos da Justiça Aberta — gratuito, sem solicitação a cartórios</div>
-          </div>
-        </div>
-        <div style="font-size:13px;color:var(--fg2);line-height:1.6;margin-bottom:12px">Para ativar a análise de cartórios de ${m.n}: (1) baixar CSV da Justiça Aberta/CNJ; (2) filtrar por município = ${m.n} · UF = MG; (3) carregar abaixo. O sistema calcula o ISS esperado e compara com o declarado após contrato.</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <label class="btn btn-gold btn-sm" style="cursor:pointer"><i class="fa fa-upload"></i> Carregar CSV CNJ<input type="file" accept=".csv" style="display:none" onchange="loadCNJCsv(this)"></label>
-          <button class="btn btn-outline btn-sm" onclick="window.open('https://www.cnj.jus.br/transparencia-cnj/justica-aberta/','_blank')"><i class="fa fa-external-link-alt"></i> Portal CNJ</button>
-        </div>
-      </div>
-    </div>`;
+    const emolTotalM=Math.round(11.6*scale*10)/10;
+    for(let i=0;i<numCart;i++){
+      const t=cartTypes[i]||{nome:'Cartório '+(i+1),w:1/numCart};
+      const emolM=Math.round(emolTotalM*t.w*10)/10;
+      const issK=Math.round(emolM*50); // 5% × M → k
+      issKTotal+=issK;
+      rows+=`<tr><td>${t.nome}</td><td style="color:var(--blue)">R$${emolM.toFixed(1).replace('.',',')}M <span style="font-size:10px;color:var(--fg3)">(est.)</span></td><td style="color:var(--gold)">R$${issK}k <span style="font-size:10px;color:var(--fg3)">(est.)</span></td><td style="color:var(--fg3)">Pré-análise</td><td><span class="chip" style="background:rgba(88,166,255,.15);color:var(--blue);border:1px solid rgba(88,166,255,.3)">Estimado</span></td></tr>`;
+    }
   }
+  const honorK=Math.round(issKTotal*0.25);
+  const infoTxt=isPiloto
+    ?'emolumentos dos cartórios (fonte pública, sem custo). O ISS declarado ao município só é acessado após contrato com a Secretaria da Fazenda.'
+    :`estimativa proporcional à população de ${m.n} baseada em dados públicos CNJ. Carregue o CSV da Justiça Aberta para valores exatos.`;
+
+  return `<div class="card">
+    <div class="card-title"><i class="fa fa-stamp"></i> Módulo 2 — Cartórios · ${m.n}</div>
+    <div style="background:var(--blue-bg);border:1px solid rgba(88,166,255,.25);border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:13px;color:var(--fg2);display:flex;gap:10px;align-items:flex-start">
+      <i class="fa fa-info-circle" style="color:var(--blue);margin-top:1px;flex-shrink:0"></i>
+      <div><strong style="color:var(--blue)">Dados públicos CNJ — Justiça Aberta:</strong> ${infoTxt}</div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Cartório</th><th>Emolumentos CNJ</th><th>ISS esperado (5%)</th><th>ISS declarado</th><th>Situação</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div style="font-size:13px;color:var(--fg3)"><strong style="color:var(--gold)">ISS potencial cartórios:</strong> R$${issKTotal}k/ano · <strong style="color:var(--gold)">Honorários Fiscalis:</strong> R$${honorK}k</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <label class="btn btn-gold btn-sm" style="cursor:pointer"><i class="fa fa-upload"></i> Carregar CSV CNJ<input type="file" accept=".csv" style="display:none" onchange="loadCNJCsv(this)"></label>
+        <button class="btn btn-outline btn-sm" onclick="window.open('https://www.cnj.jus.br/transparencia-cnj/justica-aberta/','_blank')"><i class="fa fa-external-link-alt"></i> Portal CNJ</button>
+      </div>
+    </div>
+  </div>`;
 }
 
 function loadCNJCsv(input){
