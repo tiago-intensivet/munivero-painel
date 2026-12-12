@@ -262,19 +262,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
   .phase-grid{grid-template-columns:1fr}
 }
 
-/* HONORARIO */
-.taxa{display:flex;align-items:center;gap:3px;background:var(--bg4);border:1px solid var(--border2);border-radius:9px;padding:3px}
-.taxa-lbl{font-size:12px;font-weight:600;color:var(--fg2);padding:0 6px 0 8px}
-.taxa button{border:none;background:none;color:var(--fg2);font:600 13px 'Inter',sans-serif;padding:5px 10px;border-radius:6px;cursor:pointer;transition:background .15s}
-.taxa button:hover{color:var(--fg)}
-.taxa button.on{background:#F0A500;color:#0B1F33}
-.taxa button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
-.dre-table .sel,.dre-table tr.total .sel{background:var(--gold-bg)}
 .main{min-width:0}
 @media(max-width:768px){#top-grid{grid-template-columns:minmax(0,1fr)!important}#top-grid>*{min-width:0;overflow-x:auto;border-right:none!important}.topbar-breadcrumb{min-width:0;overflow:hidden;white-space:nowrap}}
-.dre-table th.sel{color:var(--gold)}
 @media(max-width:900px){.topbar-right .topbar-pill,.topbar-right .demo-badge{display:none}}
-@media(max-width:480px){.taxa-lbl{display:none}.taxa button{padding:5px 8px}}
 
 /* LIGHT THEME */
 body.light{--bg:#F3F6F9;--bg2:#FFFFFF;--bg3:#EDF1F6;--bg4:#E2E9F0;--border:#CFD8E3;--border2:#B8C5D3;--fg:#0B1F33;--fg2:#40526A;--fg3:#5B6B80;--logo:#0B1F33;--gold:#8F5F00;--gold2:#754E00;--gold-bg:rgba(240,165,0,.16);--green:#1a7a2e;--green-bg:rgba(26,122,46,.10);--yellow:#8a6200;--yellow-bg:rgba(138,98,0,.10);--red:#c0392b;--red-bg:rgba(192,57,43,.10);--blue:#1F5C94;--blue-bg:rgba(31,92,148,.10);--purple:#4A627C;--purple-bg:rgba(74,98,124,.10)}
@@ -361,7 +351,6 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
       <i class="fa fa-chart-line"></i>&nbsp;<span>Dashboard</span>
     </div>
     <div class="topbar-right">
-      <div class="taxa" role="group" aria-label="Percentual de honorário" title="Honorário sobre o ISS recuperado. 20% é o percentual dos contratos de 2026 que levantamos."><span class="taxa-lbl">Honorário</span><button type="button" data-taxa="15" onclick="setTaxa(15)">15%</button><button type="button" data-taxa="20" onclick="setTaxa(20)">20%</button><button type="button" data-taxa="25" onclick="setTaxa(25)">25%</button></div>
       <div class="topbar-pill"><i class="fa fa-circle-dot"></i> Piloto ativo</div>
       <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()" title="Alternar tema claro/escuro"><i class="fa fa-sun" id="theme-icon"></i></button>
       <div class="demo-badge">Demonstrativo</div>
@@ -594,16 +583,14 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
             <thead>
               <tr>
                 <th>Item</th>
-                <th data-col="15">15%</th>
-                <th data-col="20">20% (mercado)</th>
-                <th data-col="25">25%</th>
+                <th>Honorário de 20%</th>
               </tr>
             </thead>
             <tbody id="dre-body"></tbody>
           </table>
         </div>
         <div style="margin-top:12px;font-size:12px;color:var(--fg3)">
-          * Honorários sobre o ISS recuperado; a coluna em destaque é a escolhida no topo · OPEX: R$10k/mês · Tributação: Lucro Presumido (~18,33%)
+          * Honorários de êxito: 20% do ISS recuperado · OPEX: R$10k/mês · Tributação: Lucro Presumido (~18,33%)
         </div>
       </div>
     </div><!-- /sec-simulador -->
@@ -694,23 +681,11 @@ body.light .back-btn{background:#EDF1F6;border-color:#B8C5D3}
 </div>
 
 <script>
-// === HONORÁRIO (15, 20 ou 25%) ===
-let TAXA=20;
-try{const s=+localStorage.getItem('munivero-taxa');if([15,20,25].includes(s))TAXA=s;}catch(e){}
+// === HONORÁRIO DE ÊXITO (fixo) ===
+const TAXA=20;
 function honTxt(base,casas,suf){return 'R$'+(base*TAXA/100).toFixed(casas).replace('.',',')+suf;}
 function tx(){return `<span data-tx>${TAXA}%</span>`;}
 function hon(base,casas=2,suf='M'){return `<span data-hon="${base}" data-casas="${casas}" data-suf="${suf}">${honTxt(base,casas,suf)}</span>`;}
-function aplicaTaxa(){
-  document.querySelectorAll('[data-tx]').forEach(e=>{e.textContent=TAXA+'%';});
-  document.querySelectorAll('[data-hon]').forEach(e=>{e.textContent=honTxt(+e.dataset.hon,+e.dataset.casas,e.dataset.suf);});
-  document.querySelectorAll('[data-taxa]').forEach(b=>{const on=+b.dataset.taxa===TAXA;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
-}
-function setTaxa(v){
-  TAXA=v;
-  try{localStorage.setItem('munivero-taxa',v);}catch(e){}
-  aplicaTaxa();
-  updateDRE();
-}
 
 // === DATA ===
 const municipios = [
@@ -1163,9 +1138,9 @@ function updateDRE(){
   document.getElementById('sl-mun-val').textContent=mun;
   document.getElementById('sl-iss-val').textContent=`R$${iss}M`;
 
-  const taxas=[15,20,25];
+  const taxas=[TAXA];
   const scenarios=taxas.map(v=>v/100);
-  const labels=['15%','20% (mercado)','25%'];
+  const labels=['Honorário de 20%'];
   const receitas=scenarios.map(p=>mun*iss*p);
   const opex=0.12*mun;
   const ebtidas=receitas.map(r=>r-opex);
@@ -1179,8 +1154,8 @@ function updateDRE(){
     data:{
       labels:labels,
       datasets:[
-        {label:'Receita bruta (R$M)',data:receitas.map(v=>+v.toFixed(2)),backgroundColor:taxas.map(v=>v===TAXA?'rgba(127,178,229,1)':'rgba(127,178,229,.35)'),borderColor:'rgba(127,178,229,1)',borderWidth:1.5,borderRadius:5},
-        {label:'Lucro líquido (R$M)',data:lucros.map(v=>+v.toFixed(2)),backgroundColor:taxas.map(v=>v===TAXA?'rgba(63,185,80,1)':'rgba(63,185,80,.35)'),borderColor:'rgba(63,185,80,1)',borderWidth:1.5,borderRadius:5}
+        {label:'Receita bruta (R$M)',data:receitas.map(v=>+v.toFixed(2)),maxBarThickness:140,backgroundColor:'rgba(127,178,229,1)',borderColor:'rgba(127,178,229,1)',borderWidth:1.5,borderRadius:5},
+        {label:'Lucro líquido (R$M)',data:lucros.map(v=>+v.toFixed(2)),maxBarThickness:140,backgroundColor:'rgba(63,185,80,1)',borderColor:'rgba(63,185,80,1)',borderWidth:1.5,borderRadius:5}
       ]
     },
     options:{
@@ -1196,18 +1171,15 @@ function updateDRE(){
   const tbody=document.getElementById('dre-body');
   const fmt=v=>`R$${(v).toFixed(2).replace('.',',')}M`;
   tbody.innerHTML=`
-    <tr class="section-head"><td colspan="4">Receita</td></tr>
+    <tr class="section-head"><td colspan="2">Receita</td></tr>
     <tr><td>Honorários de êxito (${mun} mun. × R$${iss}M)</td>${scenarios.map((_,i)=>`<td style="color:var(--blue)">${fmt(receitas[i])}</td>`).join('')}</tr>
-    <tr class="section-head"><td colspan="4">Custos</td></tr>
+    <tr class="section-head"><td colspan="2">Custos</td></tr>
     <tr><td>OPEX (R$10k/mês × ${mun} mun.)</td>${scenarios.map(()=>`<td style="color:var(--red)">-${fmt(opex)}</td>`).join('')}</tr>
     <tr class="total"><td>EBITDA</td>${ebtidas.map(v=>`<td class="${v>0?'pos':''}">${fmt(v)}</td>`).join('')}</tr>
-    <tr class="section-head"><td colspan="4">Impostos</td></tr>
+    <tr class="section-head"><td colspan="2">Impostos</td></tr>
     <tr><td>Tributos — Lucro Presumido (~18,33%)</td>${impostos.map(v=>`<td style="color:var(--red)">-${fmt(v)}</td>`).join('')}</tr>
     <tr class="total"><td>Lucro Líquido</td>${lucros.map(v=>`<td class="${v>0?'pos':''}">${fmt(v)}</td>`).join('')}</tr>
   `;
-  const ci=taxas.indexOf(TAXA)+1;
-  tbody.querySelectorAll('tr:not(.section-head)').forEach(tr=>tr.children[ci].classList.add('sel'));
-  document.querySelectorAll('.dre-table th[data-col]').forEach(th=>th.classList.toggle('sel',+th.dataset.col===TAXA));
 }
 
 // === MODULES RENDER ===
@@ -1542,7 +1514,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   renderModules();
   updateDRE();
   renderKB();
-  aplicaTaxa();
   try{if(localStorage.getItem('munivero-theme')==='light'){document.body.classList.add('light');const ic=document.getElementById('theme-icon');if(ic)ic.className='fa fa-moon';}}catch(e){}
 });
 </script>
